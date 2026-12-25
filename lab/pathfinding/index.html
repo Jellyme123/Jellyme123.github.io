@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pathfinding Playground — FastenSilicon</title>
+    <meta
+      name="description"
+      content="Draw a map and race BFS, DFS, Dijkstra's algorithm, A*, Weighted A* and greedy best-first across it. See which is fastest, which finds the best route, and what each one promises."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/lab-pathfinding-DyNExGS_.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-DtGPnH7S.js">
+    <link rel="modulepreload" crossorigin href="/assets/demo-CgNYcdox.js">
+    <link rel="modulepreload" crossorigin href="/assets/player-DSscDAYG.js">
+    <link rel="modulepreload" crossorigin href="/assets/rng-C0tIy4XM.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab" aria-current="true">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame sim lab" tabindex="-1">
+      <header class="page-head sim-head">
+        <p class="label"><a href="/lab/">Lab</a> · Pathfinding Playground</p>
+        <h1>Six ways to find a route: which is fastest, and which is right?</h1>
+        <p class="lead">
+          Draw walls and mud, then race up to six search methods across the same map. Some find the
+          shortest route, some the cheapest, and some just find a route. Watch how much each one has
+          to look at first.
+        </p>
+      </header>
+
+      <ul class="ai-facts" aria-label="What is real here">
+        <li>
+          <span>Searches</span><strong class="is-real">Computed here</strong>: the real algorithms,
+          run on your map
+        </li>
+        <li>
+          <span>Map</span><strong class="is-yours">Set by you</strong>, or a preset or seeded
+          generator
+        </li>
+        <li>
+          <span>Mud cost</span><strong class="is-madeup">Assumed</strong>: 5 per square unless you
+          change it
+        </li>
+        <li>
+          <span>Work</span><strong class="is-real">Counted here</strong>: squares and list
+          operations, not timings
+        </li>
+      </ul>
+
+      <section class="lab-main" aria-label="Playground" data-lab="pathfinding">
+        <div class="lab-toolbar" data-needs-js>
+          <div class="seg" role="group" aria-label="Mode">
+            <button class="btn" type="button" data-mode="race" aria-pressed="true">
+              Race them
+            </button>
+            <button class="btn" type="button" data-mode="one" aria-pressed="false">
+              One at a time
+            </button>
+          </div>
+          <div class="seg" role="group" aria-label="Method" data-part="algo-group" hidden>
+            <button class="btn" type="button" data-algo="bfs" aria-pressed="false">BFS</button>
+            <button class="btn" type="button" data-algo="dfs" aria-pressed="false">DFS</button>
+            <button class="btn" type="button" data-algo="dijkstra" aria-pressed="false">
+              Dijkstra
+            </button>
+            <button class="btn" type="button" data-algo="astar" aria-pressed="true">A*</button>
+            <button class="btn" type="button" data-algo="weighted" aria-pressed="false">
+              Weighted A*
+            </button>
+            <button class="btn" type="button" data-algo="greedy" aria-pressed="false">
+              Greedy
+            </button>
+          </div>
+          <div class="seg lab-also" role="group" aria-labelledby="pf-also" data-part="also-group">
+            <span class="label" id="pf-also">Also race</span>
+            <label class="lab-check"
+              ><input type="checkbox" data-part="weighted" /> Weighted A* (faster, may pay
+              more)</label
+            >
+            <label class="lab-check"
+              ><input type="checkbox" data-part="greedy" /> Greedy best-first (fastest, no
+              promise)</label
+            >
+          </div>
+          <div class="seg" role="group" aria-label="Map">
+            <button class="btn" type="button" data-map="crossing" aria-pressed="true">
+              Mud crossing
+            </button>
+            <button class="btn" type="button" data-map="open" aria-pressed="false">
+              Open field
+            </button>
+            <button class="btn" type="button" data-map="maze" aria-pressed="false">New maze</button>
+            <button class="btn" type="button" data-map="walls" aria-pressed="false">
+              Random walls
+            </button>
+            <button class="btn" type="button" data-map="patches" aria-pressed="false">
+              Mud patches
+            </button>
+            <button class="btn" type="button" data-map="walled" aria-pressed="false">
+              Walled-in goal
+            </button>
+          </div>
+          <div class="seg" role="group" aria-label="Drawing tool" aria-describedby="pf-tools-help">
+            <span class="label">Draw</span>
+            <button class="btn" type="button" data-tool="wall" aria-pressed="true">Wall</button>
+            <button class="btn" type="button" data-tool="mud" aria-pressed="false">Mud</button>
+            <button class="btn" type="button" data-tool="open" aria-pressed="false">Erase</button>
+            <button class="btn" type="button" data-tool="start" aria-pressed="false">
+              Move start
+            </button>
+            <button class="btn" type="button" data-tool="goal" aria-pressed="false">
+              Move goal
+            </button>
+          </div>
+          <p class="lab-help" id="pf-tools-help">
+            Tap or click a square to draw on it; drag with a mouse to paint. On a map, the arrow
+            keys move, Space draws, and S or G moves the start or goal.
+          </p>
+        </div>
+
+        <p class="lab-info mono" data-part="map-info">Mud crossing · 31 × 19 squares</p>
+        <div class="lab-boards" data-part="boards">
+          <figure class="lab-board">
+            <figcaption>
+              <span class="lab-board-name">BFS</span> <span class="lab-board-stat mono">ready</span>
+            </figcaption>
+            <div class="lab-scroll"><canvas></canvas></div>
+          </figure>
+          <figure class="lab-board">
+            <figcaption>
+              <span class="lab-board-name">DFS</span> <span class="lab-board-stat mono">ready</span>
+            </figcaption>
+            <div class="lab-scroll"><canvas></canvas></div>
+          </figure>
+          <figure class="lab-board">
+            <figcaption>
+              <span class="lab-board-name">Dijkstra</span>
+              <span class="lab-board-stat mono">ready</span>
+            </figcaption>
+            <div class="lab-scroll"><canvas></canvas></div>
+          </figure>
+          <figure class="lab-board">
+            <figcaption>
+              <span class="lab-board-name">A*</span> <span class="lab-board-stat mono">ready</span>
+            </figcaption>
+            <div class="lab-scroll"><canvas></canvas></div>
+          </figure>
+        </div>
+        <ul class="pf-legend lab-legend" aria-label="Key">
+          <li class="pf-start">Start</li>
+          <li class="pf-goal">Goal</li>
+          <li class="pf-wall">Wall</li>
+          <li class="pf-mud">Mud</li>
+          <li class="pf-frontier">Waiting</li>
+          <li class="pf-visited">Explored (lighter = earlier)</li>
+          <li class="pf-path">Route found</li>
+        </ul>
+        <p class="lab-cursor mono" data-part="cursor" aria-live="polite"></p>
+
+        <div class="demo-controls lab-dock" data-needs-js>
+          <button class="btn btn-primary" type="button" data-part="play">Play</button>
+          <button class="btn" type="button" data-part="step">Step</button>
+          <button class="btn" type="button" data-part="finish">Finish</button>
+          <button class="btn" type="button" data-part="reset">Reset</button>
+        </div>
+        <p class="demo-readout" data-part="readout" aria-live="polite">
+          4 searches on the same map. Press Play to race them, or Step to watch one square at a
+          time.
+        </p>
+        <p class="sim-nojs" data-part="nojs">
+          The playground needs JavaScript to run. On the starting map, A* and Dijkstra's algorithm
+          both find the cheapest route round the mud (34 moves, cost 34); A* explores 150 squares,
+          Dijkstra's algorithm 464. BFS takes the fewest moves (22) through the mud, costing 50. DFS
+          wanders: 116 moves, cost 144. The table shows the details.
+        </p>
+
+        <div class="lab-table">
+          <table>
+            <caption class="label">
+              Results
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Explored</th>
+                <th scope="col">Moves</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Cheapest?</th>
+                <th scope="col">Promise</th>
+                <th scope="col">Most waiting</th>
+                <th scope="col">Added</th>
+                <th scope="col">Removed</th>
+                <th scope="col">Neighbours checked</th>
+              </tr>
+            </thead>
+            <tbody data-part="results">
+              <tr>
+                <th scope="row">BFS</th>
+                <td data-label="Explored">414</td>
+                <td data-label="Moves">22 (fewest)</td>
+                <td data-label="Cost">50</td>
+                <td data-label="Cheapest?">No: 16 more</td>
+                <td data-label="Promise">Fewest moves</td>
+                <td data-label="Most waiting">28</td>
+                <td data-label="Added">432</td>
+                <td data-label="Removed">414</td>
+                <td data-label="Neighbours checked">1,598</td>
+              </tr>
+              <tr>
+                <th scope="row">DFS</th>
+                <td data-label="Explored">117</td>
+                <td data-label="Moves">116</td>
+                <td data-label="Cost">144</td>
+                <td data-label="Cheapest?">No: 110 more</td>
+                <td data-label="Promise">Nothing</td>
+                <td data-label="Most waiting">122</td>
+                <td data-label="Added">238</td>
+                <td data-label="Removed">117</td>
+                <td data-label="Neighbours checked">414</td>
+              </tr>
+              <tr>
+                <th scope="row">Dijkstra</th>
+                <td data-label="Explored">464</td>
+                <td data-label="Moves">34</td>
+                <td data-label="Cost">34</td>
+                <td data-label="Cheapest?">Yes</td>
+                <td data-label="Promise">Cheapest</td>
+                <td data-label="Most waiting">37</td>
+                <td data-label="Added">495</td>
+                <td data-label="Removed">464</td>
+                <td data-label="Neighbours checked">1,786</td>
+              </tr>
+              <tr>
+                <th scope="row">A*</th>
+                <td data-label="Explored">150</td>
+                <td data-label="Moves">34</td>
+                <td data-label="Cost">34</td>
+                <td data-label="Cheapest?">Yes</td>
+                <td data-label="Promise">Cheapest</td>
+                <td data-label="Most waiting">74</td>
+                <td data-label="Added">223</td>
+                <td data-label="Removed">150</td>
+                <td data-label="Neighbours checked">593</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="sim-more" data-needs-js>
+          <summary>Precise settings</summary>
+          <div class="sim-advanced lab-settings">
+            <label
+              >Map size for generated maps
+              <select data-part="size">
+                <option value="small">Small, 15 × 9</option>
+                <option value="medium" selected>Medium, 31 × 19</option>
+                <option value="large">Large, 61 × 37</option>
+              </select>
+            </label>
+            <label
+              >Mud cost per square
+              <span class="lab-range"
+                ><input type="range" min="1" max="9" step="1" value="5" data-part="mud" />
+                <output class="mono" data-part="mud-out">5</output></span
+              >
+            </label>
+            <label
+              >Weighted A*: how much it trusts its guess, w (1 is plain A*)
+              <span class="lab-range"
+                ><input type="range" min="0" max="3" step="0.25" value="2" data-part="weight" />
+                <output class="mono" data-part="weight-out">2</output></span
+              >
+            </label>
+            <label
+              >Seed for generated maps
+              <input type="number" min="1" max="9999" step="1" value="1" data-part="seed" />
+            </label>
+            <label class="lab-check"
+              ><input type="checkbox" data-part="zoom" /> Bigger squares (scroll sideways)</label
+            >
+            <label class="lab-check"
+              ><input type="checkbox" data-part="drag" /> Paint by dragging on touch screens (the
+              map stops scrolling the page)</label
+            >
+            <p class="lab-help">
+              Equal priorities are broken the same way every time: the square nearer the goal first,
+              then the one added first. Neighbours are looked at up, right, down, left.
+            </p>
+            <div class="demo-controls">
+              <button class="btn" type="button" data-part="copy">Copy a link to this map</button>
+            </div>
+            <p class="lab-help" data-part="copy-out" aria-live="polite"></p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section sim-try" aria-labelledby="try-h">
+        <h2 id="try-h" class="label">Try these</h2>
+        <ol class="sim-experiments" role="list">
+          <li>
+            <h3>Fewest moves, or cheapest?</h3>
+            <p>A band of mud sits between start and goal. Mud costs 5 to cross, open ground 1.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> will the route with the fewest moves also be the
+              cheapest?
+            </p>
+            <button class="btn" type="button" data-experiment="cost" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-cost" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Why does A* look ahead?</h3>
+            <p>An empty field. Dijkstra's algorithm and A* both promise the cheapest route.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> how many squares will each need to explore?
+            </p>
+            <button class="btn" type="button" data-experiment="ahead" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-ahead" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>A* without a guess</h3>
+            <p>
+              Race Weighted A* with w = 0, so it ignores the distance still to go, next to
+              Dijkstra's algorithm and plain A*.
+            </p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> how will it compare with Dijkstra's algorithm?
+            </p>
+            <button class="btn" type="button" data-experiment="guess" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-guess" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Greed is fast but wrong</h3>
+            <p>
+              Add Weighted A* trusting its guess three times as much (w = 3), and greedy best-first,
+              which trusts only the guess.
+            </p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> will they still find the cheapest route?
+            </p>
+            <button class="btn" type="button" data-experiment="greed" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-greed" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Where does DFS go?</h3>
+            <p>On an empty field, compare the route DFS finds with the route BFS finds.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> will DFS head straight for the goal?
+            </p>
+            <button class="btn" type="button" data-experiment="wander" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-wander" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>No way through</h3>
+            <p>The goal is sealed inside a ring of walls.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> how quickly will each method give up?
+            </p>
+            <button class="btn" type="button" data-experiment="blocked" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-blocked" aria-live="polite"></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="going-on-h">
+        <h2 id="going-on-h" class="label">What's going on</h2>
+        <div class="prose">
+          <p>
+            Every method keeps a <dfn>waiting list</dfn> of squares it knows how to reach but has
+            not explored yet. Each step it takes one square off the list, explores it, and adds that
+            square's neighbours. The only difference between the methods is
+            <strong>which square comes off the list next</strong>.
+          </p>
+          <p>
+            <strong>BFS</strong> takes the square that has waited longest, so it spreads out in
+            rings and finds the route with the fewest moves, ignoring mud.
+            <strong>DFS</strong> takes the square added most recently, so it dives down one route
+            and promises nothing. <strong>Dijkstra's algorithm</strong> takes the square that has
+            been cheapest to reach, so its route is always the cheapest. <strong>A*</strong> adds a
+            guess of the distance still to go, so it heads for the goal and usually explores far
+            less, while still finding the cheapest route. <strong>Weighted A*</strong> trusts that
+            guess more (w times as much): it explores less again, but may pay more.
+            <strong>Greedy best-first</strong> trusts only the guess: very fast, but no promise at
+            all.
+          </p>
+          <p>
+            Explored squares are not the only cost. The table also counts how often each method adds
+            to and removes from its waiting list, and how many neighbours it checks. These are
+            counts of work, not timings: how long each operation takes depends on the computer.
+          </p>
+          <p>
+            Learn the basics first in
+            <a href="/computer-science/#graphs">Computer Science chapter 5</a>, and why
+            counting operations matters in
+            <a href="/computer-science/#complexity">chapter 6</a>.
+          </p>
+        </div>
+      </section>
+
+      <details class="deeper sim-deeper">
+        <summary>
+          Go deeper <span class="label">The model, the guarantees and the counts</span>
+        </summary>
+        <div class="deeper-body">
+          <h3>The map as a graph</h3>
+          <p>
+            Each square that is not a wall is a node. It is joined to its neighbours up, right, down
+            and left; there are no diagonal moves. Moving onto a square costs that square's price: 1
+            for open ground and the mud cost (1 to 9, default 5) for mud. A route's cost is the sum
+            of the prices of every square it enters after the start.
+          </p>
+          <h3>What each method promises</h3>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">Waiting list</th>
+                <th scope="col">Next square</th>
+                <th scope="col">Guarantee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BFS</td>
+                <td>Queue (first in, first out)</td>
+                <td>Waited longest</td>
+                <td>Fewest moves; ignores costs</td>
+              </tr>
+              <tr>
+                <td>DFS</td>
+                <td>Stack (last in, first out)</td>
+                <td>Added most recently</td>
+                <td>Finds a route if one exists; nothing about its length or cost</td>
+              </tr>
+              <tr>
+                <td>Dijkstra</td>
+                <td>Priority queue on g</td>
+                <td>Lowest cost so far, g</td>
+                <td>Cheapest route, because no move costs less than 0</td>
+              </tr>
+              <tr>
+                <td>A*</td>
+                <td>Priority queue on g + h</td>
+                <td>Lowest g + h</td>
+                <td>Cheapest route, because h never overestimates</td>
+              </tr>
+              <tr>
+                <td>Weighted A*</td>
+                <td>Priority queue on g + w·h</td>
+                <td>Lowest g + w·h</td>
+                <td>
+                  w = 0: the same as Dijkstra, so cheapest. 0 &lt; w &lt; 1: cheapest. w = 1: the
+                  same as A*, so cheapest. w &gt; 1: at most w times the cheapest
+                </td>
+              </tr>
+              <tr>
+                <td>Greedy best-first</td>
+                <td>Priority queue on h</td>
+                <td>Looks closest to the goal</td>
+                <td>Nothing about length or cost</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>The guess, h.</strong> A* uses the Manhattan distance: columns apart plus rows
+            apart. Every move costs at least 1, so h never overestimates the remaining cost (it is
+            <dfn>admissible</dfn>), and it changes by at most 1 per move while every move costs at
+            least 1 (it is <dfn>consistent</dfn>). Under those conditions Hart, Nilsson and Raphael
+            (1968) showed that A* finds a cheapest route.
+          </p>
+          <p>
+            <strong>Weighted A* across its range.</strong> Weighted A* multiplies the guess by w (0
+            to 3 here). <em>w = 0:</em> there is no guess, so it explores in exactly the same order
+            as Dijkstra's algorithm. <em>0 &lt; w ≤ 1:</em> a smaller guess still never
+            overestimates and is still consistent, so the route is the cheapest; w = 1 is plain A*.
+            Smaller w only makes it explore more. <em>w &gt; 1:</em> the guess may now overestimate,
+            so the cheapest route can be missed, but the route found costs at most w times the
+            cheapest. Pohl (1970) studied weighting the guess against the cost so far. This page
+            never reopens a square it has explored, and Likhachev, Gordon and Thrun (2003) showed
+            that the w-times bound still holds then.
+          </p>
+          <p>
+            These promises rely on four things this page does, and its tests check them: every move
+            costs at least 1; the guess is 0 at the goal and admissible and consistent; a search
+            stops only when the goal comes off the waiting list, not when it is first added; and an
+            explored square is never reopened. Tests run every weight from 0 to 3 in steps of 0.25
+            on hundreds of random maps with mud costs from 1 to 9.
+          </p>
+          <p>
+            <strong>One square, one exploration.</strong> In the priority-queue methods, when a
+            cheaper way to a waiting square is found, a new entry is added and the old one is
+            skipped when it comes off the list. That is why "Removed" can be larger than "Explored".
+            A square is never explored twice.
+          </p>
+          <h3>What the counts mean</h3>
+          <ul>
+            <li><strong>Explored:</strong> squares taken off the list and expanded.</li>
+            <li><strong>Added, Removed:</strong> entries put on and taken off the waiting list.</li>
+            <li>
+              <strong>Most waiting:</strong> the largest number of entries on the list at once, a
+              measure of memory.
+            </li>
+            <li><strong>Neighbours checked:</strong> neighbouring squares looked at.</li>
+          </ul>
+          <p>
+            Each method stops as soon as it explores the goal. Equal priorities go to the square
+            nearer the goal, then to the one added first, so every run is reproducible; a different
+            tie-breaking rule can change how many squares are explored, but not the cost of
+            Dijkstra's or A*'s route. Generated mazes are perfect mazes, carved by a seeded
+            recursive backtracker: there is exactly one route between any two open squares.
+          </p>
+          <h3>Limits</h3>
+          <p>
+            Four-way moves only; no diagonals, no one-way streets and no negative costs. Real route
+            planners for road maps add a great deal of preprocessing on top of these ideas.
+          </p>
+          <h3 class="label">Sources</h3>
+          <ol class="sources">
+            <li>
+              E. W. Dijkstra, "A note on two problems in connexion with graphs", Numerische
+              Mathematik 1, 269–271, 1959.
+              <a href="https://doi.org/10.1007/BF01386390">doi:10.1007/BF01386390</a>.
+            </li>
+            <li>
+              P. E. Hart, N. J. Nilsson and B. Raphael, "A Formal Basis for the Heuristic
+              Determination of Minimum Cost Paths", IEEE Transactions on Systems Science and
+              Cybernetics 4(2), 100–107, 1968.
+              <a href="https://doi.org/10.1109/TSSC.1968.300136">doi:10.1109/TSSC.1968.300136</a>.
+            </li>
+            <li>
+              I. Pohl, "Heuristic search viewed as path finding in a graph", Artificial Intelligence
+              1(3–4), 193–204, 1970.
+              <a href="https://doi.org/10.1016/0004-3702(70)90007-X"
+                >doi:10.1016/0004-3702(70)90007-X</a
+              >.
+            </li>
+            <li>
+              M. Likhachev, G. J. Gordon and S. Thrun, "ARA*: Anytime A* with Provable Bounds on
+              Sub-Optimality", Advances in Neural Information Processing Systems 16 (NIPS 2003),
+              767–774.
+              <a
+                href="https://papers.nips.cc/paper_files/paper/2003/hash/ee8fe9093fbbb687bef15a38facc44d2-Abstract.html"
+                >Proceedings page</a
+              >.
+            </li>
+            <li>
+              T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+              <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: chapters on
+              elementary graph algorithms and single-source shortest paths.
+            </li>
+          </ol>
+        </div>
+      </details>
+      <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Back to the chapter</span><a href="/computer-science/#graphs">Computer Science chapter 5: graphs →</a><span class="topic-end-desc">How does a map find the best route?</span></li><li><span class="label">Back to the Lab</span><a href="/lab/">All experiments →</a><span class="topic-end-desc">You&#39;ve reached the last one. Run any of them again.</span></li></ul><p class="topic-end-more"><a href="/learn/">Back to Learn</a></p></nav>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

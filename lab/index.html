@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lab — FastenSilicon</title>
+    <meta
+      name="description"
+      content="Experiments you can run yourself: change the inputs and see what happens to wafer yield, caches and route-finding. Each one explains what it simulates and what it leaves out."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/main-DtGPnH7S.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab" aria-current="page">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame" tabindex="-1">
+      <header class="page-head">
+        <p class="label">Experiment</p>
+        <h1>Lab</h1>
+        <p class="lead">
+          Experiments you can run yourself. Each one explains what it simulates, what it leaves out,
+          and why.
+        </p>
+      </header>
+      <section class="section" aria-labelledby="modules-h">
+        <h2 id="modules-h" class="label">Modules</h2>
+        <ol class="index" role="list"><li><div class="index-row lab-entry"><span class="index-num mono">01</span><a class="index-title" href="/lab/wafer-yield/">Wafer Yield Simulator</a><span class="index-desc"><span class="lab-question">Why can&#39;t every chip on a wafer be used?</span> Make a wafer of chips, add tiny imperfections, and find out how many chips survive.<span class="lab-from">Starts from <a href="/silicon/#yield">Silicon chapter 7: yield</a></span></span></div></li><li><div class="index-row lab-entry"><span class="index-num mono">02</span><a class="index-title" href="/lab/cache/">Cache Simulator</a><span class="index-desc"><span class="lab-question">Why does the same work run faster or slower depending on how you read memory?</span> Build a small cache, feed it a pattern of memory reads, and compare caches hit by hit on the same reads.<span class="lab-from">Starts from <a href="/architecture/#caching">Architecture chapter 4: caching</a>, <a href="/architecture/#memory">chapter 3: memory</a></span></span></div></li><li><div class="index-row lab-entry"><span class="index-num mono">03</span><a class="index-title" href="/lab/pathfinding/">Pathfinding Playground</a><span class="index-desc"><span class="lab-question">Six ways to find a route: which is fastest, and which is right?</span> Draw a map and race BFS, DFS, Dijkstra, A*, Weighted A* and greedy best-first across it, counting every square each one explores.<span class="lab-from">Starts from <a href="/computer-science/#graphs">Computer Science chapter 5: graphs</a>, <a href="/computer-science/#complexity">chapter 6: complexity</a></span></span></div></li></ol>
+      </section>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

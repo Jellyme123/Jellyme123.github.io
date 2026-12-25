@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Cache Simulator — FastenSilicon</title>
+    <meta
+      name="description"
+      content="Build a small cache, feed it a pattern of memory reads, and watch every hit and miss. Compare block sizes, placement and replacement rules on exactly the same reads."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/lab-cache-CDlweFDc.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-DtGPnH7S.js">
+    <link rel="modulepreload" crossorigin href="/assets/demo-CgNYcdox.js">
+    <link rel="modulepreload" crossorigin href="/assets/player-DSscDAYG.js">
+    <link rel="modulepreload" crossorigin href="/assets/rng-C0tIy4XM.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab" aria-current="true">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame sim lab" tabindex="-1">
+      <header class="page-head sim-head">
+        <p class="label"><a href="/lab/">Lab</a> · Cache Simulator</p>
+        <h1>Why does the same work run faster or slower depending on how you read memory?</h1>
+        <p class="lead">
+          A cache keeps copies of recently used memory close to the processor. Choose how big it is,
+          how much it copies at a time and where copies may go, then watch a program's reads hit or
+          miss, one at a time.
+        </p>
+      </header>
+
+      <ul class="ai-facts" aria-label="What is real here">
+        <li>
+          <span>Hits and misses</span><strong class="is-real">Computed here</strong>: every read is
+          simulated
+        </li>
+        <li>
+          <span>Cache and reads</span><strong class="is-yours">Set by you</strong>, or a preset
+          pattern
+        </li>
+        <li>
+          <span>Time per read</span><strong class="is-madeup">Assumed</strong>: 1 cycle for a hit, a
+          miss 100 more (101 in all); an estimate, not a measurement
+        </li>
+        <li>
+          <span>Left out</span><strong class="is-madeup">Simplified</strong>: reads only, one cache
+          level, no prefetching
+        </li>
+      </ul>
+
+      <section class="lab-main" aria-label="Simulator" data-lab="cache">
+        <div class="lab-toolbar" data-needs-js>
+          <div class="seg" role="group" aria-label="What the program reads">
+            <span class="label">Reads</span>
+            <button class="btn" type="button" data-pattern="order" aria-pressed="true">
+              In order
+            </button>
+            <button class="btn" type="button" data-pattern="loop" aria-pressed="false">
+              A small loop
+            </button>
+            <button class="btn" type="button" data-pattern="stride" aria-pressed="false">
+              Every 4th number
+            </button>
+            <button class="btn" type="button" data-pattern="pair" aria-pressed="false">
+              Two arrays at once
+            </button>
+            <button class="btn" type="button" data-pattern="rows" aria-pressed="false">
+              Table by rows
+            </button>
+            <button class="btn" type="button" data-pattern="cols" aria-pressed="false">
+              Table by columns
+            </button>
+            <button class="btn" type="button" data-pattern="random" aria-pressed="false">
+              Random
+            </button>
+            <button class="btn" type="button" data-pattern="own" aria-pressed="false">
+              Your own
+            </button>
+          </div>
+          <div class="lab-own" data-part="own-box" hidden>
+            <label for="cache-own"
+              >Addresses to read, separated by spaces or commas (decimal, or hexadecimal like
+              0x40)</label
+            >
+            <textarea id="cache-own" data-part="own" rows="3" spellcheck="false">
+0 4 8 12 64 68 0 4 128 0</textarea>
+            <p class="sim-error" data-part="own-error" role="alert"></p>
+          </div>
+          <p class="lab-help" data-part="pattern-info">
+            Reads an array of 64 numbers (256 bytes) in order, twice: 128 reads.
+          </p>
+          <div class="demo-controls">
+            <button class="btn" type="button" data-part="compare" aria-pressed="false">
+              Compare with a second cache
+            </button>
+            <label class="lab-check lab-advanced"
+              ><input type="checkbox" data-part="advanced" /> Advanced view: why each miss
+              happened</label
+            >
+          </div>
+          <p class="lab-help" data-part="advanced-note" hidden>
+            Advanced view, for least-recently-used caches only. Each miss is compared with an
+            imaginary yardstick cache: the same number of lines, blocks allowed anywhere, also least
+            recently used, reading the same addresses. <strong>First use</strong>: the block was
+            never read before. <strong>Not enough space</strong>: the yardstick misses too.
+            <strong>Same place</strong>: the yardstick would have hit, so the miss came from where
+            blocks may go. The yardstick is a convention (Hill and Smith, 1989), not a real cache;
+            for other replacement rules it would not be a fair yardstick, so no split is shown.
+          </p>
+        </div>
+
+        <div class="cache-columns" data-part="columns">
+          <section class="cache-col" aria-labelledby="cache-title-A">
+            <h2 class="cache-title" id="cache-title-A" data-part="title">Cache A</h2>
+            <div class="cache-controls">
+              <div class="seg" role="group" aria-label="Cache size">
+                <span class="label">Size</span>
+                <button class="btn" type="button" data-size="64" aria-pressed="false">
+                  Small, 64 B
+                </button>
+                <button class="btn" type="button" data-size="128" aria-pressed="true">
+                  Medium, 128 B
+                </button>
+                <button class="btn" type="button" data-size="256" aria-pressed="false">
+                  Large, 256 B
+                </button>
+              </div>
+              <div class="seg" role="group" aria-label="Block size: how much is copied in at once">
+                <span class="label">Blocks</span>
+                <button class="btn" type="button" data-block="4" aria-pressed="false">
+                  Small, 4 B
+                </button>
+                <button class="btn" type="button" data-block="16" aria-pressed="true">
+                  Large, 16 B
+                </button>
+              </div>
+              <div class="seg" role="group" aria-label="Where can a block go?">
+                <span class="label">Where can a block go?</span>
+                <button class="btn" type="button" data-where="one" aria-pressed="false">
+                  One place
+                </button>
+                <button class="btn" type="button" data-where="two" aria-pressed="true">
+                  Two places
+                </button>
+                <button class="btn" type="button" data-where="any" aria-pressed="false">
+                  Anywhere
+                </button>
+              </div>
+              <label class="cache-policy"
+                ><span class="label">When full, replace</span>
+                <select data-part="policy">
+                  <option value="lru">Least recently used</option>
+                  <option value="fifo">Oldest first</option>
+                  <option value="random">Random</option>
+                  <option value="opt">Best possible (sees the future)</option>
+                </select>
+              </label>
+              <details class="sim-more">
+                <summary>Exact numbers</summary>
+                <div class="sim-advanced lab-settings">
+                  <label
+                    >Block size, bytes
+                    <select data-part="x-block">
+                      <option>1</option>
+                      <option>2</option>
+                      <option>4</option>
+                      <option>8</option>
+                      <option>16</option>
+                      <option>32</option>
+                      <option>64</option>
+                    </select>
+                  </label>
+                  <label
+                    >Lines (1–64)
+                    <input type="number" min="1" max="64" step="1" data-part="x-lines" />
+                  </label>
+                  <label
+                    >Ways per set
+                    <input type="number" min="1" max="64" step="1" data-part="x-ways" />
+                  </label>
+                  <label
+                    >Seed for Random
+                    <input type="number" min="1" max="9999" step="1" data-part="x-seed" />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <p class="lab-help" data-part="describe">
+              128 bytes: 8 lines of 16 bytes, 4 sets of 2; each block can go in 2 places; replaces
+              least recently used.
+            </p>
+            <p class="sim-error" data-part="problems" role="alert"></p>
+            <p class="cache-now" data-part="now">Waiting for the first read.</p>
+            <ol class="cache-grid" role="list" data-part="grid" aria-label="Cache contents">
+              <li class="cache-set">
+                <span class="cache-set-label mono">set 0</span>
+                <ol class="cache-lines" role="list">
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                </ol>
+              </li>
+              <li class="cache-set">
+                <span class="cache-set-label mono">set 1</span>
+                <ol class="cache-lines" role="list">
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                </ol>
+              </li>
+              <li class="cache-set">
+                <span class="cache-set-label mono">set 2</span>
+                <ol class="cache-lines" role="list">
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                </ol>
+              </li>
+              <li class="cache-set">
+                <span class="cache-set-label mono">set 3</span>
+                <ol class="cache-lines" role="list">
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                  <li class="cl is-empty"><span class="cl-range">empty</span></li>
+                </ol>
+              </li>
+            </ol>
+            <ol class="cache-tape" data-part="tape" aria-hidden="true">
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ol>
+            <p class="lab-help" data-part="tape-more"></p>
+            <p class="cache-stats mono" data-part="stats">No reads yet.</p>
+            <p class="lab-help" data-part="estimate"></p>
+          </section>
+        </div>
+        <p class="lab-help" data-part="fair" aria-live="polite"></p>
+
+        <div class="demo-controls lab-dock" data-needs-js>
+          <button class="btn btn-primary" type="button" data-part="play">Play</button>
+          <button class="btn" type="button" data-part="step">Step</button>
+          <button class="btn" type="button" data-part="finish">Finish</button>
+          <button class="btn" type="button" data-part="reset">Reset</button>
+        </div>
+        <p class="visually-hidden" data-part="status" role="status"></p>
+        <p class="demo-readout" data-part="readout" aria-live="polite">
+          Press Play to read 128 addresses one by one, or Step to go one read at a time.
+        </p>
+        <p class="sim-nojs" data-part="nojs">
+          The simulator needs JavaScript to run. With the starting settings (a 128-byte cache of
+          16-byte blocks, each block allowed in two places), reading 64 numbers in order twice: 96
+          of 128 reads hit (75%). Each miss brings in four numbers, so the next three reads hit. The
+          second pass is no better than the first: the 256-byte array is twice the size of the
+          cache.
+        </p>
+
+        <details class="sim-more" data-needs-js>
+          <summary>Precise settings for the reads</summary>
+          <div class="sim-advanced lab-settings">
+            <label
+              >Numbers in the array (table side for tables)
+              <input type="number" min="1" max="1024" step="1" data-part="length" />
+            </label>
+            <label
+              >Read every k-th number
+              <input type="number" min="1" max="256" step="1" data-part="stride" />
+            </label>
+            <label
+              >Passes (reads, for Random)
+              <input type="number" min="1" max="10000" step="1" data-part="passes" />
+            </label>
+            <label
+              >Random seed
+              <input type="number" min="1" max="9999" step="1" data-part="pattern-seed" />
+            </label>
+            <label
+              >Hit time: cycles every read takes (assumed)
+              <input type="number" min="0" max="1000" step="1" value="1" data-part="hit-time" />
+            </label>
+            <label
+              >Additional miss penalty: extra cycles a miss adds (assumed)
+              <input type="number" min="0" max="10000" step="1" value="100" data-part="miss-time" />
+            </label>
+            <label class="lab-check"
+              ><input type="checkbox" data-part="show-bits" /> Show addresses in binary, split into
+              tag, set and offset</label
+            >
+            <div class="demo-controls">
+              <button class="btn" type="button" data-part="copy">
+                Copy a link to this experiment
+              </button>
+            </div>
+            <p class="lab-help" data-part="copy-out" aria-live="polite"></p>
+          </div>
+        </details>
+
+        <template data-part="column-template">
+          <section class="cache-col" aria-labelledby="cache-title">
+            <h2 class="cache-title" id="cache-title" data-part="title">Cache A</h2>
+            <div class="cache-controls">
+              <div class="seg" role="group" aria-label="Cache size">
+                <span class="label">Size</span>
+                <button class="btn" type="button" data-size="64" aria-pressed="false">
+                  Small, 64 B
+                </button>
+                <button class="btn" type="button" data-size="128" aria-pressed="false">
+                  Medium, 128 B
+                </button>
+                <button class="btn" type="button" data-size="256" aria-pressed="false">
+                  Large, 256 B
+                </button>
+              </div>
+              <div class="seg" role="group" aria-label="Block size: how much is copied in at once">
+                <span class="label">Blocks</span>
+                <button class="btn" type="button" data-block="4" aria-pressed="false">
+                  Small, 4 B
+                </button>
+                <button class="btn" type="button" data-block="16" aria-pressed="false">
+                  Large, 16 B
+                </button>
+              </div>
+              <div class="seg" role="group" aria-label="Where can a block go?">
+                <span class="label">Where can a block go?</span>
+                <button class="btn" type="button" data-where="one" aria-pressed="false">
+                  One place
+                </button>
+                <button class="btn" type="button" data-where="two" aria-pressed="false">
+                  Two places
+                </button>
+                <button class="btn" type="button" data-where="any" aria-pressed="false">
+                  Anywhere
+                </button>
+              </div>
+              <label class="cache-policy"
+                ><span class="label">When full, replace</span>
+                <select data-part="policy">
+                  <option value="lru">Least recently used</option>
+                  <option value="fifo">Oldest first</option>
+                  <option value="random">Random</option>
+                  <option value="opt">Best possible (sees the future)</option>
+                </select>
+              </label>
+              <details class="sim-more">
+                <summary>Exact numbers</summary>
+                <div class="sim-advanced lab-settings">
+                  <label
+                    >Block size, bytes
+                    <select data-part="x-block">
+                      <option>1</option>
+                      <option>2</option>
+                      <option>4</option>
+                      <option>8</option>
+                      <option>16</option>
+                      <option>32</option>
+                      <option>64</option>
+                    </select>
+                  </label>
+                  <label
+                    >Lines (1–64)
+                    <input type="number" min="1" max="64" step="1" data-part="x-lines" />
+                  </label>
+                  <label
+                    >Ways per set
+                    <input type="number" min="1" max="64" step="1" data-part="x-ways" />
+                  </label>
+                  <label
+                    >Seed for Random
+                    <input type="number" min="1" max="9999" step="1" data-part="x-seed" />
+                  </label>
+                </div>
+              </details>
+            </div>
+            <p class="lab-help" data-part="describe"></p>
+            <p class="sim-error" data-part="problems" role="alert"></p>
+            <p class="cache-now" data-part="now"></p>
+            <ol class="cache-grid" role="list" data-part="grid" aria-label="Cache contents"></ol>
+            <ol class="cache-tape" data-part="tape" aria-hidden="true"></ol>
+            <p class="lab-help" data-part="tape-more"></p>
+            <p class="cache-stats mono" data-part="stats"></p>
+            <p class="lab-help" data-part="estimate"></p>
+          </section>
+        </template>
+      </section>
+
+      <section class="section sim-try" aria-labelledby="try-h">
+        <h2 id="try-h" class="label">Try these</h2>
+        <ol class="sim-experiments" role="list">
+          <li>
+            <h3>Do neighbours come for free?</h3>
+            <p>Read 64 numbers in order with small blocks, then with large ones.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> does copying more at a time help when nothing is read
+              twice?
+            </p>
+            <button class="btn" type="button" data-experiment="neighbours" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-neighbours" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>When stepping hurts</h3>
+            <p>Read only every 4th number: each read is 16 bytes after the last.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> a quarter of the reads. Faster, or slower per read?
+            </p>
+            <button class="btn" type="button" data-experiment="stride" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-stride" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>The unlucky pair</h3>
+            <p>Read two arrays side by side, with one place per block, then with two.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> the cache has plenty of room. Will that be enough?
+            </p>
+            <button class="btn" type="button" data-experiment="pair" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-pair" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Just too big to fit</h3>
+            <p>Loop over five blocks with room for four. Compare two replacement rules.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> which does better: least recently used, or random?
+            </p>
+            <button class="btn" type="button" data-experiment="toobig" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-toobig" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Rows or columns?</h3>
+            <p>Read a 16 × 16 table of numbers down its columns, with two places or anywhere.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> does it matter which way you read the same numbers?
+            </p>
+            <button class="btn" type="button" data-experiment="table" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-table" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>More space, more misses?</h3>
+            <p>The same twelve reads, oldest-first replacement, with three lines and with four.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> can a bigger cache ever miss more?
+            </p>
+            <button class="btn" type="button" data-experiment="belady" hidden>Run it</button>
+            <p class="sim-exp-out" data-out="exp-belady" aria-live="polite"></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="going-on-h">
+        <h2 id="going-on-h" class="label">What's going on</h2>
+        <div class="prose">
+          <p>
+            Memory is slow and far away; the cache is small and close. Each time the program reads
+            an address, the cache checks whether it already holds a copy. If it does, that's a
+            <dfn>hit</dfn>. If not, it's a <dfn>miss</dfn>: the cache copies in the whole
+            <dfn>block</dfn> around that address, in case the neighbours are wanted next.
+          </p>
+          <p>
+            A cache can't put a block just anywhere, or finding it again would take too long. In the
+            simplest design each block has <strong>one place</strong> it must go. Others give each
+            block a small group of places, called a <dfn>set</dfn>, or let it go
+            <strong>anywhere</strong>. When the places are full, a <dfn>replacement rule</dfn>
+            decides which copy to throw out.
+          </p>
+          <p>
+            Misses happen for three reasons: the block was never read before, the cache is too small
+            to hold everything in use, or two blocks needed the same place. Each experiment above
+            shows one of them.
+          </p>
+          <p>
+            Start with the basics in
+            <a href="/architecture/#caching">Architecture chapter 4</a>, and why memory
+            distance matters in <a href="/architecture/#memory">chapter 3</a>.
+          </p>
+        </div>
+      </section>
+
+      <details class="deeper sim-deeper">
+        <summary>
+          Go deeper <span class="label">The model, the formulas and the limits</span>
+        </summary>
+        <div class="deeper-body">
+          <h3>Placement</h3>
+          <p>
+            The cache has L lines of B bytes each, grouped into S = L ÷ W sets of W lines ("W-way
+            set associative"). Byte address a belongs to block b = ⌊a ÷ B⌋, which may only go in set
+            s = b mod S; the rest of the block number, the tag t = ⌊b ÷ S⌋, is stored with the line
+            to tell blocks apart. W = 1 is a direct-mapped cache; S = 1 is fully associative. With B
+            and S powers of two, the address simply splits into bits: tag | set | offset. Turn on
+            the binary view in the precise settings to see it.
+          </p>
+          <h3>Replacement</h3>
+          <p>
+            When a set is full, <strong>least recently used</strong> (LRU) throws out the line read
+            longest ago; <strong>oldest first</strong> (first in, first out, FIFO) the line copied
+            in longest ago; <strong>random</strong> picks one with a seeded random number; and the
+            <strong>best possible</strong> (Bélády's optimal policy, OPT) throws out the block whose
+            next read is furthest in the future. OPT needs to know the future, so no real cache can
+            use it; here it is a yardstick. Ties go to the lowest-numbered line.
+          </p>
+          <p>
+            Bélády, Nelson and Shedler (1969) showed that with FIFO a larger memory can cause more
+            misses on the same reads. LRU and OPT are <dfn>stack algorithms</dfn> (Mattson and
+            colleagues, 1970): a bigger fully associative cache always holds everything a smaller
+            one would, so it never misses more.
+          </p>
+          <h3>The three kinds of miss</h3>
+          <p>
+            Following Hill and Smith (1989), each miss of an LRU cache is classified against a fully
+            associative LRU cache with the same number of lines that sees the same reads:
+            <strong>first use</strong> (compulsory) if the block was never read before;
+            <strong>not enough space</strong> (capacity) if the fully associative cache misses too;
+            <strong>same place</strong> (conflict) if it would have hit. The classification is shown
+            only in the advanced view and only for LRU caches, because the reference cache is LRU. A
+            set-associative LRU cache can occasionally hit where the reference cache misses; such
+            reads are simply hits, so the three counts always add up to the misses.
+          </p>
+          <h3>Average time per read</h3>
+          <p>
+            A standard estimate is average memory access time = hit time + miss rate × additional
+            miss penalty (Hennessy and Patterson). Every read pays the hit time; a miss also pays
+            the penalty, so a miss takes hit time + penalty in all: with the defaults, 1 + 100 = 101
+            cycles. The defaults are assumptions that match the 1 and 100 units of Architecture
+            chapter 4. The result is a model-based estimate, not a measurement of any processor.
+          </p>
+          <h3>Limits</h3>
+          <p>
+            Reads only: no writes, so no write-back or write-through. One level of cache, no
+            prefetcher, no other programs. Every read is one aligned number that never crosses a
+            block. Caches here have at most 64 lines, so the picture stays readable; real
+            first-level caches have hundreds of lines of 64 bytes.
+          </p>
+          <h3 class="label">Sources</h3>
+          <ol class="sources">
+            <li>
+              J. L. Hennessy and D. A. Patterson,
+              <cite>Computer Architecture: A Quantitative Approach</cite>, 6th ed., Morgan Kaufmann,
+              2017: Appendix B, "Review of Memory Hierarchy".
+            </li>
+            <li>
+              M. D. Hill and A. J. Smith, "Evaluating Associativity in CPU Caches", IEEE
+              Transactions on Computers 38(12), 1612–1630, 1989.
+              <a href="https://doi.org/10.1109/12.40842">doi:10.1109/12.40842</a>.
+            </li>
+            <li>
+              L. A. Bélády, "A study of replacement algorithms for a virtual-storage computer", IBM
+              Systems Journal 5(2), 78–101, 1966.
+              <a href="https://doi.org/10.1147/sj.52.0078">doi:10.1147/sj.52.0078</a>.
+            </li>
+            <li>
+              L. A. Bélády, R. A. Nelson and G. S. Shedler, "An anomaly in space-time
+              characteristics of certain programs running in a paging machine", Communications of
+              the ACM 12(6), 349–353, 1969.
+              <a href="https://doi.org/10.1145/363011.363155">doi:10.1145/363011.363155</a>.
+            </li>
+            <li>
+              R. L. Mattson, J. Gecsei, D. R. Slutz and I. L. Traiger, "Evaluation techniques for
+              storage hierarchies", IBM Systems Journal 9(2), 78–117, 1970.
+              <a href="https://doi.org/10.1147/sj.92.0078">doi:10.1147/sj.92.0078</a>.
+            </li>
+          </ol>
+        </div>
+      </details>
+      <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Back to the chapter</span><a href="/architecture/#caching">Architecture chapter 4: caching →</a><span class="topic-end-desc">Why does keeping recent data close make a computer faster?</span></li><li><span class="label">Next experiment</span><a href="/lab/pathfinding/">Pathfinding Playground →</a><span class="topic-end-desc">Six ways to find a route: which is fastest, and which is right?</span></li></ul><p class="topic-end-more"><a href="/learn/">Back to Learn</a></p></nav>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

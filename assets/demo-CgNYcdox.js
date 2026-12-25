@@ -1,0 +1,1 @@
+function e(e,t){let n=e.querySelector(`[data-part="${t}"]`);if(!n)throw Error(`Demo part "${t}" missing`);return n}function t(e){e.querySelectorAll(`[data-needs-js]`).forEach(e=>e.hidden=!1)}var n=()=>matchMedia(`(prefers-reduced-motion: reduce)`).matches;function r(e,t){for(let n of e)n.setAttribute(`aria-pressed`,String(n===t))}export{r as i,n,t as r,e as t};

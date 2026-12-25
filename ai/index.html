@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI — FastenSilicon</title>
+    <meta
+      name="description"
+      content="How does a machine learn from examples? Train a classifier, build a neural network, tokenize your own text, compute attention, and watch a tiny language model write."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/main-DtGPnH7S.js"></script>
+    <script type="module" crossorigin src="/assets/preload-helper-Cn6sJ6Qr.js"></script>
+    <script type="module" crossorigin src="/assets/learn-D551S2Lh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn" aria-current="true">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame" tabindex="-1">
+      <header class="page-head">
+        <p class="label"><a href="/learn/">Learn</a> / AI</p>
+        <h1>How machines learn from examples</h1>
+        <p class="lead">
+          How does a machine learn from examples? Train a computer to sort fruit, build a small
+          neural network, turn your own words into numbers, and watch a tiny language model write.
+          Everything runs in your browser. No programming or maths needed.
+        </p>
+      </header>
+      <div class="learn-layout">
+        <nav class="chapter-index" aria-label="Chapters">
+          <details open>
+            <summary class="label">Chapters</summary>
+            <ol role="list">
+              <li>
+                <a href="#learning"
+                  ><span class="mono">01</span><span>How does a computer learn?</span></a
+                >
+              </li>
+              <li>
+                <a href="#neurons"
+                  ><span class="mono">02</span><span>What is a neural network?</span></a
+                >
+              </li>
+              <li>
+                <a href="#tokens"
+                  ><span class="mono">03</span><span>How does AI read your words?</span></a
+                >
+              </li>
+              <li>
+                <a href="#attention"
+                  ><span class="mono">04</span><span>How does AI connect ideas?</span></a
+                >
+              </li>
+              <li>
+                <a href="#generation"
+                  ><span class="mono">05</span><span>How does AI generate answers?</span></a
+                >
+              </li>
+              <li>
+                <a href="#compute"
+                  ><span class="mono">06</span
+                  ><span>Why does AI need so much computing power?</span></a
+                >
+              </li>
+            </ol>
+          </details>
+        </nav>
+        <div class="chapters">
+          <section class="chapter" id="learning" aria-labelledby="learn-h" data-chapter>
+  <p class="chapter-num label">Chapter 01</p>
+  <h2 id="learn-h" class="chapter-q">How does a computer learn?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Most programs follow rules that people wrote: if the fruit is yellow, it is ripe. But some
+      jobs are hard to put into rules. What exactly makes a photo show a cat?
+    </p>
+    <p>
+      Machine learning takes another route. You give the computer examples with the right answers.
+      It starts with a guess, checks how wrong it is, and changes its numbers a little to be less
+      wrong. Then it does that again, many times.
+    </p>
+    <p>
+      This is the idea behind most of today's artificial intelligence (AI). It is not magic, and it
+      is not a mind. It is a careful way of adjusting numbers until they fit the examples.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-learn">
+    <p class="demo-question">Your rule or a learned one: which sorts the fruit better?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li><span>Fruit</span><strong class="is-madeup">Made up</strong> from random numbers</li>
+      <li><span>Your rule</span><strong class="is-yours">Set by you</strong></li>
+      <li>
+        <span>Learned line</span><strong class="is-real">Learned here</strong> by real training
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> will the line the computer learns beat the rule you write?
+    </p>
+    <div class="ai-learn-view">
+      <div class="ai-chart-col">
+        <svg class="ai-chart" viewBox="-34 -8 348 348" data-part="chart" aria-hidden="true"></svg>
+        <div class="demo-controls" data-needs-js>
+          <button class="btn" type="button" data-part="new-fruit" aria-pressed="false">
+            Show new fruit
+          </button>
+        </div>
+      </div>
+      <div class="ai-learn-side">
+        <fieldset class="ai-rule" data-needs-js>
+          <legend class="label">1. Write a rule</legend>
+          <label class="demo-field"
+            >Ripe if colour is at least
+            <input type="range" min="0" max="10" step="0.5" value="5" data-part="rule-colour" />
+            <output class="mono" data-part="rule-colour-out">5</output></label
+          >
+          <label class="demo-field"
+            >and softness at least
+            <input type="range" min="0" max="10" step="0.5" value="5" data-part="rule-soft" />
+            <output class="mono" data-part="rule-soft-out">5</output></label
+          >
+          <p class="ai-score" data-part="rule-score"></p>
+        </fieldset>
+        <fieldset class="ai-rule" data-needs-js>
+          <legend class="label">2. Let the computer learn</legend>
+          <div class="demo-controls" role="group" aria-label="Learning speed">
+            <span class="label">Speed</span>
+            <button class="btn" type="button" data-rate="0.3" aria-pressed="false">Slow</button>
+            <button class="btn" type="button" data-rate="3" aria-pressed="true">Good</button>
+            <button class="btn" type="button" data-rate="40" aria-pressed="false">Too fast</button>
+          </div>
+          <div class="demo-controls" role="group" aria-label="Examples to learn from">
+            <span class="label">Examples</span>
+            <button class="btn" type="button" data-examples="40" aria-pressed="true">40</button>
+            <button class="btn" type="button" data-examples="6" aria-pressed="false">Only 6</button>
+          </div>
+          <div class="demo-controls">
+            <button class="btn" type="button" data-part="step">Step</button>
+            <button class="btn" type="button" data-part="play">Play</button>
+            <button class="btn" type="button" data-part="reset">New random start</button>
+          </div>
+          <p class="ai-score" data-part="learn-score"></p>
+          <svg class="ai-loss" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+            <polyline data-part="loss" />
+          </svg>
+          <p class="demo-caption ai-loss-label">Error while learning (lower is better)</p>
+        </fieldset>
+      </div>
+    </div>
+    <ul class="ai-key" aria-label="Key">
+      <li class="k-ripe">Ripe</li>
+      <li class="k-unripe">Not ripe</li>
+      <li class="k-new">New fruit, kept back from learning</li>
+      <li class="k-rule">Your rule says ripe</li>
+      <li class="k-learned">Learned line says ripe</li>
+    </ul>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      A rule you write can only use the cut-offs you choose. Learning starts from a random line and
+      moves it, step by step, to make fewer mistakes. Turn on JavaScript to try both.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Each dot is a made-up fruit, placed by how yellow and how soft it is. Ripe ones tend to be
+      yellower and softer, but not always, so no line can sort every fruit correctly.
+    </p>
+    <p>
+      Your rule cuts off a corner: colour above one value <em>and</em> softness above another. The
+      learning program instead finds a sloping line. It starts from a random line, measures its
+      error, and nudges its three numbers in the direction that lowers the error. Watch the error
+      fall as you press <strong>Step</strong>.
+    </p>
+    <p>
+      Now try to make it fail. With <strong>Too fast</strong>, each nudge overshoots, and the error
+      can jump up instead of down. With <strong>Only 6</strong> examples, it can get all six right
+      and still do worse on the <strong>new fruit</strong> it never saw. Fitting the examples is not
+      the same as working on new cases.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Where the comparison stops:</strong> real systems learn from millions of examples, and
+      each example can have thousands of measurements, not two. But the loop is the same: guess,
+      measure the error, adjust, repeat.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Logistic regression and gradient descent</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>The model.</strong> The learned line is logistic regression. For a fruit with colour
+        x₁ and softness x₂ (each rescaled to −1…1), it computes z = w₁x₁ + w₂x₂ + b and the
+        probability of "ripe" p = σ(z) = 1 / (1 + e<sup>−z</sup>). It answers "ripe" when p ≥ 0.5,
+        which is the straight line z = 0.
+      </p>
+      <p>
+        <strong>The error.</strong> Training lowers the mean cross-entropy loss over the n examples,
+        L = −(1/n) Σ [y log p + (1 − y) log(1 − p)], where y is 1 for ripe and 0 otherwise. It is
+        small when the model is confident and right, and very large when it is confident and wrong.
+      </p>
+      <p>
+        <strong>Gradient descent.</strong> The slope of L with respect to each weight is ∂L/∂wᵢ =
+        (1/n) Σ (p − y) xᵢ (and the same without xᵢ for b). Each step moves every weight a little
+        downhill: wᵢ ← wᵢ − η ∂L/∂wᵢ, where η is the learning rate. The buttons set η to 0.3, 3 or
+        40. Too small a rate is slow; too large a rate overshoots the bottom of the valley. The unit
+        tests check the slopes against a numerical estimate and check that the error rises on some
+        steps at η = 40.
+      </p>
+      <pre tabindex="0" role="group" aria-label="Pseudocode"><code>w ← random numbers
+repeat:
+    p ← σ(w₁x₁ + w₂x₂ + b) for every example
+    g ← slope of the loss at w
+    w ← w − η · g</code></pre>
+      <p>
+        <strong>Generalisation.</strong> The score that matters is on data the model did not learn
+        from, here the 40 new fruit. Learning a few examples perfectly but failing on new ones is
+        called overfitting. A model with only three numbers cannot memorise much, but with six
+        examples its line still depends heavily on which six it saw.
+      </p>
+      <p>
+        <strong>Other learners.</strong> The perceptron (Rosenblatt, 1958) also learns a dividing
+        line, by correcting its weights after each mistake. Nearest-neighbour classification (Cover
+        and Hart, 1967) skips learning weights altogether and labels a new point like the closest
+        known example.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          F. Rosenblatt, "The perceptron: A probabilistic model for information storage and
+          organization in the brain", <cite>Psychological Review</cite> 65(6), 386–408 (1958).
+          <a href="https://doi.org/10.1037/h0042519">doi:10.1037/h0042519</a>.
+        </li>
+        <li>
+          T. Cover and P. Hart, "Nearest neighbor pattern classification",
+          <cite>IEEE Transactions on Information Theory</cite> 13(1), 21–27 (1967).
+          <a href="https://doi.org/10.1109/TIT.1967.1053964">doi:10.1109/TIT.1967.1053964</a>.
+        </li>
+        <li>
+          A. Zhang, Z. C. Lipton, M. Li and A. J. Smola, <cite>Dive into Deep Learning</cite>,
+          Cambridge University Press, 2023; online edition:
+          <a href="https://d2l.ai/chapter_linear-classification/softmax-regression.html"
+            >Softmax Regression</a
+          >
+          and
+          <a href="https://d2l.ai/chapter_optimization/gd.html">Landscapes and Gradient Descent</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#neurons">What is a neural network?</a></p>
+</section>
+          <section class="chapter" id="neurons" aria-labelledby="neuron-h" data-chapter>
+  <p class="chapter-num label">Chapter 02</p>
+  <h2 id="neuron-h" class="chapter-q">What is a neural network?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      An artificial neuron is a tiny calculation. It takes some numbers in, multiplies each one by
+      its own <dfn>weight</dfn>, adds them up with one extra number called the <dfn>bias</dfn>, and
+      turns the total into an answer.
+    </p>
+    <p>
+      A big weight means "this input matters a lot". A negative weight means "this input counts
+      against". Learning, for a network, means finding good weights.
+    </p>
+    <p>
+      One neuron on its own can only split things with a straight line. Join many neurons in
+      <dfn>layers</dfn>, so that some feed into others, and the network can draw curved and
+      complicated boundaries. Despite the name, these neurons are simple arithmetic, not copies of
+      brain cells.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-neuron">
+    <p class="demo-question">Can one neuron learn to say "yes" at the right times?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li><span>Weights</span><strong class="is-yours">Set by you</strong></li>
+      <li><span>Calculation</span><strong class="is-real">Computed here</strong></li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> can you set the sliders so the neuron says yes when exactly one
+      input is on?
+    </p>
+    <div class="demo-controls" role="group" aria-label="Goal" data-needs-js>
+      <span class="label">Goal</span>
+      <button class="btn" type="button" data-goal="and" aria-pressed="true">Both on</button>
+      <button class="btn" type="button" data-goal="or" aria-pressed="false">Either on</button>
+      <button class="btn" type="button" data-goal="xor" aria-pressed="false">Exactly one on</button>
+    </div>
+    <div class="ai-neuron-view">
+      <div class="ai-map-box">
+        <canvas class="ai-map" width="40" height="40" data-part="map" aria-hidden="true"></canvas>
+        <svg class="ai-map-over" viewBox="0 0 100 100" data-part="points" aria-hidden="true"></svg>
+        <p class="ai-axis ai-axis-x mono">input 1 →</p>
+        <p class="ai-axis ai-axis-y mono">input 2 →</p>
+      </div>
+      <div class="ai-neuron-controls" data-needs-js>
+        <label class="demo-field"
+          >Weight 1
+          <input type="range" min="-4" max="4" step="0.1" value="1" data-part="w1" />
+          <output class="mono" data-part="w1-out">1.0</output></label
+        >
+        <label class="demo-field"
+          >Weight 2
+          <input type="range" min="-4" max="4" step="0.1" value="1" data-part="w2" />
+          <output class="mono" data-part="w2-out">1.0</output></label
+        >
+        <label class="demo-field"
+          >Bias
+          <input type="range" min="-4" max="4" step="0.1" value="-0.5" data-part="b" />
+          <output class="mono" data-part="b-out">−0.5</output></label
+        >
+        <table class="ai-truth" data-part="truth">
+          <thead>
+            <tr>
+              <th scope="col">Input 1</th>
+              <th scope="col">Input 2</th>
+              <th scope="col">Sum</th>
+              <th scope="col">Neuron says</th>
+              <th scope="col">Goal</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      With weights 1 and 1 and bias −0.5, the neuron says yes when either input is on. Turn on
+      JavaScript to change the weights.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Each row of the table is one case: two inputs, each on (1) or off (0). The neuron works out
+      input 1 × weight 1 + input 2 × weight 2 + bias. If the sum is 0 or more it says yes, otherwise
+      no. The shaded square shows its answer for every possible pair of inputs: amber for yes, blue
+      for no.
+    </p>
+    <p>
+      <strong>Both on</strong> and <strong>Either on</strong> are easy: move the bias and the
+      straight edge between amber and blue moves with it. <strong>Exactly one on</strong> is
+      impossible. The two yes corners sit diagonally opposite each other, and no straight line can
+      put them on one side and the other two corners on the other. This puzzle is called exclusive
+      or (XOR).
+    </p>
+    <p>A network with a hidden layer of neurons between the inputs and the output can solve it.</p>
+  </div>
+  <div class="demo" data-demo="ai-network">
+    <p class="demo-question">Can a small network learn "exactly one on"?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li><span>Starting weights</span><strong class="is-madeup">Random</strong></li>
+      <li>
+        <span>Final weights</span><strong class="is-real">Learned here</strong> by real training
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> will one hidden neuron be enough? Will two always work?
+    </p>
+    <div class="demo-controls" role="group" aria-label="Hidden neurons" data-needs-js>
+      <span class="label">Hidden neurons</span>
+      <button class="btn" type="button" data-hidden="1" aria-pressed="false">1</button>
+      <button class="btn" type="button" data-hidden="2" aria-pressed="true">2</button>
+      <button class="btn" type="button" data-hidden="4" aria-pressed="false">4</button>
+    </div>
+    <div class="ai-net-view">
+      <svg class="ai-net" viewBox="0 0 240 160" data-part="net" aria-hidden="true"></svg>
+      <div class="ai-map-box">
+        <canvas class="ai-map" width="40" height="40" data-part="map" aria-hidden="true"></canvas>
+        <svg class="ai-map-over" viewBox="0 0 100 100" data-part="points" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="play">Play</button>
+      <button class="btn" type="button" data-part="finish">Finish</button>
+      <button class="btn" type="button" data-part="reset">New random start</button>
+    </div>
+    <p class="demo-stats mono" data-part="stats"></p>
+    <svg class="ai-loss" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+      <polyline data-part="loss" />
+    </svg>
+    <p class="demo-caption ai-loss-label">Error while learning (lower is better)</p>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      A network with two hidden neurons usually learns "exactly one on". From some random starting
+      weights it gets stuck. Turn on JavaScript to train it.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      In the network picture, thicker lines are bigger weights; dashed lines are negative ones.
+      Press <strong>Play</strong> and watch the shaded square bend as the weights change.
+    </p>
+    <p>
+      With <strong>1</strong> hidden neuron it never succeeds: one hidden neuron still sees the
+      inputs through a single straight line. With <strong>2</strong>, it usually succeeds, but not
+      always. Of 100 random starts, 86 learned all four cases within 2,000 steps; the rest got
+      stuck. Press <strong>New random start</strong> a few times to find one that fails. With
+      <strong>4</strong>, every one of those 100 starts succeeded. Extra neurons give learning more
+      ways to reach a good answer.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Scale:</strong> this network has at most 17 weights and biases. The networks behind
+      today's language tools have billions, arranged in many layers, but each neuron still does a
+      weighted sum and passes the result on.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Layers, XOR and backpropagation</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Why one neuron can't do XOR.</strong> A neuron with a step output says yes when w₁x₁
+        + w₂x₂ + b ≥ 0. XOR needs yes at (1, 0) and (0, 1): w₁ + b ≥ 0 and w₂ + b ≥ 0. It needs no
+        at (0, 0) and (1, 1): b &lt; 0 and w₁ + w₂ + b &lt; 0. Adding the first two gives w₁ + w₂ +
+        2b ≥ 0, so w₁ + w₂ + b ≥ −b &gt; 0, which contradicts the last condition. No weights work.
+        The same argument applies to any single neuron whose output only grows or only shrinks with
+        its weighted sum, including one hidden neuron feeding an output neuron.
+      </p>
+      <p>
+        <strong>The network.</strong> Each hidden neuron j computes hⱼ = σ(aⱼx₁ + bⱼx₂ + cⱼ), with
+        σ(z) = 1 / (1 + e<sup>−z</sup>), and the output is y = σ(Σⱼ vⱼhⱼ + v₀). With k hidden
+        neurons there are 3k + k + 1 numbers to learn: 9 for k = 2 and 17 for k = 4. Training
+        minimises the cross-entropy loss over the four cases by gradient descent, with learning rate
+        2 and 2,000 steps; one press of Step makes 25 of them.
+      </p>
+      <p>
+        <strong>Backpropagation</strong> computes every slope with the chain rule, working back from
+        the output. For the output weights, ∂L/∂vⱼ = (y − t)hⱼ averaged over the cases, where t is
+        the target. For a hidden weight, the error is passed back through vⱼ and the slope of σ:
+        ∂L/∂aⱼ = (y − t) vⱼ hⱼ(1 − hⱼ) x₁. Rumelhart, Hinton and Williams (1986) showed that
+        networks trained this way learn useful internal representations.
+      </p>
+      <p>
+        <strong>Stuck starts.</strong> The loss of a network is not a single smooth bowl. Gradient
+        descent only ever goes downhill from where it starts, so it can settle somewhere that is not
+        the best answer, or crawl across a nearly flat region. More hidden neurons, other starting
+        weights and other learning rates change the odds, but nothing here guarantees success.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          D. E. Rumelhart, G. E. Hinton and R. J. Williams, "Learning representations by
+          back-propagating errors", <cite>Nature</cite> 323, 533–536 (1986).
+          <a href="https://doi.org/10.1038/323533a0">doi:10.1038/323533a0</a>.
+        </li>
+        <li>
+          A. Zhang, Z. C. Lipton, M. Li and A. J. Smola, <cite>Dive into Deep Learning</cite>,
+          Cambridge University Press, 2023; online edition:
+          <a href="https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+            >Multilayer Perceptrons</a
+          >
+          and
+          <a href="https://d2l.ai/chapter_multilayer-perceptrons/backprop.html">Backpropagation</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#tokens">How does AI read your words?</a></p>
+</section>
+          <section class="chapter" id="tokens" aria-labelledby="tok-h" data-chapter>
+  <p class="chapter-num label">Chapter 03</p>
+  <h2 id="tok-h" class="chapter-q">How does AI read your words?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A computer can only calculate with numbers. So before an AI system can work with your words,
+      it cuts the text into small pieces called <dfn>tokens</dfn>, and gives every piece a number.
+    </p>
+    <p>
+      A token can be a whole word, part of a word, a single letter, a space or a full stop. Common
+      words usually get a token of their own. Rare words are built from smaller pieces.
+    </p>
+    <p>
+      After that, the text is just a list of numbers, and the model only ever sees those numbers.
+      Every model has its own way of cutting text up, so the same sentence becomes a different list
+      in each one.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-tokens">
+    <p class="demo-question">How does your sentence turn into numbers?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li>
+        <span>Tokenizer</span><strong class="is-real">Learned here</strong> from about 3,000 words
+        of text written for this site
+      </li>
+      <li>
+        <span>Not</span><strong class="is-madeup">Any real model's</strong> tokenizer: real ones are
+        far larger
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> will a long, unusual word take more tokens than a short, common
+      one?
+    </p>
+    <label class="demo-field ai-text-field" data-needs-js
+      >Your text
+      <textarea class="demo-text" rows="2" data-part="text" spellcheck="false">
+The baker bakes fresh bread every morning.</textarea>
+    </label>
+    <div class="demo-controls" role="group" aria-label="Split into" data-needs-js>
+      <span class="label">Split into</span>
+      <button class="btn" type="button" data-mode="letters" aria-pressed="false">Letters</button>
+      <button class="btn" type="button" data-mode="words" aria-pressed="false">Whole words</button>
+      <button class="btn" type="button" data-mode="bpe" aria-pressed="true">Learned pieces</button>
+    </div>
+    <label class="demo-field" data-needs-js
+      >Pieces learned
+      <input type="range" min="0" max="0" step="1" value="0" data-part="merges" disabled />
+      <output class="mono" data-part="merges-out">0</output></label
+    >
+    <p class="demo-stats mono" data-part="status"></p>
+    <ol class="ai-tokens" data-part="tokens" aria-label="Tokens"></ol>
+    <p class="demo-caption" data-part="learned"></p>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Split into pieces learned from the built-in text, "The baker bakes fresh bread every morning."
+      becomes a short list of numbers. Turn on JavaScript to type your own text.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      <strong>Letters</strong> never meet a word they can't handle, but they make long lists.
+      <strong>Whole words</strong> make short lists, but any word that never appeared in the
+      built-in text has no number at all: try a word like "spaceship".
+    </p>
+    <p>
+      <strong>Learned pieces</strong> sit in between. The tokenizer starts from single letters and
+      looks through the built-in text for the pair of neighbouring pieces that appears most often,
+      then glues that pair into a new, longer piece. It repeats this hundreds of times. Slide
+      <strong>Pieces learned</strong> to 0 and back up to watch common words like "the" and "bread"
+      become single tokens, while a new word is still spelled from smaller pieces.
+    </p>
+    <p>
+      A small mark after a piece means it ends a word. Characters the tokenizer has never seen, such
+      as an "é" or a "!", get no number: they appear with a dashed outline and a "?", and a model
+      reading only the numbers would lose them. Many real tokenizers avoid that by starting from the
+      bytes that encode every character.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Not a real model's tokenizer:</strong> this one learned from about 3,000 words and
+      ends up with fewer than 800 pieces. Tokenizers for large language models learn from vast
+      amounts of text and have tens of thousands of pieces or more (32,000 for Llama 2, 128,000 for
+      Llama 3), and each model's splits are different. The numbers here mean nothing outside this
+      page.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Byte-pair encoding and token numbers</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Byte-pair encoding (BPE)</strong> was adapted for splitting words into pieces by
+        Sennrich, Haddow and Birch (2016). Each word starts as its characters plus an end-of-word
+        marker. Training repeatedly counts every pair of neighbouring symbols, weighted by how often
+        each word appears, and replaces the most frequent pair everywhere with one new symbol. The
+        number of merges is the only setting: the final vocabulary is the starting characters plus
+        one new symbol per merge.
+      </p>
+      <pre
+        tabindex="0"
+        role="group"
+        aria-label="Pseudocode"
+      ><code>vocabulary ← every character, plus the end marker
+repeat k times:
+    count every pair of neighbouring symbols in every word
+    (a, b) ← the most frequent pair
+    replace every "a b" with the new symbol "ab"
+    add "ab" to the vocabulary</code></pre>
+      <p>
+        To encode new text, the merges are applied to each word in the order they were learned. On
+        this page, ties go to the pair that appears first in the text, and training stops early if
+        no pair appears more than once. Spaces and punctuation are kept as tokens of their own, so
+        when every character was seen in training, the token numbers join back into exactly the
+        original text. A character missing from the training text has no number; the page still
+        shows it, but the numbers alone cannot bring it back.
+      </p>
+      <p>
+        <strong>Variants.</strong> Byte-level BPE starts from the 256 possible byte values, so no
+        character is ever unknown. SentencePiece (Kudo and Richardson, 2018) learns directly from
+        raw sentences and handles even the space as an ordinary symbol, so it needs no
+        language-specific step that first splits text into words. A larger vocabulary gives shorter
+        token lists but more numbers for the model to learn.
+      </p>
+      <p>
+        <strong>From numbers to meaning.</strong> A token number is only a label. Inside the model,
+        each number selects a long list of learned numbers called an embedding, and those lists are
+        what the later layers calculate with. Mikolov and colleagues (2013) showed that such learned
+        lists can capture similarities in how words are used and what they mean.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          R. Sennrich, B. Haddow and A. Birch, "Neural Machine Translation of Rare Words with
+          Subword Units", ACL 2016.
+          <a href="https://arxiv.org/abs/1508.07909">arXiv:1508.07909</a>.
+        </li>
+        <li>
+          T. Kudo and J. Richardson, "SentencePiece: A simple and language independent subword
+          tokenizer and detokenizer for Neural Text Processing", 2018.
+          <a href="https://arxiv.org/abs/1808.06226">arXiv:1808.06226</a>.
+        </li>
+        <li>
+          T. Mikolov, K. Chen, G. Corrado and J. Dean, "Efficient Estimation of Word Representations
+          in Vector Space", 2013.
+          <a href="https://arxiv.org/abs/1301.3781">arXiv:1301.3781</a>.
+        </li>
+        <li>
+          Vocabulary sizes: H. Touvron et al., "Llama 2: Open Foundation and Fine-Tuned Chat
+          Models", 2023, <a href="https://arxiv.org/abs/2307.09288">arXiv:2307.09288</a>; A.
+          Grattafiori et al., "The Llama 3 Herd of Models", 2024,
+          <a href="https://arxiv.org/abs/2407.21783">arXiv:2407.21783</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#attention">How does AI connect ideas?</a></p>
+</section>
+          <section class="chapter" id="attention" aria-labelledby="att-h" data-chapter>
+  <p class="chapter-num label">Chapter 04</p>
+  <h2 id="att-h" class="chapter-q">How does AI connect ideas?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Read this: "The cat sat on the mat because it was warm." To make sense of "it", you link it to
+      an earlier word. A language model needs some way to link words too.
+    </p>
+    <p>
+      Many models use a calculation called <dfn>attention</dfn>. For each word, the model gives
+      every other word a score for how much it matters here. It turns the scores into shares that
+      add up to 100%, and mixes in information from each word by its share.
+    </p>
+    <p>
+      The scores come from numbers the model learned. They are arithmetic, not a sign that the model
+      understands the sentence the way you do.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-attention">
+    <p class="demo-question">Which words does "it" draw on?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li>
+        <span>Word numbers</span><strong class="is-madeup">Made up</strong> by hand, to show the
+        idea
+      </li>
+      <li>
+        <span>Attention</span><strong class="is-real">Computed here</strong> with the real formula
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> if "it" leans towards things rather than animals, which word
+      will it draw on most?
+    </p>
+    <div class="ai-sentence" role="group" aria-label="Pick a word" data-part="words"></div>
+    <div class="demo-controls" data-needs-js>
+      <label class="demo-field ai-lean"
+        >"it" looks for: an animal
+        <input type="range" min="0" max="1" step="0.05" value="0.25" data-part="lean" />
+        a thing</label
+      >
+      <button class="btn" type="button" data-part="causal" aria-pressed="false">
+        Only look back
+      </button>
+    </div>
+    <div class="ai-att-table">
+      <table data-part="table">
+        <thead>
+          <tr>
+            <th scope="col">Word</th>
+            <th scope="col">Score</th>
+            <th scope="col">÷ √4</th>
+            <th scope="col">Share</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      With these made-up numbers, "it" draws most on "cat". Turn on JavaScript to change them.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Every word here has three short lists of four numbers. Its <dfn>query</dfn> describes what it
+      is looking for. Its <dfn>key</dfn> describes what it offers. Its <dfn>value</dfn> is the
+      information it passes on. A word's score for another word is its query multiplied, number by
+      number, with the other word's key and added up. Big scores mean a good match.
+    </p>
+    <p>
+      The scores are divided by 2 (the square root of 4, the length of each list) and then turned
+      into shares by a calculation called softmax, which makes them positive and adds them up to
+      100%. The word's new information is the mix of all the values, in those shares.
+    </p>
+    <p>
+      Slide <strong>"it" looks for</strong> towards a thing, and the share moves from "cat" to
+      "mat". Nothing understood anything: the hand-picked numbers decided. Turn on
+      <strong>Only look back</strong> and each word can draw only on itself and the words before it,
+      as in models that write text one word at a time. Pick "the" at the start to see it with
+      nothing earlier to draw on.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Made-up numbers, real calculation:</strong> in a real model the queries, keys and
+      values are learned, have hundreds or thousands of numbers each, and do not mean anything as
+      tidy as "animal" or "thing". Models run many attention calculations side by side and in layer
+      after layer. Researchers disagree about how far attention shares explain why a model gives an
+      answer, so they should not be read as the model's reasons.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Scaled dot-product attention</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>The formula.</strong> Stack the queries, keys and values of n tokens as rows of
+        matrices Q, K and V. Vaswani and colleagues (2017) define attention as Attention(Q, K, V) =
+        softmax(QKᵀ / √dₖ) V, where dₖ is the length of each key and the softmax runs along each
+        row: softmax(s)ⱼ = e<sup>sⱼ</sup> / Σₘ e<sup>sₘ</sup>. They divide by √dₖ because, as they
+        put it, they suspect large dot products push the softmax into regions where learning signals
+        become extremely small.
+      </p>
+      <p>
+        <strong>Masking.</strong> In a model that generates text, position i must not use later
+        positions. Their scores are set to −∞ before the softmax, so their shares become exactly 0.
+        That is the <strong>Only look back</strong> switch.
+      </p>
+      <p>
+        <strong>On this page</strong> dₖ = 4, the four made-up numbers are labelled animal, thing,
+        action and description, and each word's value is the same list as its key. In a trained
+        model, Q, K and V are three different learned transformations of each token's current list
+        of numbers, several attention heads run in parallel, and the results feed further layers.
+      </p>
+      <p>
+        <strong>Cost.</strong> Every token scores every other token, so the work grows with the
+        square of the text length: O(n²·d) per layer, as in chapter 6 of
+        <a href="/computer-science/#complexity">Computer Science</a>. Long inputs are
+        expensive for this reason.
+      </p>
+      <p>
+        <strong>Attention is not explanation, or is it?</strong> Jain and Wallace (2019) found that
+        learned attention weights often disagree with other measures of which inputs mattered, and
+        that very different attention patterns can give the same prediction. Wiegreffe and Pinter
+        (2019) replied that whether attention counts as an explanation depends on what one means by
+        explanation, and that those results do not rule it out. The debate continues.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          A. Vaswani, N. Shazeer, N. Parmar et al., "Attention Is All You Need", 2017.
+          <a href="https://arxiv.org/abs/1706.03762">arXiv:1706.03762</a>.
+        </li>
+        <li>
+          S. Jain and B. C. Wallace, "Attention is not Explanation", NAACL 2019.
+          <a href="https://arxiv.org/abs/1902.10186">arXiv:1902.10186</a>.
+        </li>
+        <li>
+          S. Wiegreffe and Y. Pinter, "Attention is not not Explanation", EMNLP 2019.
+          <a href="https://arxiv.org/abs/1908.04626">arXiv:1908.04626</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#generation">How does AI generate answers?</a></p>
+</section>
+          <section class="chapter" id="generation" aria-labelledby="gen-h" data-chapter>
+  <p class="chapter-num label">Chapter 05</p>
+  <h2 id="gen-h" class="chapter-q">How does AI generate answers?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A chatbot writes its answer one token at a time. After reading everything so far, the model
+      gives each possible next token a probability: how likely it is to come next.
+    </p>
+    <p>
+      Then one token is picked, added to the text, and the whole process repeats with the longer
+      text. Word by word, an answer appears.
+    </p>
+    <p>
+      The pick is often made by chance, weighted by the probabilities. A setting called
+      <dfn>temperature</dfn> controls how bold that choice is. Low temperature almost always takes
+      the likeliest token. High temperature gives unlikely tokens more of a chance. This is why the
+      same question can get different answers.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-generate">
+    <p class="demo-question">What comes next, and who decides?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li>
+        <span>Model</span><strong class="is-real">Learned here</strong> by counting words in about
+        3,000 words of text written for this site
+      </li>
+      <li>
+        <span>Not</span><strong class="is-madeup">A large language model</strong>: a tiny counting
+        model, with no neural network
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> if the model always takes the likeliest word, will its text be
+      better or worse?
+    </p>
+    <form class="demo-controls" data-part="start-form" data-needs-js>
+      <label class="demo-field"
+        >Start with
+        <input class="demo-text" type="text" value="The cat" data-part="start" spellcheck="false"
+      /></label>
+      <button class="btn" type="submit">Start again</button>
+    </form>
+    <div class="demo-controls" data-needs-js>
+      <label class="demo-field"
+        >Temperature
+        <input type="range" min="0" max="2" step="0.1" value="1" data-part="temp" />
+        <output class="mono" data-part="temp-out">1.0</output></label
+      >
+      <div role="group" aria-label="Words remembered" class="demo-controls">
+        <span class="label">Remembers</span>
+        <button class="btn" type="button" data-order="1" aria-pressed="false">1 word</button>
+        <button class="btn" type="button" data-order="2" aria-pressed="true">2 words</button>
+      </div>
+    </div>
+    <p class="ai-written" data-part="written" aria-live="polite"></p>
+    <p class="demo-stats mono" data-part="context"></p>
+    <ol class="ai-bars" data-part="bars" aria-label="Most likely next words"></ol>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="pick">Pick the next word</button>
+      <button class="btn" type="button" data-part="write">Write 12 words</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      After "the cat", the counting model's likeliest next word is "sat". Turn on JavaScript to let
+      it write.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      The model learned by counting. For every pair of words in the built-in text, it counted which
+      word came next. After "the cat" it found "sat" twice and a few other words once each, so "sat"
+      gets the biggest bar. If it has never seen your words, it falls back to just the last word,
+      and if it has never seen that either, to how common each word is overall.
+    </p>
+    <p>
+      Set <strong>Temperature</strong> to 0 and press <strong>Write 12 words</strong>. It always
+      takes the top word, so the same start always gives the same text. Switch to
+      <strong>Remembers 1 word</strong> and it gets stuck in a loop: "the train is a small piece.
+      The train is a small piece…". Raise the temperature to 2 and unlikely words get picked far
+      more often, so the text drifts into nonsense. In between, the text varies but mostly hangs
+      together.
+    </p>
+    <p>
+      Because the text it learned from is so small, it mostly repeats bits of that text: it can only
+      ever produce word pairs it has seen.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>What is the same, and what is not:</strong> a large language model does not count word
+      pairs. A neural network with billions of learned weights reads the whole text so far, using
+      attention from chapter 4, and produces a probability for every token in its vocabulary. But
+      the last step, picking from a list of probabilities with a temperature, works just as it does
+      here. None of the probabilities on this page come from a large language model.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Probabilities, temperature and sampling</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>An n-gram model.</strong> This model estimates P(next | previous two words) as
+        count(w₁ w₂ next) / count(w₁ w₂ ·), and falls back to one word, then to no context, when the
+        context was never seen. That simple fallback is not a carefully smoothed model: it is here
+        to show the counting idea.
+      </p>
+      <p>
+        <strong>Temperature.</strong> A neural language model outputs a score zᵢ for every token,
+        called a logit, and turns the scores into probabilities with a softmax divided by a
+        temperature T: pᵢ = e<sup>zᵢ/T</sup> / Σⱼ e<sup>zⱼ/T</sup> (Hinton and colleagues use the
+        same formula; Holtzman and colleagues discuss it for text). A higher T gives a flatter
+        distribution. Here there are no logits, so the page uses zᵢ = log(countᵢ), which gives the
+        same thing: pᵢ ∝ countᵢ<sup>1/T</sup>. At T = 1 the counts are used as they are; as T
+        approaches 0, all the probability moves to the likeliest word, which is greedy decoding.
+      </p>
+      <p>
+        <strong>Why not always take the likeliest word?</strong> Holtzman and colleagues (2020)
+        found that decoding by maximising probability, such as beam search, tends to produce text
+        that is bland, incoherent or stuck in repetitive loops. They proposed nucleus (top-p)
+        sampling: sample only from the smallest set of tokens whose probabilities add up to at least
+        p. Top-k sampling keeps just the k likeliest tokens.
+      </p>
+      <p>
+        <strong>One token at a time.</strong> Each new token needs a full pass through the model
+        with everything written so far, so writing a 500-token answer means 500 passes. Chapter 6
+        counts what that costs.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          A. Holtzman, J. Buys, L. Du, M. Forbes and Y. Choi, "The Curious Case of Neural Text
+          Degeneration", ICLR 2020.
+          <a href="https://arxiv.org/abs/1904.09751">arXiv:1904.09751</a>.
+        </li>
+        <li>
+          G. Hinton, O. Vinyals and J. Dean, "Distilling the Knowledge in a Neural Network", 2015.
+          <a href="https://arxiv.org/abs/1503.02531">arXiv:1503.02531</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#compute">Why does AI need so much computing power?</a></p>
+</section>
+          <section class="chapter" id="compute" aria-labelledby="comp-h" data-chapter>
+  <p class="chapter-num label">Chapter 06</p>
+  <h2 id="comp-h" class="chapter-q">Why does AI need so much computing power?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      The neural networks behind today's chatbots have billions of weights. To write a single token,
+      the computer has to use every one of them: multiply, then add. A model with 7 billion weights
+      does about 14 billion of these small calculations for every token it writes.
+    </p>
+    <p>
+      Training is far bigger. The model reads trillions of tokens, and for each one it works out how
+      to nudge every weight.
+    </p>
+    <p>
+      All those weights must also sit in fast memory, close to the calculating parts of the chip.
+      That is why AI runs on chips with thousands of simple workers and very fast memory, often many
+      chips at once.
+    </p>
+  </div>
+  <div class="demo" data-demo="ai-compute">
+    <p class="demo-question">How much work does a model of a given size need?</p>
+    <ul class="ai-facts" aria-label="What is real in this demo">
+      <li>
+        <span>Work and memory</span><strong class="is-real">Calculated here</strong> from standard
+        rough estimates
+      </li>
+      <li>
+        <span>Chip speed and memory</span><strong class="is-madeup">Assumed</strong>: an imaginary
+        chip, not a real product
+      </li>
+      <li>
+        <span>Your device</span><strong class="is-real">Measured here</strong> when you press the
+        button
+      </li>
+    </ul>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> double the weights and the training text. How much more work is
+      training?
+    </p>
+    <div class="ai-compute-controls" data-needs-js>
+      <label class="demo-field"
+        >Weights
+        <input type="range" min="0" max="60" step="1" value="39" data-part="params" />
+        <output class="mono" data-part="params-out">7.9 billion</output></label
+      >
+      <label class="demo-field"
+        >Training text
+        <input type="range" min="0" max="60" step="1" value="22" data-part="tokens" />
+        <output class="mono" data-part="tokens-out">158 billion tokens</output></label
+      >
+      <div class="demo-controls" role="group" aria-label="Bits per weight">
+        <span class="label">Bits per weight</span>
+        <button class="btn" type="button" data-bits="32" aria-pressed="false">32</button>
+        <button class="btn" type="button" data-bits="16" aria-pressed="true">16</button>
+        <button class="btn" type="button" data-bits="8" aria-pressed="false">8</button>
+        <button class="btn" type="button" data-bits="4" aria-pressed="false">4</button>
+      </div>
+    </div>
+    <dl class="ai-compute-out" data-part="out">
+      <div>
+        <dt>Memory for the weights</dt>
+        <dd data-part="memory">16 GB</dd>
+        <dd class="ai-sub" data-part="chips"></dd>
+      </div>
+      <div>
+        <dt>Writing one token (estimate)</dt>
+        <dd data-part="answer">about 16 billion operations</dd>
+        <dd class="ai-sub" data-part="answer-time"></dd>
+      </div>
+      <div>
+        <dt>Training (estimate)</dt>
+        <dd data-part="train">about 7.6 sextillion operations</dd>
+        <dd class="ai-sub" data-part="train-time"></dd>
+      </div>
+    </dl>
+    <div class="ai-device" data-needs-js>
+      <div class="demo-controls">
+        <button class="btn" type="button" data-part="measure">Time it on this device</button>
+      </div>
+      <p class="demo-caption" data-part="device"></p>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      A model with 7.9 billion weights needs about 16 billion operations for every token it writes.
+      Turn on JavaScript to change the size.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Slide <strong>Weights</strong> up and the work for each token grows in step: twice the
+      weights, twice the work. Training grows with both sliders at once, so doubling the weights
+      <em>and</em> the training text means four times the work.
+    </p>
+    <p>
+      <strong>Bits per weight</strong> is how precisely each weight is stored. Fewer bits mean less
+      memory, which is why models are often squeezed to 8 or 4 bits to answer questions, at some
+      cost in accuracy. Memory is often the real limit: the chip has to read every weight for every
+      token, so the speed of memory can matter as much as the speed of arithmetic.
+    </p>
+    <p>
+      Press <strong>Time it on this device</strong> to multiply two tables of numbers in this page,
+      the same operation as inside a network, and see how long one token would take here. A browser
+      using one processor core is far slower than an AI chip, which does the same work on thousands
+      of cores at once. <a href="/architecture/#ai">Architecture chapter 6</a>
+      shows why that work splits so well, and
+      <a href="/architecture/#memory">chapter 3</a> why memory distance matters.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Rough numbers:</strong> the estimates count only the main multiplications, about 2
+      operations per weight for each token written and about 6 for each token of training text. The
+      imaginary chip does 1,000 trillion operations a second, every second, and holds 80 GB; real
+      chips vary and rarely run at full speed. Treat the results as sizes, not schedules.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Counting operations, memory and scale</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Forward pass.</strong> Kaplan and colleagues (2020) estimate the forward pass of a
+        Transformer with N non-embedding parameters at about 2N floating-point operations per token:
+        each parameter takes part in one multiply-add. They add a term for attention over the
+        context, 2·n<sub>layer</sub>·n<sub>ctx</sub>·d<sub>model</sub>, and leave it out of their
+        training estimate when the model width d<sub>model</sub> is much larger than
+        n<sub>ctx</sub>/12; this page leaves it out too.
+      </p>
+      <p>
+        <strong>Training.</strong> The backward pass (backpropagation, chapter 2) costs about twice
+        the forward pass, so they estimate training compute as C ≈ 6N operations per training token,
+        or 6ND for D tokens. For scale: Hoffmann and colleagues (2022) trained a 70-billion
+        parameter model, Chinchilla, on 1.4 trillion tokens, which works out at 20 tokens per
+        parameter, and argued that model size and training tokens should grow in equal proportion
+        for the best use of a fixed budget.
+      </p>
+      <p>
+        <strong>Memory.</strong> Weights take N × (bits ÷ 8) bytes. While writing, a model also
+        keeps the keys and values from attention for every earlier token, called the key–value (KV)
+        cache. Pope and colleagues (2022) give an example where, for a very large model answering
+        512 requests of 2,048 tokens at once, this cache reaches 3 TB, three times the size of the
+        weights.
+      </p>
+      <p>
+        <strong>Moving data.</strong> Dao and colleagues (2022) argue that attention should be
+        designed around memory reads and writes between a graphics processing unit's (GPU's) large
+        high-bandwidth memory and its small on-chip memory. Their FlashAttention computes exact
+        attention while reading and writing far less. This is the memory hierarchy of
+        <a href="/architecture/#caching">Architecture chapter 4</a>, applied to AI.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          J. Kaplan, S. McCandlish, T. Henighan et al., "Scaling Laws for Neural Language Models",
+          2020. <a href="https://arxiv.org/abs/2001.08361">arXiv:2001.08361</a>, section 2.1.
+        </li>
+        <li>
+          J. Hoffmann, S. Borgeaud, A. Mensch et al., "Training Compute-Optimal Large Language
+          Models", 2022. <a href="https://arxiv.org/abs/2203.15556">arXiv:2203.15556</a>.
+        </li>
+        <li>
+          R. Pope, S. Douglas, A. Chowdhery et al., "Efficiently Scaling Transformer Inference",
+          2022. <a href="https://arxiv.org/abs/2211.05102">arXiv:2211.05102</a>, section 2.1.
+        </li>
+        <li>
+          T. Dao, D. Y. Fu, S. Ermon, A. Rudra and C. Ré, "FlashAttention: Fast and Memory-Efficient
+          Exact Attention with IO-Awareness", 2022.
+          <a href="https://arxiv.org/abs/2205.14135">arXiv:2205.14135</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+</section>
+          <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Try it yourself</span><a href="/lab/">The Lab →</a><span class="topic-end-desc">Experiments you can run yourself: change the inputs and see what happens.</span></li><li><span class="label">Back to Learn</span><a href="/learn/">All topics →</a><span class="topic-end-desc">You&#39;ve reached the end of the suggested order. Revisit any topic you like.</span></li></ul><p class="topic-end-more"><a href="#main">Back to the top of AI</a></p></nav>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

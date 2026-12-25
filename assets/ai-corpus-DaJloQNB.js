@@ -1,0 +1,1 @@
+var e=null;function t(){return e??=fetch(new URL(`/assets/corpus-BsrxDULM.txt`,``+import.meta.url)).then(e=>{if(!e.ok)throw Error(`corpus: HTTP ${e.status}`);return e.text()}),e}var n=()=>new Promise(e=>setTimeout(e,0));export{n,t};

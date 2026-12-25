@@ -1,0 +1,1 @@
+function e(e){let t=getComputedStyle(e),n=(e,n)=>{let r=parseFloat(t.getPropertyValue(e));return Number.isFinite(r)?r:n};return{x:n(`--wafer-x`,.5),y:n(`--wafer-y`,.5),diameter:n(`--wafer-d`,300)}}export{e as t};

@@ -1,0 +1,1375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Silicon — FastenSilicon</title>
+    <meta
+      name="description"
+      content="How does sand become a computer chip? Follow silicon from the beach to billions of tiny switches."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/main-DtGPnH7S.js"></script>
+    <script type="module" crossorigin src="/assets/preload-helper-Cn6sJ6Qr.js"></script>
+    <script type="module" crossorigin src="/assets/learn-D551S2Lh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn" aria-current="true">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame" tabindex="-1">
+      <header class="page-head">
+        <p class="label"><a href="/learn/">Learn</a> / Silicon</p>
+        <h1>From sand to chip</h1>
+        <p class="lead">
+          Every computer chip starts as something you've held in your hand: sand. Follow it through
+          fire, light and acid until it becomes billions of tiny switches.
+        </p>
+      </header>
+      <div class="learn-layout">
+        <nav class="chapter-index" aria-label="Chapters">
+          <details open>
+            <summary class="label">Chapters</summary>
+            <ol role="list">
+              <li>
+                <a href="#sand"
+                  ><span class="mono">01</span><span>How does sand become a chip?</span></a
+                >
+              </li>
+              <li>
+                <a href="#wafer"
+                  ><span class="mono">02</span><span>Why is a wafer round, thin and shiny?</span></a
+                >
+              </li>
+              <li>
+                <a href="#transistor"
+                  ><span class="mono">03</span><span>What is a transistor, really?</span></a
+                >
+              </li>
+              <li>
+                <a href="#lithography"
+                  ><span class="mono">04</span
+                  ><span>How do you draw billions of shapes this small?</span></a
+                >
+              </li>
+              <li>
+                <a href="#etching"
+                  ><span class="mono">05</span
+                  ><span>How are the patterns carved and stacked?</span></a
+                >
+              </li>
+              <li>
+                <a href="#circuits"
+                  ><span class="mono">06</span
+                  ><span>How do billions of switches become one circuit?</span></a
+                >
+              </li>
+              <li>
+                <a href="#yield"
+                  ><span class="mono">07</span
+                  ><span>Why can't every chip on a wafer be used?</span></a
+                >
+              </li>
+              <li>
+                <a href="#packaging"
+                  ><span class="mono">08</span
+                  ><span>How does a bare chip become something you can hold?</span></a
+                >
+              </li>
+            </ol>
+          </details>
+        </nav>
+        <div class="chapters">
+          <section class="chapter" id="sand" aria-labelledby="sand-h" data-chapter>
+  <p class="chapter-num label">Chapter 01</p>
+  <h2 id="sand-h" class="chapter-q">How does sand become a chip?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Pick up a handful of sand and you are holding the raw material of every computer chip. Most
+      sand is quartz. Quartz is made of two elements: silicon and oxygen.
+    </p>
+    <p>
+      Silicon is everywhere. After oxygen, it is the most common element in the Earth's crust. The
+      hard part is not finding it. The hard part is making it pure.
+    </p>
+    <p>
+      Chips need silicon so clean that other elements make up less than one part in a billion.
+      Getting there takes fire, chemistry and a lot of patience.
+    </p>
+  </div>
+  <figure class="fig">
+    <ol class="steps" role="list">
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <circle class="svg-fill-2" cx="30" cy="48" r="7" />
+          <circle class="svg-fill-2" cx="50" cy="52" r="5" />
+          <circle class="svg-fill-2" cx="66" cy="45" r="8" />
+          <circle class="svg-fill-2" cx="86" cy="53" r="6" />
+          <circle class="svg-fill-2" cx="42" cy="38" r="5" />
+          <circle class="svg-fill-2" cx="78" cy="34" r="5" />
+        </svg>
+        <strong>Sand</strong>
+        <p>Mostly quartz: silicon joined to oxygen.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <path class="svg-fill-2" d="M30 60 L42 30 L58 40 L70 22 L90 60 Z" />
+          <path class="svg-signal-stroke" d="M50 18 q4 -8 0 -14 M62 14 q4 -8 0 -12" />
+        </svg>
+        <strong>Raw silicon</strong>
+        <p>Heated with carbon to about 2,000 °C. About 98–99% pure.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <rect class="svg-silicon" x="36" y="10" width="12" height="54" rx="2" />
+          <rect class="svg-silicon" x="54" y="10" width="12" height="54" rx="2" />
+          <rect class="svg-silicon" x="72" y="10" width="12" height="54" rx="2" />
+        </svg>
+        <strong>Ultra-pure silicon</strong>
+        <p>Turned into a gas, cleaned, and deposited again as pure rods.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <line class="svg-line" x1="60" y1="2" x2="60" y2="12" />
+          <path class="svg-silicon" d="M52 12 h16 l6 10 v38 a14 6 0 0 1 -28 0 v-38 z" />
+        </svg>
+        <strong>One big crystal</strong>
+        <p>Melted, then slowly pulled out as a single crystal, called an ingot.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <ellipse class="svg-silicon" cx="60" cy="52" rx="34" ry="9" />
+          <ellipse class="svg-silicon" cx="60" cy="38" rx="34" ry="9" />
+          <ellipse class="svg-silicon" cx="60" cy="24" rx="34" ry="9" />
+          <ellipse class="svg-strong" cx="60" cy="24" rx="34" ry="9" />
+        </svg>
+        <strong>Wafers</strong>
+        <p>The ingot is sliced into thin discs and polished.</p>
+      </li>
+    </ol>
+    <figcaption>
+      From beach to wafer, in five steps. Simplified: each step involves many more.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      First, quartz is heated with carbon in an electric furnace. The carbon pulls the oxygen away,
+      leaving silicon that is about 98–99% pure. That is pure enough for making metal alloys, but
+      far too dirty for chips.
+    </p>
+    <p>
+      Next, the silicon is turned into a gas, cleaned again and again, and laid back down as solid
+      rods of extremely pure silicon. Finally, it is melted and grown into one single, perfect
+      crystal.
+    </p>
+    <p>
+      Why one crystal? In a single crystal, the atoms line up in the same pattern all the way
+      through. The borders between crystal grains would disturb the flow of electricity and make the
+      tiny switches built later behave unevenly.
+    </p>
+  </div>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Purification and crystal growth</span></summary>
+    <div class="deeper-body">
+      <h3>From quartz to metallurgical-grade silicon</h3>
+      <p>
+        Quartz (silicon dioxide) is reduced with carbon in an electric arc furnace at around 2,000
+        °C. The overall reaction is
+      </p>
+      <math display="block">
+        <mrow
+          ><msub><mi>SiO</mi><mn>2</mn></msub
+          ><mo>+</mo><mn>2</mn><mi mathvariant="normal">C</mi><mo>→</mo><mi>Si</mi><mo>+</mo
+          ><mn>2</mn><mi>CO</mi></mrow
+        >
+      </math>
+      <p>The product, metallurgical-grade silicon, is roughly 98–99% pure.</p>
+      <h3>The Siemens process</h3>
+      <p>
+        Metallurgical silicon reacts with hydrogen chloride at about 300 °C to form trichlorosilane
+        (SiHCl<sub>3</sub>), a liquid that can be purified by distillation. The purified compound is
+        then decomposed onto silicon rods heated to roughly 1,000–1,150 °C, depositing
+        <dfn>polysilicon</dfn>: silicon made of many small crystals. Electronic-grade polysilicon
+        reaches a purity of about nine "nines" (99.9999999%) or better, with critical impurities at
+        parts per billion or below.
+      </p>
+      <h3>Czochralski crystal growth</h3>
+      <p>
+        Polysilicon is melted in a quartz crucible just above silicon's melting point (about 1,414
+        °C). A small seed crystal is dipped into the melt and slowly pulled upward while rotating.
+        Atoms freeze onto it in the seed's crystal orientation, growing a cylindrical single-crystal
+        ingot. Small, controlled amounts of other elements (dopants) are added to the melt to set
+        the silicon's electrical properties.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          U.S. Geological Survey,
+          <a href="https://www.usgs.gov/publications/mineral-resource-month-silicon"
+            >"Mineral Resource of the Month: Silicon"</a
+          >: silicon's crustal abundance.
+        </li>
+        <li>
+          Fraunhofer ISE,
+          <a
+            href="https://www.ise.fraunhofer.de/content/dam/ise/en/documents/publications/studies/25_en_ISE_Report_Analysis-of-the-Electricity-Consumption-for-the-Production-of-Electronic-Grade-Polysilicon.pdf"
+            >Analysis of the Electricity Consumption for the Production of Electronic Grade
+            Polysilicon</a
+          >: carbothermic reduction and the Siemens process.
+        </li>
+        <li>
+          H. Föll,
+          <a href="https://www.tf.uni-kiel.de/matwis/amat/elmat_en/kap_6/backbone/r6_1_1.html"
+            >Electronic Materials, ch. 6: Materials and Processes for Silicon Technology</a
+          >, University of Kiel: arc-furnace temperature and metallurgical-grade purity.
+        </li>
+        <li>
+          J. D. Plummer, M. D. Deal and P. B. Griffin,
+          <cite>Silicon VLSI Technology: Fundamentals, Practice and Modeling</cite>, Prentice Hall,
+          2000: crystal growth and wafer preparation.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#wafer">Why is a wafer round, thin and shiny?</a></p>
+</section>
+          <section class="chapter chapter--split" id="wafer" aria-labelledby="wafer-h" data-chapter>
+  <p class="chapter-num label">Chapter 02</p>
+  <h2 id="wafer-h" class="chapter-q">Why is a wafer round, thin and shiny?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      The crystal is round because it grows while turning, slowly pulled out of a pool of melted
+      silicon. Slice that cylinder and you get round discs. These discs are called
+      <dfn>wafers</dfn>.
+    </p>
+    <p>
+      The biggest wafers in everyday production are 300 mm across, about the size of a dinner plate.
+      Yet they are less than a millimetre thick, roughly as thick as seven or eight sheets of
+      printer paper.
+    </p>
+    <p>
+      They are polished to a mirror finish, because the patterns printed on them later are far
+      smaller than any scratch.
+    </p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 420 260" role="img" aria-labelledby="wafer-fig-t wafer-fig-d">
+      <title id="wafer-fig-t">Wafer sizes compared</title>
+      <desc id="wafer-fig-d">
+        Four circles drawn to scale: 100, 150, 200 and 300 millimetre wafers. Below them, a bar
+        compares the 0.775 millimetre thickness of a 300 millimetre wafer with a stack of paper.
+      </desc>
+      <g transform="translate(150 120)">
+        <circle class="svg-silicon" r="105" />
+        <circle class="svg-strong" r="105" />
+        <circle class="svg-fill-2" r="70" />
+        <circle class="svg-line" r="70" />
+        <circle class="svg-fill" r="52.5" />
+        <circle class="svg-line" r="52.5" />
+        <circle class="svg-fill-2" r="35" />
+        <circle class="svg-line" r="35" />
+        <path class="svg-signal" d="M-3 105 L0 101 L3 105 Z" />
+      </g>
+      <g class="svg-label">
+        <text x="275" y="30">300 mm</text>
+        <text x="275" y="64">200 mm</text>
+        <text x="275" y="84">150 mm</text>
+        <text x="275" y="104">100 mm</text>
+      </g>
+      <g class="svg-line">
+        <line x1="208" y1="35" x2="268" y2="26" />
+        <line x1="198" y1="67" x2="268" y2="60" />
+        <line x1="186" y1="84" x2="268" y2="80" />
+        <line x1="176" y1="102" x2="268" y2="100" />
+      </g>
+      <text class="svg-label" x="275" y="150">notch ▲</text>
+      <text class="svg-text" x="275" y="168">marks the crystal</text>
+      <text class="svg-text" x="275" y="184">direction</text>
+    </svg>
+    <figcaption>
+      Wafer sizes drawn to scale. Each step up fits more chips on one wafer. The small notch at the
+      bottom shows machines which way the crystal is aligned.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      Why make wafers so big? A bigger wafer holds more chips, and most of the work in a factory is
+      done to the whole wafer at once. More chips per wafer means each chip costs less. Over the
+      decades, the industry moved from wafers a few centimetres wide to 300 mm.
+    </p>
+    <p>
+      The wafer on the <a href="../">home page</a> is drawn to these real dimensions. Its edge looks
+      razor-thin because, compared with its width, it is.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Comparisons are approximate.</strong> "Dinner plate" and "sheets of paper" are only
+      for scale: printer paper is about 0.1 mm thick, and plates vary.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Wafer specifications</span></summary>
+    <div class="deeper-body">
+      <p>
+        Wafer dimensions are standardised by SEMI M1,
+        <cite>Specification for Polished Single Crystal Silicon Wafers</cite>. Typical 300 mm
+        values, as listed by wafer suppliers:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Typical value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Diameter</td>
+            <td>300 mm (±0.2 mm; a tighter ±0.1 mm has been balloted)</td>
+          </tr>
+          <tr>
+            <td>Thickness</td>
+            <td>775 µm (±20–25 µm)</td>
+          </tr>
+          <tr>
+            <td>Notch depth</td>
+            <td>1.00 mm (+0.25 / −0.00)</td>
+          </tr>
+          <tr>
+            <td>Notch angle</td>
+            <td>90° (+5° / −1°)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Older, smaller wafers often used a straight "flat" ground along the edge instead of a notch
+        to mark orientation. A notch removes far less usable area.
+      </p>
+      <p>
+        These values come from supplier datasheets that cite SEMI M1, not from the standard's own
+        text, which is sold by SEMI. Exact tolerances depend on the revision.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          SEMI,
+          <a
+            href="https://store-us.semi.org/products/m00100-semi-m1-specification-for-polished-single-crystal-silicon-wafers"
+            >SEMI M1: Specification for Polished Single Crystal Silicon Wafers</a
+          >.
+        </li>
+        <li>
+          SEMI Silicon Wafer North America Technical Committee,
+          <a
+            href="https://downloads.semi.org/standards/minutes.nsf/91eeb64567db378c88256dcf006a4252/add2331f9842d27588258b5e00744df8/$FILE/Silicon%20Wafer%20NA%20TC%20Minutes%2007092024.pdf"
+            >meeting minutes, July 2024</a
+          >: diameter tolerance ballot.
+        </li>
+        <li>
+          SVM,
+          <a href="https://svmi.com/wp-content/uploads/2021/01/SV029.pdf"
+            >300 mm prime wafer datasheet</a
+          >: thickness and notch values.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#transistor">What is a transistor, really?</a></p>
+</section>
+          <section class="chapter chapter--split" id="transistor" aria-labelledby="transistor-h" data-chapter>
+  <p class="chapter-num label">Chapter 03</p>
+  <h2 id="transistor-h" class="chapter-q">What is a transistor, really?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A <dfn>transistor</dfn> is a switch with no moving parts. Instead of a finger pressing a
+      button, a small voltage turns it on or off.
+    </p>
+    <p>
+      On means electricity can flow through it. Off means it can't. Computers use these two states
+      to stand for 1 and 0. Everything else, from numbers to photos to this sentence, is built out
+      of long patterns of them.
+    </p>
+    <p>Try it: switch the voltage on and watch what happens inside.</p>
+  </div>
+  <div class="demo" data-demo="transistor" data-state="off">
+    <p class="demo-question">What turns the switch on?</p>
+    <svg viewBox="0 0 400 240" role="img" aria-labelledby="tr-t tr-d">
+      <title id="tr-t">Cross-section of a transistor</title>
+      <desc id="tr-d">
+        A slice through a transistor. Two regions called source and drain sit in the silicon, with a
+        gate above the gap between them, separated by a thin insulator. A wire with a lamp connects
+        source and drain.
+      </desc>
+      <rect class="svg-silicon" x="10" y="130" width="380" height="100" rx="2" />
+      <text class="svg-label svg-on-fill" x="20" y="222">silicon</text>
+      <rect class="svg-fill-2" x="40" y="130" width="95" height="44" rx="2" />
+      <rect class="svg-fill-2" x="265" y="130" width="95" height="44" rx="2" />
+      <text class="svg-text" x="62" y="157">source</text>
+      <text class="svg-text" x="292" y="157">drain</text>
+      <rect class="tr-channel" data-part="channel" x="135" y="130" width="130" height="9" />
+      <g class="tr-electrons" data-part="electrons">
+        <circle r="2.5" cx="145" cy="134.5" />
+        <circle r="2.5" cx="170" cy="134.5" />
+        <circle r="2.5" cx="195" cy="134.5" />
+        <circle r="2.5" cx="220" cy="134.5" />
+        <circle r="2.5" cx="245" cy="134.5" />
+      </g>
+      <rect fill="#4a5360" x="135" y="122" width="130" height="8" />
+      <text class="svg-label" x="130" y="129" text-anchor="end">insulator →</text>
+      <rect class="tr-gate" x="135" y="88" width="130" height="34" rx="2" />
+      <text class="svg-text svg-on-fill" x="183" y="110">gate</text>
+      <line class="svg-line" x1="200" y1="88" x2="200" y2="66" />
+      <text class="svg-label" x="194" y="74" text-anchor="end" data-part="gate-label">
+        gate voltage: off
+      </text>
+      <path class="svg-line tr-wire" d="M46 130 V30 H186 M214 30 H354 V130" />
+      <circle class="tr-lamp" data-part="lamp" cx="200" cy="30" r="14" />
+      <path class="svg-line" d="M192 22 L208 38 M208 22 L192 38" />
+    </svg>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" aria-pressed="false" data-part="toggle">
+        Turn gate voltage on
+      </button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Gate off: there is no path between source and drain. No current flows. The switch reads 0.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      A transistor has three parts. Electricity enters at the <dfn>source</dfn> and leaves at the
+      <dfn>drain</dfn>. Between them sits the <dfn>gate</dfn>, separated from the silicon by a very
+      thin insulating layer.
+    </p>
+    <p>
+      With no voltage on the gate, the silicon in the gap blocks the current. Put a positive voltage
+      on the gate, and it attracts a thin sheet of electrons to the surface just under it. That
+      sheet, called the <dfn>channel</dfn>, connects source and drain, and current flows.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Where the "switch" picture breaks down:</strong> nothing moves mechanically; the
+      channel is a layer of electrons that appears and disappears. A real transistor is also never
+      perfectly off: a tiny leakage current always flows, and that leakage wastes energy in chips
+      with billions of transistors.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">The MOSFET</span></summary>
+    <div class="deeper-body">
+      <p>
+        The transistor shown is a
+        <dfn>metal–oxide–semiconductor field-effect transistor</dfn> (MOSFET), here an n-channel
+        device: n-type source and drain regions in p-type silicon. A gate-to-source voltage above
+        the <dfn>threshold voltage</dfn> V<sub>T</sub> inverts the surface under the gate, forming
+        an electron channel.
+      </p>
+      <p>For a long-channel device in saturation, the classic square-law approximation is</p>
+      <math display="block">
+        <mrow>
+          <msub><mi>I</mi><mi>D</mi></msub
+          ><mo>≈</mo><mfrac><mn>1</mn><mn>2</mn></mfrac> <msub><mi>μ</mi><mi>n</mi></msub
+          ><msub><mi>C</mi><mi>ox</mi></msub>
+          <mfrac><mi>W</mi><mi>L</mi></mfrac>
+          <msup
+            ><mrow
+              ><mo>(</mo><msub><mi>V</mi><mi>GS</mi></msub
+              ><mo>−</mo><msub><mi>V</mi><mi>T</mi></msub
+              ><mo>)</mo></mrow
+            ><mn>2</mn></msup
+          >
+        </mrow>
+      </math>
+      <p>
+        where μ<sub>n</sub> is electron mobility, C<sub>ox</sub> the gate capacitance per unit area,
+        and W/L the channel's width-to-length ratio. Modern short-channel devices depart
+        substantially from this model (velocity saturation, short-channel effects), which is one
+        reason recent processes wrap the gate around fin- or sheet-shaped channels instead of
+        sitting on a flat surface.
+      </p>
+      <p>
+        Logic pairs n-channel and p-channel transistors (<dfn
+          >complementary metal–oxide–semiconductor</dfn
+        >, CMOS) so that, in a steady state, one of each pair is off. Ideally, no current then flows
+        from supply to ground, which is why CMOS logic uses little power when it isn't switching,
+        apart from leakage.
+      </p>
+      <p>Scale: Apple's M2 processor, announced in 2022, contains 20 billion transistors.</p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          S. M. Sze and K. K. Ng, <cite>Physics of Semiconductor Devices</cite>, 3rd ed., Wiley,
+          2007: MOSFET operation and the square-law model.
+        </li>
+        <li>
+          Apple Newsroom,
+          <a
+            href="https://www.apple.com/newsroom/2022/06/apple-unveils-m2-with-breakthrough-performance-and-capabilities/"
+            >"Apple unveils M2…"</a
+          >, June 2022: transistor count.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#lithography">How do you draw billions of shapes this small?</a>
+  </p>
+</section>
+          <section class="chapter" id="lithography" aria-labelledby="litho-h" data-chapter>
+  <p class="chapter-num label">Chapter 04</p>
+  <h2 id="litho-h" class="chapter-q">How do you draw billions of shapes this small?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      You don't draw them one at a time. You print them all at once, with light. It works a little
+      like developing an old-fashioned photograph.
+    </p>
+    <p>
+      The wafer is coated with a thin layer that changes when light hits it. Light shines through a
+      stencil, called a <dfn>mask</dfn>, so it only reaches some places. Wash the wafer, and the
+      stencil's pattern is left behind. This is called <dfn>photolithography</dfn>: writing with
+      light.
+    </p>
+  </div>
+  <div class="demo" data-demo="lithography" data-step="1">
+    <p class="demo-question">How does light copy a pattern onto a wafer?</p>
+    <svg viewBox="0 0 420 230" role="img" aria-labelledby="li-t li-d">
+      <title id="li-t">Photolithography, step by step</title>
+      <desc id="li-d" data-part="desc">
+        A cross-section of a wafer with a layer to pattern and a light-sensitive coating on top.
+      </desc>
+      <g data-show="2">
+        <rect class="svg-fill-2" x="40" y="22" width="130" height="12" />
+        <rect class="svg-fill-2" x="250" y="22" width="130" height="12" />
+        <text class="svg-label" x="40" y="16">mask</text>
+        <g class="li-light">
+          <path d="M180 0 V120 M200 0 V120 M220 0 V120 M240 0 V120" />
+        </g>
+        <text class="svg-label" x="250" y="56">ultraviolet light</text>
+      </g>
+      <rect class="svg-silicon" x="20" y="176" width="380" height="44" />
+      <text class="svg-label svg-on-fill" x="28" y="212">silicon wafer</text>
+      <g data-show="1 2 3">
+        <rect fill="#566270" x="20" y="152" width="380" height="24" />
+      </g>
+      <g data-show="4 5" visibility="hidden">
+        <rect fill="#566270" x="20" y="152" width="150" height="24" />
+        <rect fill="#566270" x="250" y="152" width="150" height="24" />
+      </g>
+      <text class="svg-label svg-on-fill" x="28" y="168" data-show="1 2 3 4 5">
+        layer to pattern
+      </text>
+      <g data-show="1 2">
+        <rect class="li-resist" x="20" y="130" width="380" height="22" />
+      </g>
+      <rect
+        class="svg-signal"
+        x="170"
+        y="130"
+        width="80"
+        height="22"
+        data-show="2"
+        visibility="hidden"
+        opacity="0.85"
+      />
+      <g data-show="3 4" visibility="hidden">
+        <rect class="li-resist" x="20" y="130" width="150" height="22" />
+        <rect class="li-resist" x="250" y="130" width="150" height="22" />
+      </g>
+      <text class="svg-label svg-on-fill" x="28" y="145" data-show="1 2 3 4">photoresist</text>
+    </svg>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="prev">Back</button>
+      <button class="btn" type="button" data-part="next">Next step</button>
+      <span class="label" data-part="counter">Step 1 of 5</span>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Coat: spread a light-sensitive layer, called photoresist, over the material to be patterned.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      One pattern is never enough. A modern chip is built from dozens of patterned layers, each with
+      its own mask, and each lined up with extraordinary precision on top of the ones below.
+    </p>
+    <p>
+      The smaller the shapes you want, the shorter the wavelength of light you need. That is why
+      chipmakers moved from visible light to <dfn>deep ultraviolet</dfn> light (193 nanometres) and,
+      for the finest layers, to <dfn>extreme ultraviolet</dfn> light (13.5 nanometres). A nanometre
+      is a millionth of a millimetre.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Where the photograph picture breaks down:</strong> the machine doesn't expose the
+      whole wafer in one flash. It projects a shrunken image of the mask onto one small area, then
+      steps across the wafer and repeats, many times per wafer. And extreme ultraviolet light is
+      absorbed by almost everything, including air and glass, so those machines use mirrors in a
+      vacuum instead of lenses.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Resolution limits</span></summary>
+    <div class="deeper-body">
+      <p>
+        The smallest printable feature, the critical dimension (CD), depends on the wavelength λ and
+        on the numerical aperture (NA) of the projection optics, a measure of how wide a cone of
+        light they collect. It follows the Rayleigh criterion:
+      </p>
+      <math display="block">
+        <mrow
+          ><mi>CD</mi><mo>=</mo><msub><mi>k</mi><mn>1</mn></msub
+          ><mo>·</mo><mfrac><mi>λ</mi><mi>NA</mi></mfrac></mrow
+        >
+      </math>
+      <p>
+        k<sub>1</sub> captures everything else about the process; its physical limit is 0.25. For a
+        dense pattern of lines, the CD in this formula is the half-pitch: half the distance from one
+        line to the next. Idealised values:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Light</th>
+            <th>λ</th>
+            <th>NA</th>
+            <th>CD at k₁ = 0.25</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Deep ultraviolet (argon fluoride laser, immersion)</td>
+            <td>193 nm</td>
+            <td>1.35</td>
+            <td>≈ 36 nm</td>
+          </tr>
+          <tr>
+            <td>Extreme ultraviolet</td>
+            <td>13.5 nm</td>
+            <td>0.33</td>
+            <td>≈ 10 nm</td>
+          </tr>
+          <tr>
+            <td>Extreme ultraviolet, high-NA</td>
+            <td>13.5 nm</td>
+            <td>0.55</td>
+            <td>≈ 6 nm</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Production processes run at larger k<sub>1</sub>, so real single-exposure features are
+        larger than these limits. Smaller pitches can be reached with multiple patterning (splitting
+        one layer's pattern over several exposures), at extra cost.
+      </p>
+      <p>
+        The demo uses a <dfn>positive</dfn> resist, where exposed regions dissolve. Negative resists
+        do the opposite. Masks are also called <dfn>photomasks</dfn> or <dfn>reticles</dfn>.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          ASML,
+          <a href="https://www.asml.com/technology/lithography-principles/rayleigh-criterion"
+            >"Rayleigh criterion"</a
+          >: the formula and the k₁ limit.
+        </li>
+        <li>
+          ASML,
+          <a href="https://www.asml.com/technology/lithography-principles/light-and-lasers"
+            >"Light and lasers"</a
+          >: 193 nm and 13.5 nm wavelengths.
+        </li>
+        <li>
+          ASML,
+          <a href="https://www.asml.com/technology/lithography-principles/lenses-and-mirrors"
+            >"Lenses and mirrors"</a
+          >: numerical apertures and mirror optics for extreme ultraviolet.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#etching">How are the patterns carved and stacked?</a></p>
+</section>
+          <section class="chapter" id="etching" aria-labelledby="etch-h" data-chapter>
+  <p class="chapter-num label">Chapter 05</p>
+  <h2 id="etch-h" class="chapter-q">How are the patterns carved and stacked?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Printing a pattern into the light-sensitive layer is only the start. Next, that pattern is
+      carved into the material underneath. This step is called <dfn>etching</dfn>.
+    </p>
+    <p>
+      Then a fresh layer goes on top, and the cycle repeats: add a layer, print a pattern, carve it,
+      clean up. Hundreds of steps later, the chip is built from the bottom up, with transistors at
+      the base and many layers of tiny metal wires stacked above them.
+    </p>
+  </div>
+  <figure class="fig">
+    <ol class="steps" role="list">
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <rect class="svg-silicon" x="10" y="44" width="100" height="20" />
+          <rect fill="#566270" x="10" y="32" width="100" height="12" />
+          <path class="svg-signal-stroke" d="M30 8 v18 M60 8 v18 M90 8 v18" />
+        </svg>
+        <strong>Add a layer</strong>
+        <p>Grow or deposit a thin film over the whole wafer.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <rect class="svg-silicon" x="10" y="44" width="100" height="20" />
+          <rect fill="#566270" x="10" y="32" width="100" height="12" />
+          <rect class="li-resist" x="10" y="22" width="38" height="10" />
+          <rect class="li-resist" x="72" y="22" width="38" height="10" />
+        </svg>
+        <strong>Print a pattern</strong>
+        <p>Photolithography leaves a stencil of resist on top.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <rect class="svg-silicon" x="10" y="44" width="100" height="20" />
+          <rect fill="#566270" x="10" y="32" width="38" height="12" />
+          <rect fill="#566270" x="72" y="32" width="38" height="12" />
+          <rect class="li-resist" x="10" y="22" width="38" height="10" />
+          <rect class="li-resist" x="72" y="22" width="38" height="10" />
+          <path class="svg-signal-stroke" d="M60 4 v24" />
+        </svg>
+        <strong>Etch</strong>
+        <p>Carve away the film wherever the stencil is open.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 70" aria-hidden="true">
+          <rect class="svg-silicon" x="10" y="44" width="100" height="20" />
+          <rect fill="#566270" x="10" y="32" width="38" height="12" />
+          <rect fill="#566270" x="72" y="32" width="38" height="12" />
+        </svg>
+        <strong>Clean and repeat</strong>
+        <p>Remove the stencil, often polish flat, and start the next layer.</p>
+      </li>
+    </ol>
+    <figcaption>
+      One cycle of chip building. Real processes add many cleaning, heating and inspection steps.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      There are two main ways to carve. <dfn>Wet etching</dfn> dips the wafer in a chemical bath. It
+      eats away in every direction at once, a bit like sugar dissolving in water, so it also cuts
+      sideways under the stencil's edges.
+    </p>
+    <p>
+      <dfn>Dry etching</dfn> uses a <dfn>plasma</dfn>: a gas so energised that it carries electric
+      charge. Its charged particles can be driven straight down, carving steep, straight walls. Tiny
+      features need those straight walls, so dry etching does most of the precise carving.
+    </p>
+  </div>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Etch, deposition and planarisation</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Isotropic vs anisotropic.</strong> Wet etches are usually isotropic (equal rates in
+        all directions), producing undercut. Reactive-ion etching combines chemically reactive
+        species with ion bombardment directed by an electric field, giving anisotropic profiles. A
+        key figure of merit is <dfn>selectivity</dfn>: how much faster the etch removes the target
+        film than the mask or the layer beneath.
+      </p>
+      <p>
+        <strong>Deposition.</strong> Films are grown (for example, thermal oxidation of silicon) or
+        deposited: chemical vapour deposition, physical vapour deposition (sputtering), and atomic
+        layer deposition, which builds films one atomic layer at a time for extreme thickness
+        control.
+      </p>
+      <p>
+        <strong>Planarisation.</strong> Chemical–mechanical polishing (CMP) flattens the wafer
+        between layers so later lithography stays in focus. In copper wiring, trenches are etched
+        into the insulator, filled with copper, and the excess is polished away (the damascene
+        process).
+      </p>
+      <p>
+        <strong>Front and back end.</strong> Steps that build the transistors are called the front
+        end of line. Steps that build the wiring above them are the back end of line.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          J. D. Plummer, M. D. Deal and P. B. Griffin,
+          <cite>Silicon VLSI Technology: Fundamentals, Practice and Modeling</cite>, Prentice Hall,
+          2000: etching, deposition and process integration.
+        </li>
+        <li>
+          imec,
+          <a
+            href="https://www.imec-int.com/en/imec-magazine/imec-magazine-september-2019/scaling-the-beol-a-toolbox-filled-with-new-processes-boosters-and-conductors"
+            >"Scaling the BEOL"</a
+          >, 2019: back-end-of-line wiring.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#circuits">How do billions of switches become one circuit?</a>
+  </p>
+</section>
+          <section class="chapter chapter--split" id="circuits" aria-labelledby="circuits-h" data-chapter>
+  <p class="chapter-num label">Chapter 06</p>
+  <h2 id="circuits-h" class="chapter-q">How do billions of switches become one circuit?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      One transistor can only switch on and off. The magic starts when you connect them. Wire a
+      handful together and they can add two numbers. Wire millions and they can remember things.
+      Wire billions and you have a processor, which
+      <a href="/architecture/#instructions">follows instructions</a> one tiny step at a time.
+    </p>
+    <p>
+      On a chip, all of that wiring is built right on top of the transistors, in the same piece of
+      silicon. That is what <dfn>integrated circuit</dfn> means: everything made together, as one.
+    </p>
+    <p>How small is all this? Zoom in and see.</p>
+  </div>
+  <div class="demo" data-demo="zoom" data-level="0">
+    <p class="demo-question">How small is small?</p>
+    <svg viewBox="0 0 320 240" role="img" aria-labelledby="zm-t zm-d">
+      <title id="zm-t">Zooming into a chip</title>
+      <desc id="zm-d" data-part="desc">A whole wafer covered in a grid of chips.</desc>
+      <defs>
+        <clipPath id="zm-wafer"><circle cx="160" cy="120" r="108" /></clipPath>
+      </defs>
+      <g class="zm-level" data-level="0">
+        <circle class="svg-silicon" cx="160" cy="120" r="108" />
+        <g class="svg-line" style="opacity: 0.6" clip-path="url(#zm-wafer)">
+          <path
+            d="M70 48 V192 M100 22 V218 M130 13 V227 M160 12 V228 M190 13 V227 M220 22 V218 M250 48 V192"
+          />
+          <path d="M60 60 H260 M54 90 H266 M52 120 H268 M54 150 H266 M60 180 H260" />
+        </g>
+        <rect class="svg-signal-stroke" x="160" y="90" width="30" height="30" />
+      </g>
+      <g class="zm-level" data-level="1">
+        <rect class="svg-silicon" x="70" y="30" width="180" height="180" />
+        <rect class="svg-fill-2" x="84" y="44" width="92" height="88" />
+        <rect class="svg-fill-2" x="184" y="44" width="52" height="88" />
+        <rect class="svg-fill-2" x="84" y="140" width="56" height="56" />
+        <rect class="svg-fill-2" x="148" y="140" width="88" height="56" />
+        <text class="svg-label" x="90" y="60">memory</text>
+        <text class="svg-label" x="190" y="60">logic</text>
+        <rect class="svg-signal-stroke" x="184" y="44" width="52" height="88" />
+      </g>
+      <g class="zm-level" data-level="2">
+        <rect class="svg-fill-2" x="40" y="30" width="240" height="180" />
+        <g fill="#38414c">
+          <rect x="52" y="42" width="216" height="14" />
+          <rect x="52" y="64" width="216" height="14" />
+          <rect x="52" y="86" width="216" height="14" />
+          <rect x="52" y="108" width="216" height="14" />
+          <rect x="52" y="130" width="216" height="14" />
+          <rect x="52" y="152" width="216" height="14" />
+          <rect x="52" y="174" width="216" height="14" />
+        </g>
+        <text class="svg-label" x="56" y="203">rows of tiny logic cells</text>
+        <rect class="svg-signal-stroke" x="130" y="84" width="40" height="40" />
+      </g>
+      <g class="zm-level" data-level="3">
+        <g stroke="#7d8896" stroke-width="7"><path d="M40 70 H280 M40 120 H280 M40 170 H280" /></g>
+        <g stroke="#b08a5e" stroke-width="5"><path d="M80 40 V200 M160 40 V200 M240 40 V200" /></g>
+        <g fill="#e0b072">
+          <rect x="76" y="66" width="8" height="8" />
+          <rect x="156" y="116" width="8" height="8" />
+          <rect x="236" y="166" width="8" height="8" />
+        </g>
+        <text class="svg-label" x="44" y="226">metal wires in stacked layers, joined by vias</text>
+        <rect class="svg-signal-stroke" x="140" y="100" width="40" height="40" />
+      </g>
+      <g class="zm-level" data-level="4">
+        <rect class="svg-silicon" x="30" y="150" width="260" height="60" />
+        <rect class="svg-fill-2" x="40" y="150" width="70" height="26" />
+        <rect class="svg-fill-2" x="210" y="150" width="70" height="26" />
+        <rect fill="#4a5360" x="110" y="144" width="100" height="6" />
+        <rect class="tr-gate" x="110" y="112" width="100" height="32" />
+        <text class="svg-text" x="146" y="133">gate</text>
+        <text class="svg-label" x="50" y="167">source</text>
+        <text class="svg-label" x="222" y="167">drain</text>
+        <path class="svg-line" d="M75 150 V90 M245 150 V90 M160 112 V90" />
+      </g>
+    </svg>
+    <div class="demo-controls" data-needs-js>
+      <label class="label" for="zoom-range">Zoom</label>
+      <input id="zoom-range" type="range" min="0" max="4" step="1" value="0" data-part="range" />
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Wafer: 300 mm across, about the size of a dinner plate, holding hundreds of chips.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Each chip on a wafer is about the size of a fingernail. Inside, it is divided into areas with
+      different jobs, such as memory and logic. Zoom further and you reach the wiring: layers of
+      metal lines crossing above each other, connected by tiny vertical plugs called
+      <dfn>vias</dfn>.
+    </p>
+    <p>
+      At the bottom are the transistors themselves. On recent manufacturing processes, neighbouring
+      transistors sit only about 50 nanometres apart. Lined up, more than a thousand of them would
+      fit across the width of a human hair.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Not to scale:</strong> each zoom level is drawn as a simplified cartoon. Real chips
+      are far more intricate, and the jump from one level to the next is much larger than it looks
+      here.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">From transistors to logic</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Logic gates.</strong> Transistors are combined into gates. A CMOS NAND (NOT-AND)
+        gate, whose output is 0 only when both inputs are 1, uses four transistors: two in series
+        pulling down, two in parallel pulling up. Any digital logic can be built from NAND gates
+        alone.
+      </p>
+      <p>
+        <strong>Wiring.</strong> Modern processes stack more than ten metal layers; advanced chips
+        commonly have 10 to 15. Lower layers are fine and dense for local connections; upper layers
+        are thicker for long-distance signals and power. Wires increasingly limit speed and energy
+        use, because their resistance and capacitance do not shrink as favourably as transistors.
+      </p>
+      <p>
+        <strong>Spacing.</strong> The "about 50 nm" figure is the contacted gate pitch, the distance
+        between neighbouring transistor gates. Intel reports 50 nm for its Intel 4 process. TSMC has
+        not published its N5 value; independent estimates put it at about 51 nm. Scalp hair is
+        typically 60–80 µm in diameter, so 1,200–1,600 pitches would fit across one hair. Process
+        names such as "5 nm" are marketing labels, not the size of any feature.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          WikiChip Fuse,
+          <a href="https://fuse.wikichip.org/news/6720/a-look-at-intel-4-process-technology/2"
+            >"A Look at Intel 4 Process Technology"</a
+          >: contacted gate pitch.
+        </li>
+        <li>WikiChip, <a href="https://en.wikichip.org/wiki/N5">"N5"</a>: TSMC N5 gate pitch.</li>
+        <li>
+          BioNumbers,
+          <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258"
+            >"Diameter of scalp hair"</a
+          >.
+        </li>
+        <li>
+          Semiconductor Engineering,
+          <a href="https://semiengineering.com/breaking-the-2nm-barrier"
+            >"Breaking the 2nm Barrier"</a
+          >: number of metal layers in advanced chips.
+        </li>
+        <li>
+          N. H. E. Weste and D. M. Harris,
+          <cite>CMOS VLSI Design: A Circuits and Systems Perspective</cite>, 4th ed.,
+          Addison-Wesley, 2010: CMOS gates.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#yield">Why can't every chip on a wafer be used?</a></p>
+</section>
+          <section class="chapter chapter--split" id="yield" aria-labelledby="yield-h" data-chapter>
+  <p class="chapter-num label">Chapter 07</p>
+  <h2 id="yield-h" class="chapter-q">Why can't every chip on a wafer be used?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A single wafer holds hundreds of chips, all made at the same time. Yet some will never work,
+      and some were never whole to begin with.
+    </p>
+    <p>
+      <strong>The edge.</strong> Chips are rectangles, but wafers are round. Around the rim, some
+      rectangles hang off the edge. Those partial chips can never work.
+    </p>
+    <p>
+      <strong>Tiny defects.</strong> During manufacturing, a particle far smaller than a grain of
+      sand can land on the wafer. If it hits a chip's circuitry, that chip can fail.
+    </p>
+    <p>
+      Think of a sheet of postage stamps with a few ink blots. Every stamp touched by a blot is
+      spoiled. Cut the sheet into big stamps, and each blot ruins a big stamp. Cut it into small
+      ones, and each blot ruins only a small one.
+    </p>
+  </div>
+  <div class="demo" data-demo="yield">
+    <p class="demo-question">Does chip size change how many chips work?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> with the same defects, will big chips or small chips lose a
+      bigger share?
+    </p>
+    <svg viewBox="-160 -160 320 320" role="img" aria-labelledby="yd-t yd-d" data-part="wafer">
+      <title id="yd-t">A wafer with defects</title>
+      <desc id="yd-d" data-part="desc">
+        A round wafer divided into square chips, with small defects scattered across it.
+      </desc>
+    </svg>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" aria-pressed="true" data-part="big">Big chips</button>
+      <button class="btn" type="button" aria-pressed="false" data-part="small">Small chips</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      This demonstration needs JavaScript. It compares big and small chips on a wafer with the same
+      defects.
+    </p>
+    <p class="demo-caption">
+      <span style="color: var(--c-ok)">■</span> works
+      <span style="color: var(--c-alert)">■</span> hit by a defect
+      <span style="color: var(--c-fg-3)">□</span> edge, never whole · The defects stay in the same
+      places when you switch.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      The share of chips that work is called the <dfn>yield</dfn>. A bigger chip covers more of the
+      wafer, so on average it catches more defects: double the area, double the expected number of
+      defects. The chance that a chip escapes every defect falls as chips grow, and so does the
+      yield.
+    </p>
+    <p>
+      This is one reason some recent processors are split into several smaller chips, called
+      <dfn>chiplets</dfn>, packaged together. Factories also fight defects at the source by building
+      chips in <dfn>cleanrooms</dfn>, where the air is filtered until it holds only a tiny fraction
+      of the particles in ordinary indoor air.
+    </p>
+  </div>
+  <p class="lab-link">
+    <a href="../lab/wafer-yield/">Try the full Wafer Yield Simulator in the Lab →</a>
+    <span
+      >Change chip size, wafer size and defect density, and compare the result with the
+      theory.</span
+    >
+  </p>
+  <aside class="analogy-note">
+    <p>
+      <strong>Where the stamp picture breaks down:</strong> real defects aren't all alike. Some land
+      where they do no harm, some only make a chip slower, and they tend to cluster rather than
+      spread evenly. Some chips also fail for reasons that have nothing to do with particles.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Modelling yield</span></summary>
+    <div class="deeper-body">
+      <p>
+        The simplest model assumes that "killer" defects land independently and uniformly at random,
+        with an average density <i>D</i> (defects per cm²). For a die of area <i>A</i>
+        (cm²), three quantities are easy to mix up:
+      </p>
+      <ul>
+        <li>
+          Expected defects per die:
+          <math
+            ><mrow><mi>λ</mi><mo>=</mo><mi>D</mi><mi>A</mi></mrow></math
+          >, proportional to area.
+        </li>
+        <li>
+          Yield, the probability of zero defects (Poisson):
+          <math
+            ><mrow
+              ><mi>Y</mi><mo>=</mo
+              ><msup
+                ><mi>e</mi><mrow><mo>−</mo><mi>D</mi><mi>A</mi></mrow></msup
+              ></mrow
+            ></math
+          >.
+        </li>
+        <li>
+          Failure probability:
+          <math
+            ><mrow><mn>1</mn><mo>−</mo><mi>Y</mi></mrow></math
+          >.
+        </li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th>Area A</th>
+            <th>Expected defects DA</th>
+            <th>Yield Y</th>
+            <th>Failure 1 − Y</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0.25 cm²</td>
+            <td>0.025</td>
+            <td>97.5%</td>
+            <td>2.5%</td>
+          </tr>
+          <tr>
+            <td>1 cm²</td>
+            <td>0.1</td>
+            <td>90.5%</td>
+            <td>9.5%</td>
+          </tr>
+          <tr>
+            <td>4 cm²</td>
+            <td>0.4</td>
+            <td>67.0%</td>
+            <td>33.0%</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        With D = 0.1 defects/cm², quadrupling the area from 1 to 4 cm² multiplies the expected
+        defects by exactly 4 but the failure probability by only about 3.5, because some dies would
+        have been hit more than once. Yield falls exponentially with area.
+      </p>
+      <p>
+        <strong>How many dies fit?</strong> A common approximation for whole dies on a wafer of
+        diameter <i>d</i> is
+      </p>
+      <math display="block">
+        <mrow
+          ><mtext>dies</mtext><mo>≈</mo
+          ><mfrac
+            ><mrow
+              ><mi>π</mi
+              ><msup
+                ><mrow><mo>(</mo><mi>d</mi><mo>/</mo><mn>2</mn><mo>)</mo></mrow
+                ><mn>2</mn></msup
+              ></mrow
+            ><mi>A</mi></mfrac
+          ><mo>−</mo
+          ><mfrac
+            ><mrow><mi>π</mi><mi>d</mi></mrow
+            ><msqrt
+              ><mrow><mn>2</mn><mi>A</mi></mrow></msqrt
+            ></mfrac
+          ></mrow
+        >
+      </math>
+      <p>
+        where the second term accounts for the edge. For the home-page wafer (d = 30 cm, A = 1.68
+        cm²) it gives about 369; counting the actual grid gives 371.
+      </p>
+      <p>
+        <strong>Beyond Poisson.</strong> Real defects cluster. Clustering raises yield relative to
+        the Poisson prediction for the same average density, because several defects often land on a
+        die that was already lost. Mathematically: if the density varies from place to place, the
+        yield is the average of e<sup>−D·A</sup> over those places, and because e<sup>−x</sup>
+        curves upward, that average is never below e<sup>−D̄·A</sup> at the average density D̄. Models
+        such as Murphy's and the negative binomial capture this; Hennessy and Patterson use an
+        empirical form
+        <math
+          ><mrow
+            ><mi>Y</mi><mo>=</mo
+            ><msup
+              ><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>D</mi><mi>A</mi><mo>)</mo></mrow
+              ><mrow><mo>−</mo><mi>N</mi></mrow></msup
+            ></mrow
+          ></math
+        >, with N set by process complexity. Parametric failures (chips that work, but too slowly)
+        are not captured by any defect model.
+      </p>
+      <p>
+        <strong>Chiplets.</strong> In a 2020 conference talk, AMD estimated that its 16-core desktop
+        processor would have cost roughly twice as much to make as one large die as it did as
+        chiplets (published accounts of the talk range from about 1.7 to over 2 times). Packaging
+        and connecting chiplets adds its own cost and yield loss, so the saving shrinks for smaller
+        processors.
+      </p>
+      <p>
+        <strong>Cleanrooms.</strong> ISO 14644-1 defines classes from ISO 1 (at most 10 particles of
+        0.1 µm or larger per cubic metre) to ISO 9 (up to 35,200,000 particles of 0.5 µm or larger
+        per cubic metre), which is roughly ordinary room air.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          J. L. Hennessy and D. A. Patterson,
+          <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: the section
+          "Cost of an Integrated Circuit" (dies per wafer and die yield).
+        </li>
+        <li>
+          B. T. Murphy, "Cost-size optima of monolithic integrated circuits,"
+          <cite>Proceedings of the IEEE</cite> 52(12), 1537–1545, 1964.
+        </li>
+        <li>
+          C. H. Stapper, F. M. Armstrong and K. Saji, "Integrated circuit yield statistics,"
+          <cite>Proceedings of the IEEE</cite> 71(4), 453–470, 1983.
+        </li>
+        <li>
+          Press accounts of AMD's ISSCC 2020 presentation, for example
+          <cite>IEEE Spectrum</cite>,
+          <a href="https://spectrum.ieee.org/3-ways-chiplets-are-remaking-processors"
+            >"3 ways chiplets are remaking processors"</a
+          >, and <cite>The Next Platform</cite>,
+          <a href="https://www.nextplatform.com/2021/06/09/amd-on-why-chiplets-and-why-now"
+            >"AMD on why chiplets, and why now"</a
+          >. Secondary sources: AMD's own paper has not been checked.
+        </li>
+        <li>
+          ISO,
+          <a href="https://www.iso.org/standard/53394.html"
+            >ISO 14644-1:2015, Cleanrooms — Classification of air cleanliness by particle
+            concentration</a
+          >.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#packaging">How does a bare chip become something you can hold?</a>
+  </p>
+</section>
+          <section class="chapter" id="packaging" aria-labelledby="pack-h" data-chapter>
+  <p class="chapter-num label">Chapter 08</p>
+  <h2 id="pack-h" class="chapter-q">How does a bare chip become something you can hold?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A finished wafer is cut apart into individual chips. A bare chip is fragile, and its
+      connection points are far too small to solder by hand.
+    </p>
+    <p>
+      So each working chip goes into a <dfn>package</dfn>: a protective shell that links its tiny
+      connections to the much bigger ones on a circuit board, and helps carry heat away.
+    </p>
+    <p>
+      The black rectangle you see on a circuit board is usually the package. The chip itself is
+      hidden inside.
+    </p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 480 250" role="img" aria-labelledby="pk-t pk-d">
+      <title id="pk-t">Inside a chip package, two ways to connect</title>
+      <desc id="pk-d">
+        Left: a chip facing up, connected to its package by thin arched wires. Right: a chip turned
+        face down, connected through a grid of small solder bumps. Both sit on a package substrate
+        with larger solder balls underneath for the circuit board.
+      </desc>
+      <text class="svg-label" x="20" y="22">wire bonding</text>
+      <rect class="svg-fill-2" x="20" y="150" width="200" height="22" />
+      <rect class="svg-silicon" x="70" y="118" width="100" height="32" />
+      <text class="svg-text" x="104" y="139">chip</text>
+      <path class="svg-signal-stroke" d="M76 118 Q60 80 40 150 M164 118 Q180 80 200 150" />
+      <g class="svg-cool">
+        <circle cx="36" cy="182" r="6" />
+        <circle cx="68" cy="182" r="6" />
+        <circle cx="100" cy="182" r="6" />
+        <circle cx="140" cy="182" r="6" />
+        <circle cx="172" cy="182" r="6" />
+        <circle cx="204" cy="182" r="6" />
+      </g>
+      <text class="svg-label" x="20" y="214">package substrate</text>
+      <text class="svg-label" x="20" y="230">solder balls to the board</text>
+      <text class="svg-label" x="260" y="22">flip chip</text>
+      <rect class="svg-fill-2" x="260" y="150" width="200" height="22" />
+      <rect class="svg-silicon" x="310" y="108" width="100" height="32" />
+      <text class="svg-text" x="324" y="129">chip, face down</text>
+      <g class="svg-signal">
+        <circle cx="320" cy="145" r="4" />
+        <circle cx="336" cy="145" r="4" />
+        <circle cx="352" cy="145" r="4" />
+        <circle cx="368" cy="145" r="4" />
+        <circle cx="384" cy="145" r="4" />
+        <circle cx="400" cy="145" r="4" />
+      </g>
+      <g class="svg-cool">
+        <circle cx="276" cy="182" r="6" />
+        <circle cx="308" cy="182" r="6" />
+        <circle cx="340" cy="182" r="6" />
+        <circle cx="380" cy="182" r="6" />
+        <circle cx="412" cy="182" r="6" />
+        <circle cx="444" cy="182" r="6" />
+      </g>
+      <text class="svg-label" x="300" y="98">solder bumps</text>
+    </svg>
+    <figcaption>
+      Two ways to connect a chip to its package. Simplified; lids, heat spreaders and fill materials
+      are omitted.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      In <dfn>wire bonding</dfn>, thin metal wires are attached one by one from pads on the chip to
+      the package. It is cheap and still very common.
+    </p>
+    <p>
+      In <dfn>flip-chip</dfn> packaging, the chip is turned face down and joined through tiny solder
+      bumps spread across its surface. All the connections are made at once, and they are shorter,
+      which helps signals travel quickly.
+    </p>
+    <p>
+      Packaging is now an area of rapid change. Some processors combine several chips in one
+      package, placed side by side or even stacked, so they work almost like one larger chip.
+    </p>
+  </div>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Packaging trade-offs</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Wire bonding</strong> is serial: each connection is made pad by pad, which limits
+        throughput, and its pads usually sit along the die's edge. It is generally considered the
+        most cost-effective method and is used in most packages, although flip chip can be cheaper
+        for chips with very many connections.
+      </p>
+      <p>
+        <strong>Flip chip</strong> connects all inputs and outputs simultaneously, and pads can
+        cover the whole die area. Short connections reduce inductance and noise. The costs are bump
+        formation and thermo-mechanical fatigue: solder joints can crack over many heating–cooling
+        cycles because the chip and substrate expand at different rates. A glue-like
+        <dfn>underfill</dfn> between them spreads that strain.
+      </p>
+      <p>
+        <strong>Multi-chip packages</strong> join chiplets through dense die-to-die links on a
+        shared substrate, a silicon interposer, or by stacking. Smaller dies yield better (see
+        chapter 07), but the package must then be assembled and tested without losing good dies.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          R. R. Tummala (ed.), <cite>Fundamentals of Microsystems Packaging</cite>, McGraw-Hill,
+          2001.
+        </li>
+        <li>
+          U.S. Patent 8,525,350,
+          <a href="https://patents.google.com/patent/US8525350">background section</a>: wire bonds
+          are made one at a time, flip-chip connections all at once; when each is the cheaper
+          choice.
+        </li>
+        <li>
+          AMD,
+          <a
+            href="https://www.amd.com/content/dam/amd/en/documents/solutions/technologies/chiplet-architecture-white-paper.pdf"
+            >AMD Chiplet Ecosystem white paper</a
+          >, December 2024: yield and packaging trade-offs.
+        </li>
+      </ol>
+    </div>
+  </details>
+</section>
+          <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Try it yourself</span><a href="/lab/wafer-yield/">Wafer Yield Simulator →</a><span class="topic-end-desc">Why can&#39;t every chip on a wafer be used?</span></li><li><span class="label">Next topic</span><a href="/architecture/">Architecture →</a><span class="topic-end-desc">What happens inside a computer when it runs an app?</span></li></ul><p class="topic-end-more"><a href="#main">Back to the top of Silicon</a></p></nav>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Architecture — FastenSilicon</title>
+    <meta
+      name="description"
+      content="How does a computer follow instructions? From a single step inside a processor to thousands of calculations at once."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/main-DtGPnH7S.js"></script>
+    <script type="module" crossorigin src="/assets/preload-helper-Cn6sJ6Qr.js"></script>
+    <script type="module" crossorigin src="/assets/learn-D551S2Lh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn" aria-current="true">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame" tabindex="-1">
+      <header class="page-head">
+        <p class="label"><a href="/learn/">Learn</a> / Architecture</p>
+        <h1>How a computer follows instructions</h1>
+        <p class="lead">
+          What actually happens inside a computer when it runs an app? Follow a single instruction,
+          then watch millions of them work together.
+        </p>
+      </header>
+      <div class="learn-layout">
+        <nav class="chapter-index" aria-label="Chapters">
+          <details open>
+            <summary class="label">Chapters</summary>
+            <ol role="list">
+              <li>
+                <a href="#instructions"
+                  ><span class="mono">01</span
+                  ><span>What does a processor actually do all day?</span></a
+                >
+              </li>
+              <li>
+                <a href="#pipelining"
+                  ><span class="mono">02</span
+                  ><span>How can a processor work on several things at once?</span></a
+                >
+              </li>
+              <li>
+                <a href="#memory"
+                  ><span class="mono">03</span
+                  ><span>Why does a processor need memory inside it?</span></a
+                >
+              </li>
+              <li>
+                <a href="#caching"
+                  ><span class="mono">04</span
+                  ><span>Why does keeping recent data close make a computer faster?</span></a
+                >
+              </li>
+              <li>
+                <a href="#cpu-gpu"
+                  ><span class="mono">05</span
+                  ><span>CPU or GPU: a few experts or a big team?</span></a
+                >
+              </li>
+              <li>
+                <a href="#ai"
+                  ><span class="mono">06</span><span>Why are GPUs so good at AI?</span></a
+                >
+              </li>
+            </ol>
+          </details>
+        </nav>
+        <div class="chapters">
+          <section class="chapter chapter--split" id="instructions" aria-labelledby="ins-h" data-chapter>
+  <p class="chapter-num label">Chapter 01</p>
+  <h2 id="ins-h" class="chapter-q">What does a processor actually do all day?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Surprisingly simple things, astonishingly fast. A <dfn>processor</dfn>, built from billions of
+      <a href="/silicon/#transistor">tiny switches</a>, follows a list of tiny instructions,
+      one after another: load a number, add two numbers, compare them, jump to another part of the
+      list.
+    </p>
+    <p>
+      Each instruction is almost trivial on its own. But a modern processor can carry out billions
+      of them every second. Everything a computer does, from playing a video to checking your
+      spelling, is built from long chains of these small steps.
+    </p>
+    <p>Step through a tiny program and watch it work.</p>
+  </div>
+  <div class="demo" data-demo="instructions">
+    <p class="demo-question">How does a processor run a program?</p>
+    <div class="toy">
+      <ol class="toy-program" role="list" data-part="program">
+        <li><code>LOAD A, 2</code><span>Put the number 2 in slot A</span></li>
+        <li><code>LOAD B, 3</code><span>Put 3 in slot B</span></li>
+        <li><code>ADD C, A, B</code><span>Add A and B, put the answer in C</span></li>
+        <li><code>ADD C, C, C</code><span>Add C to itself (double it)</span></li>
+      </ol>
+      <div class="toy-side">
+        <p class="label">Registers</p>
+        <dl class="toy-regs">
+          <div>
+            <dt>A</dt>
+            <dd data-part="reg-A">0</dd>
+          </div>
+          <div>
+            <dt>B</dt>
+            <dd data-part="reg-B">0</dd>
+          </div>
+          <div>
+            <dt>C</dt>
+            <dd data-part="reg-C">0</dd>
+          </div>
+        </dl>
+        <ol class="toy-phases" role="list" data-part="phases">
+          <li data-phase="fetch">Fetch</li>
+          <li data-phase="decode">Decode</li>
+          <li data-phase="execute">Execute</li>
+        </ol>
+      </div>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="reset">Start over</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      A four-instruction program. Each instruction is fetched, decoded and executed in turn.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>Every instruction goes through the same three stages:</p>
+    <p>
+      <strong>Fetch</strong>: read the next instruction from memory. <strong>Decode</strong>: work
+      out what it asks for. <strong>Execute</strong>: do it, and store the result.
+    </p>
+    <p>
+      The processor keeps the numbers it is working on in a few tiny, very fast storage slots called
+      <dfn>registers</dfn>. In the demo, A, B and C are registers. Real processors give programs
+      between about a dozen and a few dozen of them, plus a special one that remembers which
+      instruction comes next.
+    </p>
+    <p>
+      Where do the instructions come from? A programmer first works out the steps that solve a
+      problem, an <a href="/computer-science/#algorithms">algorithm</a>, and then turns those
+      steps into instructions like these.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Simplified:</strong> real processors don't finish one instruction before starting the
+      next. They overlap and even reorder instructions to go faster, while making sure the results
+      are the same as if they ran one by one. The next chapter shows the first of these tricks.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Instruction sets and encoding</span></summary>
+    <div class="deeper-body">
+      <p>
+        The set of instructions a processor understands is its
+        <dfn>instruction set architecture</dfn> (ISA): the contract between hardware and software.
+        x86, Arm and RISC-V are widely used ISAs. A register called the
+        <dfn>program counter</dfn> holds the address of the next instruction.
+      </p>
+      <p>
+        In RISC-V, the demo's <code>ADD C, A, B</code> corresponds to <code>add rd, rs1, rs2</code>,
+        encoded in the 32-bit R-type format:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Bits</th>
+            <th>31–25</th>
+            <th>24–20</th>
+            <th>19–15</th>
+            <th>14–12</th>
+            <th>11–7</th>
+            <th>6–0</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Field</td>
+            <td>funct7</td>
+            <td>rs2</td>
+            <td>rs1</td>
+            <td>funct3</td>
+            <td>rd</td>
+            <td>opcode</td>
+          </tr>
+          <tr>
+            <td>add</td>
+            <td>0000000</td>
+            <td>source 2</td>
+            <td>source 1</td>
+            <td>000</td>
+            <td>dest.</td>
+            <td>0110011</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The register fields sit in the same bit positions in every format, which simplifies
+        decoding. The demo's <code>LOAD A, 2</code> places a constant in a register; in RISC-V that
+        is the pseudo-instruction <code>li</code>, typically <code>addi rd, x0, 2</code>.
+      </p>
+      <p>
+        Execution time is often summarised as instructions × cycles per instruction × clock period.
+        Modern cores issue several instructions per cycle and execute them out of order, so "cycles
+        per instruction" can be well below 1.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          RISC-V International,
+          <a href="https://docs.riscv.org/reference/isa/unpriv/rv-32-64g.html"
+            >The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA</a
+          >.
+        </li>
+        <li>
+          D. A. Patterson and J. L. Hennessy,
+          <cite
+            >Computer Organization and Design: The Hardware/Software Interface, RISC-V Edition</cite
+          >, Morgan Kaufmann.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#pipelining">How can a processor work on several things at once?</a>
+  </p>
+</section>
+          <section class="chapter" id="pipelining" aria-labelledby="pipe-h" data-chapter>
+  <p class="chapter-num label">Chapter 02</p>
+  <h2 id="pipe-h" class="chapter-q">How can a processor work on several things at once?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Think about doing laundry. Each load needs washing, drying and folding. If you wait until one
+      load is folded before washing the next, the washer sits idle most of the time.
+    </p>
+    <p>
+      There's a smarter way: as soon as the first load moves to the dryer, start washing the second.
+      Each load still takes just as long, but finished loads come out much more often.
+    </p>
+    <p>Processors do the same with instructions. It's called <dfn>pipelining</dfn>.</p>
+  </div>
+  <div class="demo" data-demo="pipeline" data-mode="sequential">
+    <p class="demo-question">Does overlapping the steps really help?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> four loads take 12 time slots one at a time. How many do they
+      take overlapped?
+    </p>
+    <div
+      class="pipe-grid"
+      data-part="grid"
+      role="img"
+      aria-label="Timeline of four laundry loads"
+    ></div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" aria-pressed="true" data-part="sequential">
+        One at a time
+      </button>
+      <button class="btn" type="button" aria-pressed="false" data-part="pipelined">
+        Overlapped
+      </button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      One at a time: four loads take 12 time slots. Overlapped: they take 6.
+    </p>
+    <p class="demo-caption">
+      Each row is one load. Each column is one time slot. Wash, dry and fold each take one slot.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      One at a time, four loads take 12 time slots. Overlapped, they take 6. Once everything is
+      running, one load finishes every single slot. The more loads there are, the closer the
+      speed-up gets to three times: one for each step that runs in parallel.
+    </p>
+    <p>
+      A processor splits each instruction into stages in the same way, such as fetch, decode and
+      execute, and keeps every stage busy with a different instruction.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Where the laundry picture breaks down:</strong> instructions often depend on each
+      other. If one needs the answer from the previous one, it may have to wait. And when a program
+      jumps somewhere unexpected, the processor may have to throw away work it had already started.
+      Laundry loads never do that.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Pipeline stages and hazards</span></summary>
+    <div class="deeper-body">
+      <p>
+        The classic five-stage pipeline is Instruction Fetch, Instruction Decode, Execute, Memory
+        access and Write Back. With <i>k</i> balanced stages and no stalls, the ideal throughput
+        speed-up approaches <i>k</i>; the time for any single instruction (its latency) does not
+        improve.
+      </p>
+      <p><strong>Hazards</strong> prevent the ideal:</p>
+      <ul>
+        <li>
+          <strong>Structural:</strong> two instructions need the same hardware in the same cycle.
+        </li>
+        <li>
+          <strong>Data:</strong> an instruction needs a result not yet produced. Forwarding
+          (bypassing) passes results directly between stages to avoid most stalls.
+        </li>
+        <li>
+          <strong>Control:</strong> the next instruction depends on a branch outcome. Branch
+          prediction guesses and discards the wrong-path work when the guess is wrong.
+        </li>
+      </ul>
+      <p>
+        Deeper pipelines allow higher clock frequencies but raise the cost of each misprediction, a
+        central trade-off in processor design.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          D. A. Patterson and J. L. Hennessy, <cite>Computer Organization and Design</cite>, Morgan
+          Kaufmann: the chapter on the processor, including the laundry analogy for pipelining.
+        </li>
+        <li>
+          J. L. Hennessy and D. A. Patterson,
+          <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: Appendix C,
+          "Pipelining: Basic and Intermediate Concepts".
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#memory">Why does a processor need memory inside it?</a>
+  </p>
+</section>
+          <section class="chapter chapter--split" id="memory" aria-labelledby="mem-h" data-chapter>
+  <p class="chapter-num label">Chapter 03</p>
+  <h2 id="mem-h" class="chapter-q">Why does a processor need memory inside it?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A processor can only work on numbers that are right next to it. A computer's main memory holds
+      far more, but it sits on separate chips, and reaching it takes a long time compared with how
+      fast the processor works.
+    </p>
+    <p>
+      How long? If reading from the processor's own closest memory took one second, waiting for main
+      memory would take a few minutes. All that time, the processor could be stuck with nothing to
+      do.
+    </p>
+    <p>
+      So processors carry small, very fast memories built right into the chip. These are called
+      <dfn>caches</dfn>.
+    </p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 400 210" role="img" aria-labelledby="mem-t mem-d">
+      <title id="mem-t">Memory waiting times, scaled up</title>
+      <desc id="mem-d">
+        If a read from the closest cache took one second, a read from main memory would take roughly
+        one and a half to three and a half minutes. The bars are drawn to scale.
+      </desc>
+      <text class="svg-label" x="0" y="16">IF A CACHE READ TOOK 1 SECOND…</text>
+      <text class="svg-text" x="0" y="52">Closest cache</text>
+      <rect class="svg-signal" x="130" y="40" width="2" height="18" />
+      <text class="svg-value" x="140" y="54">1 second</text>
+      <text class="svg-text" x="0" y="104">Main memory</text>
+      <rect class="svg-cool" x="130" y="92" width="132" height="18" opacity="0.45" />
+      <rect class="svg-cool" x="130" y="92" width="264" height="18" opacity="0.25" />
+      <text class="svg-value" x="140" y="132">about 1½ to 3½ minutes</text>
+      <line class="svg-line" x1="130" y1="160" x2="394" y2="160" />
+      <text class="svg-label" x="130" y="178">0</text>
+      <text class="svg-label" x="250" y="178">100 s</text>
+      <text class="svg-label" x="394" y="178" text-anchor="end">200 s</text>
+      <text class="svg-label" x="0" y="204">Approximate. Real values vary between processors.</text>
+    </svg>
+    <figcaption>
+      Real times are about half a nanosecond for the closest cache and around 50–100 nanoseconds for
+      main memory, scaled up here so you can feel the difference. These are widely quoted figures:
+      on some recent processors the closest cache takes closer to 1 nanosecond, which would halve
+      the wait shown for main memory.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      Memory comes in levels, a bit like a desk, a bookshelf and a library. The closest levels are
+      tiny but instant. Each level further away holds more but takes longer to reach:
+    </p>
+    <p>
+      <strong>Registers</strong>, then several levels of <strong>cache</strong> on the processor
+      chip, then <strong>main memory</strong> on separate chips, then <strong>storage</strong>
+      such as a solid-state drive, which keeps your files even when the power is off.
+    </p>
+    <p>This arrangement is called the <dfn>memory hierarchy</dfn>.</p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Rough numbers:</strong> these times vary a lot between processors. Modern processors
+      also don't simply sit and wait; they find other work while a slow read is on its way. The
+      difference in speed is still real, and it shapes how every computer is built.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>
+      Go deeper <span class="label">Latency, bandwidth and memory technologies</span>
+    </summary>
+    <div class="deeper-body">
+      <p>
+        Caches are built from <dfn>static random-access memory</dfn> (SRAM), which uses several
+        transistors per bit and is fast but large. Main memory uses
+        <dfn>dynamic random-access memory</dfn> (DRAM), which stores each bit as charge on a tiny
+        capacitor: much denser and cheaper, but slower, and it must be refreshed periodically.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Typical latency</th>
+            <th>At 3 GHz</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Level-1 cache</td>
+            <td>≈ 0.5–1 ns</td>
+            <td>a few cycles</td>
+          </tr>
+          <tr>
+            <td>Main memory (DRAM)</td>
+            <td>≈ 50–100 ns</td>
+            <td>≈ 150–300 cycles</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        These are widely quoted ballpark figures, not measurements of a specific processor.
+        <strong>Latency</strong> (how long one access takes) differs from
+        <strong>bandwidth</strong> (how much data moves per second); a memory system can have high
+        bandwidth and still high latency.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          University of Vermont, CS 2210,
+          <a
+            href="https://www.uvm.edu/~cbcafier/cs2210/content/07_memory_hierarchy/memory_hierarchy.html"
+            >"Memory hierarchy"</a
+          >: level-1 cache about 1 ns (about 3 cycles); DRAM latency of 50–100 ns, 150–300 cycles at
+          3 GHz.
+        </li>
+        <li>
+          Cadence Breakfast Bytes,
+          <a
+            href="https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/numbers-everyone-should-know"
+            >"Numbers Everyone Should Know"</a
+          >: L1 reference 0.5 ns, main memory 100 ns.
+        </li>
+        <li>
+          J. L. Hennessy and D. A. Patterson,
+          <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: chapter 2,
+          "Memory Hierarchy Design".
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#caching">Why does keeping recent data close make a computer faster?</a>
+  </p>
+</section>
+          <section class="chapter" id="caching" aria-labelledby="cache-h" data-chapter>
+  <p class="chapter-num label">Chapter 04</p>
+  <h2 id="cache-h" class="chapter-q">Why does keeping recent data close make a computer faster?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Programs have habits. Something used a moment ago is often used again soon. Things stored next
+      to each other tend to be used together. These habits are called <dfn>locality</dfn>.
+    </p>
+    <p>
+      A cache takes advantage of them in a simple way: it keeps copies of recently used data close
+      to the processor. It doesn't predict anything. It just holds on to what was used. If the data
+      is there next time, that's a <dfn>hit</dfn>. If not, that's a <dfn>miss</dfn>, and the
+      processor has to wait.
+    </p>
+  </div>
+  <div class="demo" data-demo="cache">
+    <p class="demo-question">Why does keeping recent things close save so much time?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> which will be faster, reusing a few items or asking for six in a
+      row?
+    </p>
+    <div class="cache-view">
+      <div>
+        <p class="label">Cache, 4 slots</p>
+        <ol class="cache-slots" role="list" data-part="slots">
+          <li>empty</li>
+          <li>empty</li>
+          <li>empty</li>
+          <li>empty</li>
+        </ol>
+      </div>
+      <div>
+        <p class="label">Ask for an item</p>
+        <div class="cache-keys" data-part="keys" data-needs-js></div>
+      </div>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="pattern-reuse">Try: reuse a few items</button>
+      <button class="btn" type="button" data-part="pattern-scan">Try: six items in a row</button>
+      <button class="btn" type="button" data-part="reset">Empty the cache</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Ask for items and watch the cache fill. A hit costs 1 unit of time, a miss costs 100.
+    </p>
+    <p class="demo-stats mono" data-part="stats"></p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Ask for the same few items again and again: almost everything hits, and the total time stays
+      low. Now ask for six different items in a row, over and over. The four slots can't hold them
+      all, so each new item pushes out the oldest one, and the misses pile up.
+    </p>
+    <p>
+      Real caches also copy data in small blocks, so asking for one item brings its neighbours along
+      too. That helps whenever a program works through data in order.
+    </p>
+    <p>
+      Some processors add a separate helper that <em>does</em> try to guess: a
+      <dfn>prefetcher</dfn>. It watches the pattern of requests and fetches data before it is asked
+      for. Locality is the habit, the cache keeps recent data, and the prefetcher predicts. They are
+      related, but they are three different things.
+    </p>
+    <p>
+      This is one reason why counting the steps of a method doesn't tell you
+      <a href="/computer-science/#complexity">exactly how long it will take</a>: the same
+      step can be fast or slow depending on whether its data is in the cache.
+    </p>
+  </div>
+  <p class="lab-link">
+    <a href="/lab/cache/">Take it further in the Cache Simulator →</a>
+    <span
+      >Choose the cache size, block size and where blocks may go, then compare caches on exactly the
+      same memory reads.</span
+    >
+  </p>
+  <aside class="analogy-note">
+    <p>
+      <strong>Illustrative numbers:</strong> the 1 and 100 time units are chosen to match the rough
+      ratio from the previous chapter, not a specific processor. When the cache is full, this demo
+      removes the item used least recently, a common strategy.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Locality, caching and prefetching</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Locality.</strong> <dfn>Temporal locality</dfn>: recently accessed data is likely to
+        be accessed again. <dfn>Spatial locality</dfn>: data near recently accessed data is likely
+        to be accessed. Caches exploit both: they keep recent data and transfer whole
+        <dfn>cache lines</dfn> (commonly 64 bytes) rather than single bytes.
+      </p>
+      <p>
+        <strong>Prefetching.</strong> A cache by itself is reactive: it fills on a miss and keeps
+        data it has seen. Hardware <dfn>prefetchers</dfn> are separate mechanisms that detect access
+        patterns, such as sequential or fixed-stride streams, and request lines before the program
+        asks for them. Good predictions hide memory latency; wrong ones waste bandwidth and can
+        evict useful data. Software can also issue prefetch instructions.
+      </p>
+      <p>
+        <strong>Organisation.</strong> In a direct-mapped cache each memory block can live in one
+        slot; in a set-associative cache, in any slot of one small set; in a fully associative
+        cache, anywhere. The demo is fully associative with least-recently-used replacement. Real
+        caches use cheaper approximations of that policy.
+      </p>
+      <p><strong>Average memory access time</strong> (AMAT):</p>
+      <math display="block">
+        <mrow
+          ><mtext>AMAT</mtext><mo>=</mo><mtext>hit time</mtext><mo>+</mo><mtext>miss rate</mtext
+          ><mo>×</mo><mtext>miss penalty</mtext></mrow
+        >
+      </math>
+      <p>
+        With a 1-unit hit time, a 100-unit miss penalty and a 5% miss rate, AMAT = 1 + 0.05 × 100 =
+        6 units. Halving the miss rate saves more than making hits twice as fast.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          J. L. Hennessy and D. A. Patterson,
+          <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: Appendix B,
+          "Review of Memory Hierarchy", and chapter 2.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#cpu-gpu">CPU or GPU: a few experts or a big team?</a></p>
+</section>
+          <section class="chapter" id="cpu-gpu" aria-labelledby="gpu-h" data-chapter>
+  <p class="chapter-num label">Chapter 05</p>
+  <h2 id="gpu-h" class="chapter-q">CPU or GPU: a few experts or a big team?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A computer's main processor is called the <dfn>central processing unit</dfn> (CPU). It has a
+      small number of very capable <dfn>cores</dfn>, each able to run its own list of instructions.
+      They are fast and clever at complicated, step-by-step work.
+    </p>
+    <p>
+      A <dfn>graphics processing unit</dfn> (GPU) takes the opposite approach: thousands of simpler
+      cores working side by side. It was built to work out the colours of millions of screen pixels,
+      and each pixel can be worked out on its own.
+    </p>
+    <p>Which is faster? It depends entirely on the job. Try both.</p>
+  </div>
+  <div class="demo" data-demo="parallel">
+    <p class="demo-question">When does a big team beat a few experts?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> which team finishes 64 separate tasks first? And a chain of 64
+      steps?
+    </p>
+    <div class="par-view">
+      <div>
+        <p class="label">CPU-style: 4 fast workers</p>
+        <div class="par-grid" data-part="cpu" role="img" aria-label="CPU-style progress"></div>
+        <p class="mono par-time" data-part="cpu-time">—</p>
+      </div>
+      <div>
+        <p class="label">GPU-style: 64 slower workers</p>
+        <div class="par-grid" data-part="gpu" role="img" aria-label="GPU-style progress"></div>
+        <p class="mono par-time" data-part="gpu-time">—</p>
+      </div>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" aria-pressed="true" data-part="independent">
+        64 separate tasks
+      </button>
+      <button class="btn" type="button" aria-pressed="false" data-part="chain">
+        A chain of 64 steps
+      </button>
+      <button class="btn" type="button" data-part="run">Run</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      Choose a kind of job, then press Run.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      When a job splits into many separate pieces, like colouring squares that don't affect each
+      other, the big team finishes far sooner, even though each worker is slower.
+    </p>
+    <p>
+      When every step needs the result of the step before, only one worker can be busy at a time.
+      The rest just wait, and the faster expert wins easily. Real computers use both: the CPU runs
+      the step-by-step parts of a program, and hands big, splittable jobs to the GPU.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Illustrative numbers:</strong> the demo uses 4 workers that each take 1 tick per task
+      and 64 workers that each take 4 ticks. Real CPUs have from a few to many dozens of cores, real
+      GPUs have thousands of much simpler ones, and their exact speeds differ widely between
+      products. A GPU "core" in a product's specifications is a much smaller unit than a CPU core,
+      closer to one lane of arithmetic, so the two counts are not directly comparable.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Throughput, SIMT and Amdahl's law</span></summary>
+    <div class="deeper-body">
+      <p>
+        CPUs are optimised for <strong>latency</strong>, finishing one thread as quickly as
+        possible, with large <a href="#caching">caches</a>, branch prediction (see
+        <a href="#pipelining">pipelining</a>) and out-of-order execution. GPUs are optimised for
+        <strong>throughput</strong>, finishing as much total work as possible. They hide memory
+        latency by switching among many threads instead of building large caches for each one.
+      </p>
+      <p>
+        NVIDIA GPUs execute threads in groups of 32 called <dfn>warps</dfn>, under a
+        single-instruction, multiple-thread (SIMT) model: all threads in a warp run the same
+        program, but each can follow its own branch. When threads in a warp take different branches,
+        the paths run one after the other with inactive threads masked off, so performance is best
+        when threads in a warp follow the same path. Other vendors use different group sizes.
+      </p>
+      <p>
+        <strong>Amdahl's law</strong> bounds the benefit of parallel hardware. If a fraction
+        <i>p</i> of the work can be parallelised across <i>n</i> processors,
+      </p>
+      <math display="block">
+        <mrow
+          ><mtext>speed-up</mtext><mo>=</mo
+          ><mfrac
+            ><mn>1</mn
+            ><mrow
+              ><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>+</mo
+              ><mfrac><mi>p</mi><mi>n</mi></mfrac></mrow
+            ></mfrac
+          ></mrow
+        >
+      </math>
+      <p>
+        Even with unlimited processors, a program that is 95% parallel can run at most 20 times
+        faster: the serial 5% always remains. The chain in the demo is the extreme case,
+        <i>p</i> = 0.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          NVIDIA,
+          <a
+            href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html"
+            >CUDA Programming Guide: Programming Model</a
+          >: warps and SIMT.
+        </li>
+        <li>
+          G. M. Amdahl, "Validity of the single processor approach to achieving large scale
+          computing capabilities," <cite>AFIPS Conference Proceedings</cite> 30, 483–485, 1967.
+        </li>
+        <li>
+          J. L. Hennessy and D. A. Patterson,
+          <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: chapter 4,
+          "Data-Level Parallelism in Vector, SIMD, and GPU Architectures".
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#ai">Why are GPUs so good at AI?</a></p>
+</section>
+          <section class="chapter chapter--split" id="ai" aria-labelledby="ai-h" data-chapter>
+  <p class="chapter-num label">Chapter 06</p>
+  <h2 id="ai-h" class="chapter-q">Why are GPUs so good at AI?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Much of the work inside today's artificial intelligence (AI) models is one simple step,
+      repeated an enormous number of times: multiply two numbers, then add the result to a running
+      total.
+    </p>
+    <p>
+      Here's the key: most of these calculations don't depend on each other. They can all happen at
+      the same time. That is exactly the kind of job a big team of simple workers is good at.
+    </p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 400 190" role="img" aria-labelledby="mm-t mm-d">
+      <title id="mm-t">Matrix multiplication</title>
+      <desc id="mm-d">
+        Two 4 by 4 grids of numbers are multiplied to give a third. One highlighted cell of the
+        result is computed from one row of the first grid and one column of the second.
+      </desc>
+      <g transform="translate(10 40)">
+        <g class="svg-line">
+          <path
+            d="M0 0 h96 v96 h-96 z M24 0 v96 M48 0 v96 M72 0 v96 M0 24 h96 M0 48 h96 M0 72 h96"
+          />
+        </g>
+        <rect class="svg-signal" x="0" y="24" width="96" height="24" opacity="0.35" />
+        <text class="svg-label" x="0" y="-10">table A</text>
+      </g>
+      <text class="svg-text" x="118" y="94">×</text>
+      <g transform="translate(140 40)">
+        <g class="svg-line">
+          <path
+            d="M0 0 h96 v96 h-96 z M24 0 v96 M48 0 v96 M72 0 v96 M0 24 h96 M0 48 h96 M0 72 h96"
+          />
+        </g>
+        <rect class="svg-signal" x="48" y="0" width="24" height="96" opacity="0.35" />
+        <text class="svg-label" x="0" y="-10">table B</text>
+      </g>
+      <text class="svg-text" x="252" y="94">=</text>
+      <g transform="translate(276 40)">
+        <g fill="#2a3540"><rect width="96" height="96" /></g>
+        <g class="svg-line">
+          <path
+            d="M0 0 h96 v96 h-96 z M24 0 v96 M48 0 v96 M72 0 v96 M0 24 h96 M0 48 h96 M0 72 h96"
+          />
+        </g>
+        <rect class="svg-signal" x="48" y="24" width="24" height="24" />
+        <text class="svg-label" x="0" y="-10">result</text>
+      </g>
+      <text class="svg-label" x="10" y="172">ONE ROW × ONE COLUMN → ONE RESULT CELL</text>
+    </svg>
+    <figcaption>
+      Each cell of the result needs one row and one column: four multiplications, added up. All 16
+      cells can be worked out at the same time.
+    </figcaption>
+  </figure>
+  <div class="layer" data-layer="explore">
+    <p>
+      This operation is called <dfn>matrix multiplication</dfn>. A neural network, the kind of model
+      behind most of today's AI, stores what it has learned as huge tables of numbers. Running the
+      model means multiplying those tables, over and over.
+    </p>
+    <p>
+      Because every result cell can be calculated on its own, the work spreads naturally across
+      thousands of GPU cores. Some chips go further still and are built almost entirely around this
+      one operation.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Not the whole story:</strong> AI models do other work too, and moving numbers in and
+      out of memory often limits speed more than the arithmetic does (see
+      <a href="#memory">why memory distance matters</a>). Fast memory matters as much as many cores.
+      To see how much arithmetic and memory a whole language model needs, try
+      <a href="/ai/#compute">AI chapter 6</a>.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>
+      Go deeper
+      <span class="label">Multiply-accumulate, arithmetic intensity and accelerators</span>
+    </summary>
+    <div class="deeper-body">
+      <p>Each element of C = A·B is a sum of products:</p>
+      <math display="block">
+        <mrow
+          ><msub
+            ><mi>c</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub
+          ><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder
+          ><msub
+            ><mi>a</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub
+          ><msub
+            ><mi>b</mi><mrow><mi>k</mi><mi>j</mi></mrow></msub
+          ></mrow
+        >
+      </math>
+      <p>
+        Multiplying two <i>n</i>×<i>n</i> matrices takes <i>n</i>³ multiply-accumulate operations
+        producing <i>n</i>² independent outputs. Each input element is reused <i>n</i> times, so
+        large matrix multiplications have high <dfn>arithmetic intensity</dfn> (operations per byte
+        moved) and can keep many arithmetic units busy. Operations with low intensity are limited by
+        memory bandwidth instead, as described by the roofline model.
+      </p>
+      <p>
+        Google's first Tensor Processing Unit, a chip for running neural networks, centred on a
+        matrix multiply unit of 65,536 8-bit multiply-accumulate units. Its authors report that
+        multilayer perceptrons, convolutional networks and long short-term memory networks made up
+        95% of their datacenters' neural-network inference demand at the time. Inference often uses
+        narrow integers, such as 8-bit, through quantisation.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          N. P. Jouppi et al.,
+          <a href="https://arxiv.org/abs/1704.04760"
+            >"In-Datacenter Performance Analysis of a Tensor Processing Unit"</a
+          >, ISCA 2017.
+        </li>
+        <li>
+          S. Williams, A. Waterman and D. Patterson, "Roofline: An Insightful Visual Performance
+          Model for Multicore Architectures," <cite>Communications of the ACM</cite> 52(4), 2009.
+        </li>
+        <li>
+          NVIDIA,
+          <a
+            href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html"
+            >CUDA Programming Guide: Programming Model</a
+          >.
+        </li>
+      </ol>
+    </div>
+  </details>
+</section>
+          <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Try it yourself</span><a href="/lab/cache/">Cache Simulator →</a><span class="topic-end-desc">Why does the same work run faster or slower depending on how you read memory?</span></li><li><span class="label">Next topic</span><a href="/computer-science/">Computer Science →</a><span class="topic-end-desc">How do computers solve problems step by step?</span></li></ul><p class="topic-end-more"><a href="#main">Back to the top of Architecture</a></p></nav>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

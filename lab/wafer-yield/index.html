@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Wafer Yield Simulator — FastenSilicon</title>
+    <meta
+      name="description"
+      content="Make a wafer of chips, add tiny imperfections, and find out how many chips survive. An interactive, seeded Poisson yield simulator."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/lab-wafer-yield-C48ovvcj.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-DtGPnH7S.js">
+    <link rel="modulepreload" crossorigin href="/assets/keyboard-CatN658i.js">
+    <link rel="modulepreload" crossorigin href="/assets/die-grid-B3OI29uL.js">
+    <link rel="modulepreload" crossorigin href="/assets/rng-C0tIy4XM.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab" aria-current="true">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame sim" tabindex="-1">
+      <header class="page-head sim-head">
+        <p class="label"><a href="/lab/">Lab</a> · Wafer Yield Simulator</p>
+        <h1>Why can't every chip on a wafer be used?</h1>
+        <p class="lead">
+          Make a wafer of chips, sprinkle in tiny imperfections, and count how many chips survive.
+          Change the chip size or how clean the factory is, and watch what happens.
+        </p>
+      </header>
+
+      <section class="sim-main" aria-label="Simulator" data-sim>
+        <div class="sim-stage">
+          <p class="sim-caption" data-out="caption">
+            One silicon wafer seen from above. Each square is one chip.
+          </p>
+          <canvas class="sim-canvas" data-part="canvas" width="640" height="640"></canvas>
+          <p class="sim-nojs" data-part="nojs">This simulator needs JavaScript to run.</p>
+          <ul class="sim-legend" role="list">
+            <li><span class="sw sw-working" aria-hidden="true"></span>Working chip</li>
+            <li><span class="sw sw-defective" aria-hidden="true"></span>Hit by an imperfection</li>
+            <li><span class="sw sw-edge" aria-hidden="true"></span>Edge chip, never whole</li>
+            <li><span class="sw sw-defect" aria-hidden="true"></span>Imperfection</li>
+          </ul>
+          <p class="sim-inspect" data-part="inspect" aria-live="polite">
+            Point at a chip, or tab to the wafer and use the arrow keys, to inspect it.
+          </p>
+        </div>
+
+        <div class="sim-panel" data-part="panel" hidden>
+          <div class="sim-result">
+            <p class="sim-headline">
+              <span class="sim-big" data-out="yield">—</span>
+              <span class="sim-big-label">of whole chips work</span>
+            </p>
+            <p class="sim-count">
+              <strong class="mono" data-out="working">—</strong>
+              <span data-out="working-label">working chips on this wafer</span>
+            </p>
+            <p class="sim-summary" data-part="summary" aria-live="polite"></p>
+          </div>
+
+          <div class="sim-field" role="group" aria-labelledby="size-title">
+            <p class="sim-field-title" id="size-title">Chip size</p>
+            <div class="seg" data-part="size-presets"></div>
+            <div class="sim-range">
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="1"
+                data-part="size"
+                aria-label="Chip size"
+              />
+              <output class="mono" data-out="size"></output>
+            </div>
+          </div>
+
+          <div class="sim-field" role="group" aria-labelledby="density-title">
+            <p class="sim-field-title" id="density-title">
+              Tiny imperfections <span class="legend-term">defect density</span>
+            </p>
+            <div class="seg" data-part="density-presets"></div>
+            <div class="sim-range">
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="1"
+                data-part="density"
+                aria-label="Imperfections per square centimetre"
+              />
+              <output class="mono" data-out="density"></output>
+            </div>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn btn-primary" type="button" data-part="new-wafer">
+              Make another wafer
+            </button>
+            <span class="label" data-out="wafer-no"></span>
+          </div>
+
+          <details class="sim-more">
+            <summary>Precise settings</summary>
+            <form class="sim-advanced" data-part="advanced" novalidate>
+              <label
+                >Wafer diameter <span class="unit">mm</span>
+                <input
+                  type="number"
+                  name="waferDiameterMm"
+                  inputmode="decimal"
+                  min="50"
+                  max="450"
+                  step="1"
+                />
+              </label>
+              <label
+                >Chip (die) width <span class="unit">mm</span>
+                <input
+                  type="number"
+                  name="dieWidthMm"
+                  inputmode="decimal"
+                  min="1"
+                  max="60"
+                  step="0.1"
+                />
+              </label>
+              <label
+                >Chip (die) height <span class="unit">mm</span>
+                <input
+                  type="number"
+                  name="dieHeightMm"
+                  inputmode="decimal"
+                  min="1"
+                  max="60"
+                  step="0.1"
+                />
+              </label>
+              <label
+                >Defect density <span class="unit">per cm²</span>
+                <input
+                  type="number"
+                  name="defectDensityPerCm2"
+                  inputmode="decimal"
+                  min="0"
+                  max="10"
+                  step="0.01"
+                />
+              </label>
+              <label
+                >Random seed <span class="unit">wafer number</span>
+                <input
+                  type="number"
+                  name="seed"
+                  inputmode="numeric"
+                  min="0"
+                  max="4294967295"
+                  step="1"
+                />
+              </label>
+              <p class="sim-error" data-part="error" role="alert"></p>
+            </form>
+          </details>
+
+          <details class="sim-more">
+            <summary>All the numbers</summary>
+            <dl class="sim-numbers" data-part="numbers"></dl>
+          </details>
+        </div>
+      </section>
+
+      <section class="section sim-try" aria-labelledby="try-h">
+        <h2 id="try-h" class="label">Try these</h2>
+        <ol class="sim-experiments" role="list">
+          <li>
+            <h3>Does chip size matter?</h3>
+            <p>
+              Make the same wafer with small chips and with large ones. The imperfections stay
+              exactly where they are.
+            </p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> which gives more working chips, and which gives the
+              higher percentage?
+            </p>
+            <button class="btn" type="button" data-experiment="size" hidden>
+              Compare chip sizes
+            </button>
+            <p class="sim-exp-out" data-out="exp-size" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>What happens when manufacturing gets cleaner?</h3>
+            <p>Cut the imperfections to a quarter and see how many more chips survive.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> will a quarter of the imperfections save a little, or a
+              lot?
+            </p>
+            <button class="btn" type="button" data-experiment="clean" hidden>
+              Make it cleaner
+            </button>
+            <p class="sim-exp-out" data-out="exp-clean" aria-live="polite"></p>
+          </li>
+          <li>
+            <h3>Are two wafers always identical?</h3>
+            <p>Make five wafers with exactly the same settings and compare them.</p>
+            <p class="sim-predict">
+              <strong>Guess first:</strong> will all five give the same result?
+            </p>
+            <button class="btn" type="button" data-experiment="repeat" hidden>
+              Make five wafers
+            </button>
+            <p class="sim-exp-out" data-out="exp-repeat" aria-live="polite"></p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="going-on-h">
+        <h2 id="going-on-h" class="label">What's going on</h2>
+        <div class="prose">
+          <p>
+            A chip only works if no imperfection lands on it. A bigger chip covers more of the
+            wafer, so it is more likely to be hit. That is why the
+            <strong>percentage of chips that work</strong>, called the <dfn>yield</dfn>, falls as
+            chips get bigger.
+          </p>
+          <p>
+            Two different things waste a wafer. <strong>Edge chips</strong> are lost to geometry:
+            round wafers and rectangular chips never fit perfectly. <strong>Hit chips</strong> are
+            lost to imperfections. The yield only counts whole chips, so edge chips don't lower it;
+            they lower how much of the wafer is used, a separate number called
+            <dfn>utilization</dfn>.
+          </p>
+          <p>
+            Imperfections land at random. Two wafers made under identical conditions still turn out
+            a little differently, and the yield you see wobbles around the long-run average that the
+            theory predicts.
+          </p>
+        </div>
+      </section>
+
+      <details class="deeper sim-deeper">
+        <summary>Go deeper <span class="label">The model, units and limits</span></summary>
+        <div class="deeper-body">
+          <h3>What the simulator does</h3>
+          <ol>
+            <li>
+              Lays a grid of identical rectangular dies over a circular wafer, one die centred on
+              the wafer centre, with no gaps between dies.
+            </li>
+            <li>
+              Classifies each die as <strong>complete</strong> (all four corners on the wafer) or
+              <strong>incomplete</strong> (it crosses the edge).
+            </li>
+            <li>
+              Places killer defects as a homogeneous spatial Poisson process with density <i>D</i>:
+              the number of defects on the wafer is Poisson-distributed with mean <i>D</i> × wafer
+              area, and each defect is uniformly located.
+            </li>
+            <li>
+              Marks a complete die defective if one or more defects land on it (several defects on
+              one die still count as one defective die).
+            </li>
+            <li>
+              Reports the simulated yield as working dies ÷ complete dies. Incomplete dies are
+              excluded.
+            </li>
+          </ol>
+          <h3>Definitions and units</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Quantity</th>
+                <th>Definition</th>
+                <th>Units</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>D</td>
+                <td>Defect density</td>
+                <td>defects / cm²</td>
+              </tr>
+              <tr>
+                <td>A</td>
+                <td>Die area = width × height ÷ 100</td>
+                <td>cm² (from mm²)</td>
+              </tr>
+              <tr>
+                <td>D·A</td>
+                <td>Expected defects per die</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Y = e<sup>−D·A</sup></td>
+                <td>Theoretical yield: probability a die has no defect</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>1 − Y</td>
+                <td>Failure probability of one die</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>D × π(d/2)²</td>
+                <td>Expected defects on the wafer (d in cm)</td>
+                <td>defects</td>
+              </tr>
+              <tr>
+                <td>complete × A ÷ wafer area</td>
+                <td>Utilization: share of the wafer covered by complete dies</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>The theoretical yield is the Poisson probability of zero defects:</p>
+          <math display="block">
+            <mrow
+              ><mi>Y</mi><mo>=</mo
+              ><msup
+                ><mi>e</mi><mrow><mo>−</mo><mi>D</mi><mi>A</mi></mrow></msup
+              ></mrow
+            >
+          </math>
+          <h3>Area and failure probability</h3>
+          <p>
+            Expected defects per die grow in proportion to area; failure probability, 1 −
+            e<sup>−DA</sup>, grows more slowly, because some dies would be hit more than once; yield
+            falls exponentially. At D = 0.2 defects/cm²:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Die</th>
+                <th>A</th>
+                <th>D·A</th>
+                <th>Yield</th>
+                <th>Failure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>5 × 5 mm</td>
+                <td>0.25 cm²</td>
+                <td>0.05</td>
+                <td>95.1%</td>
+                <td>4.9%</td>
+              </tr>
+              <tr>
+                <td>12 × 12 mm</td>
+                <td>1.44 cm²</td>
+                <td>0.288</td>
+                <td>75.0%</td>
+                <td>25.0%</td>
+              </tr>
+              <tr>
+                <td>25 × 25 mm</td>
+                <td>6.25 cm²</td>
+                <td>1.25</td>
+                <td>28.7%</td>
+                <td>71.3%</td>
+              </tr>
+            </tbody>
+          </table>
+          <h3>Simulated vs theoretical, right now</h3>
+          <p data-part="compare">Run the simulator to compare.</p>
+          <p>
+            The simulated value is one random outcome; the theoretical value is the long-run
+            average. With <i>n</i> complete dies, the simulated yield typically lands within about
+            two standard errors, ±2√(Y(1−Y)/n), of the theory. Nothing forces them to match.
+          </p>
+          <h3>How the randomness works</h3>
+          <p>
+            Each seed defines one fixed pattern of candidate defects at the maximum density (10 per
+            cm²) over a 450 mm square, each with a random mark between 0 and 1. A wafer keeps the
+            candidates inside its disc whose mark is below D ÷ 10. Thinning a Poisson process this
+            way yields exactly a Poisson process of density D. Consequences: changing the die size
+            never moves a defect, lowering D only removes defects, and the same settings always
+            reproduce the same wafer, in every browser. Random numbers come from xoshiro128**, and
+            the Poisson counts use Knuth's method with a deterministic exponential.
+          </p>
+          <h3>Assumptions and limits</h3>
+          <ul>
+            <li>
+              Every defect kills the die it lands on; defects are points. Real defects have sizes,
+              and many land where they do no harm.
+            </li>
+            <li>
+              Defects are spread uniformly. Real defects cluster, which raises yield compared with
+              Poisson at the same average density; negative-binomial and Murphy-type models account
+              for this.
+            </li>
+            <li>
+              Only random defects are modelled. Systematic failures (design–process interactions)
+              and parametric failures (chips that work, but too slowly or with too much leakage) are
+              not.
+            </li>
+            <li>
+              Dies abut with no scribe lanes, there is no edge-exclusion zone, and the wafer is a
+              full disc: the orientation notch or flat is ignored.
+            </li>
+            <li>
+              Densities and chip sizes are illustrative. This is a teaching model, not a tool for
+              predicting any real factory's yield.
+            </li>
+          </ul>
+          <h3 class="label">Sources</h3>
+          <ol class="sources">
+            <li>
+              J. L. Hennessy and D. A. Patterson,
+              <cite>Computer Architecture: A Quantitative Approach</cite>, Morgan Kaufmann: section
+              "Cost of an Integrated Circuit".
+            </li>
+            <li>
+              B. T. Murphy, "Cost-size optima of monolithic integrated circuits,"
+              <cite>Proceedings of the IEEE</cite> 52(12), 1537–1545, 1964.
+            </li>
+            <li>
+              C. H. Stapper, F. M. Armstrong and K. Saji, "Integrated circuit yield statistics,"
+              <cite>Proceedings of the IEEE</cite> 71(4), 453–470, 1983.
+            </li>
+            <li>
+              D. E. Knuth,
+              <cite>The Art of Computer Programming, Vol. 2: Seminumerical Algorithms</cite>, 3rd
+              ed., Addison-Wesley, 1997: Poisson sampling by multiplying uniforms.
+            </li>
+            <li>
+              D. Blackman and S. Vigna,
+              <a href="https://prng.di.unimi.it/">xoshiro / xoroshiro generators</a>.
+            </li>
+          </ol>
+        </div>
+      </details>
+
+      <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Back to the chapter</span><a href="/silicon/#yield">Silicon chapter 7: yield →</a><span class="topic-end-desc">Why can&#39;t every chip on a wafer be used?</span></li><li><span class="label">Next experiment</span><a href="/lab/cache/">Cache Simulator →</a><span class="topic-end-desc">Why does the same work run faster or slower depending on how you read memory?</span></li></ul><p class="topic-end-more"><a href="/learn/">Back to Learn</a></p></nav>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

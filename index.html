@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FastenSilicon — From Silicon to Computation</title>
+    <meta
+      name="description"
+      content="Learn how computers work and try it yourself: interactive explanations and experiments, from silicon chips to the programs they run."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/home-Clu_tmM7.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-DtGPnH7S.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-Cn6sJ6Qr.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <div class="home">
+      <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+     aria-current="page">fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+      <main id="main" class="hero frame" tabindex="-1">
+        <div class="hero-row">
+          <div class="hero-title">
+            <h1 class="wordmark">fastensilicon</h1>
+            <p class="tagline">From Silicon to Computation.</p>
+          </div>
+          <aside class="inspector" id="wafer-inspector" aria-label="Wafer inspector">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="label" data-inspector="label"></p>
+              <p class="inspector-title" data-inspector="title"></p>
+              <dl class="inspector-rows" data-inspector="rows"></dl>
+              <p class="inspector-note" data-inspector="note"></p>
+            </div>
+            <p class="wafer-hint" data-inspector="hint" hidden></p>
+            <button type="button" class="text-button" data-inspector="clear" hidden>
+              Clear selection
+            </button>
+            <p class="wafer-help label" id="wafer-help">
+              Arrow keys move between dies · Enter selects · Esc clears · Shift + ←/→ rotates
+            </p>
+            <p class="visually-hidden" data-inspector="cursor" aria-live="polite"></p>
+          </aside>
+        </div>
+        <p class="hero-intro">
+          Short, interactive explanations of how computers work, from the chips inside them to the
+          programs they run and the way machines learn. No background needed.
+          <a href="/learn/">Start learning</a>
+        </p>
+        <nav class="hero-entries" aria-label="Sections">
+          <div class="entry-group entry-learn"><h2 class="label entry-label"><a href="/learn/">Learn</a></h2><ol class="entries" role="list"><li><a href="/silicon/"><span class="index-num mono">01</span><span class="index-title">Silicon</span><span class="index-desc">How does sand become a computer chip?</span></a></li><li><a href="/architecture/"><span class="index-num mono">02</span><span class="index-title">Architecture</span><span class="index-desc">What happens inside a computer when it runs an app?</span></a></li><li><a href="/computer-science/"><span class="index-num mono">03</span><span class="index-title">Computer Science</span><span class="index-desc">How do computers solve problems step by step?</span></a></li><li><a href="/ai/"><span class="index-num mono">04</span><span class="index-title">AI</span><span class="index-desc">How does a machine learn from examples?</span></a></li></ol></div><div class="entry-group entry-experiment"><h2 class="label entry-label">Experiment</h2><ol class="entries" role="list"><li><a href="/lab/"><span class="index-num mono">3 experiments</span><span class="index-title">Lab</span><span class="index-desc">Run your own experiments: wafer yield, caches and pathfinding.</span></a></li></ol></div>
+        </nav>
+      </main>
+      <div class="wafer-stage" id="wafer-stage"></div>
+    </div>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+function e(e){for(;;){let t=e.next();if(t.done)return t.value}}export{e as t};

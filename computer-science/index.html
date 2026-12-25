@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Computer Science — FastenSilicon</title>
+    <meta
+      name="description"
+      content="How do computers solve problems step by step? Pair socks, search a million numbers, sort, find routes on a map, and see why some methods are vastly faster than others."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#08090a" />
+<!--
+  The cross-document view-transition opt-in must be in the document itself. In an external
+  stylesheet Chromium often has not applied it when the new page is revealed; it then skips
+  the transition the previous page started and rejects a promise no page script can reach.
+  See docs/decisions/0004-view-transition-opt-in.md.
+-->
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/assets/main-DtGPnH7S.js"></script>
+    <script type="module" crossorigin src="/assets/preload-helper-Cn6sJ6Qr.js"></script>
+    <script type="module" crossorigin src="/assets/learn-D551S2Lh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/main-C3DeZsiq.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header frame">
+  <a class="wordmark header-mark" href="/" data-nav="home" aria-label="FastenSilicon — home"
+    >fastensilicon</a
+  >
+  <nav class="site-nav" aria-label="Primary">
+    <ul role="list">
+      <li><a href="/learn/" data-nav="learn" aria-current="true">Learn</a></li>
+      <li><a href="/lab/" data-nav="lab">Lab</a></li>
+      <li><a href="/about/" data-nav="about">About</a></li>
+    </ul>
+  </nav>
+</header>
+    <main id="main" class="site-main frame" tabindex="-1">
+      <header class="page-head">
+        <p class="label"><a href="/learn/">Learn</a> / Computer Science</p>
+        <h1>How computers solve problems</h1>
+        <p class="lead">
+          How do computers solve problems step by step? Pair socks, search a million numbers, sort,
+          find a route across a map, and see why some methods are vastly faster than others. No
+          programming needed.
+        </p>
+      </header>
+      <div class="learn-layout">
+        <nav class="chapter-index" aria-label="Chapters">
+          <details open>
+            <summary class="label">Chapters</summary>
+            <ol role="list">
+              <li>
+                <a href="#algorithms"
+                  ><span class="mono">01</span><span>How does a computer solve a problem?</span></a
+                >
+              </li>
+              <li>
+                <a href="#searching"
+                  ><span class="mono">02</span
+                  ><span>How do you find something among millions of items?</span></a
+                >
+              </li>
+              <li>
+                <a href="#sorting"
+                  ><span class="mono">03</span
+                  ><span>How does a computer put things in order?</span></a
+                >
+              </li>
+              <li>
+                <a href="#structures"
+                  ><span class="mono">04</span
+                  ><span>How does a computer organize information?</span></a
+                >
+              </li>
+              <li>
+                <a href="#graphs"
+                  ><span class="mono">05</span><span>How does a map find the best route?</span></a
+                >
+              </li>
+              <li>
+                <a href="#complexity"
+                  ><span class="mono">06</span
+                  ><span>Why are some programs much faster than others?</span></a
+                >
+              </li>
+            </ol>
+          </details>
+        </nav>
+        <div class="chapters">
+          <section class="chapter" id="algorithms" aria-labelledby="alg-h" data-chapter>
+  <p class="chapter-num label">Chapter 01</p>
+  <h2 id="alg-h" class="chapter-q">How does a computer solve a problem?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      It follows a list of steps. A list of steps that solves a problem is called an
+      <dfn>algorithm</dfn>. You use algorithms all the time: a recipe, directions to a friend's
+      house, the way you pair socks after washing them.
+    </p>
+    <p>
+      A computer can't guess what you mean. Every step has to be exact, and in the right order. So
+      people have to work out steps that always give the right answer and waste as little effort as
+      they can.
+    </p>
+    <p>
+      Most problems can be solved in more than one way, and some ways are much faster. Try two ways
+      of pairing the same pile of socks.
+    </p>
+  </div>
+  <div class="demo" data-demo="socks">
+    <p class="demo-question">Which way of pairing socks takes fewer looks?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> digging through the pile for each sock's partner, or giving
+      every colour its own spot. Which needs fewer looks?
+    </p>
+    <div class="demo-controls" role="group" aria-label="Method" data-needs-js>
+      <button class="btn" type="button" data-method="hunt" aria-pressed="true">
+        Method 1: hunt for each match
+      </button>
+      <button class="btn" type="button" data-method="spots" aria-pressed="false">
+        Method 2: a spot for each colour
+      </button>
+    </div>
+    <div class="socks-view">
+      <svg
+        class="socks-stage"
+        viewBox="0 0 640 300"
+        role="img"
+        aria-labelledby="socks-cap"
+        data-part="stage"
+      ></svg>
+      <div>
+        <p class="label">The steps</p>
+        <ol class="algo-steps" data-part="steps-hunt">
+          <li>Pick up the next sock from the pile.</li>
+          <li>Look at the socks left in the pile, one at a time.</li>
+          <li>When one is the same colour, put the pair away.</li>
+          <li>Repeat until the pile is empty.</li>
+        </ol>
+        <ol class="algo-steps" data-part="steps-spots" hidden>
+          <li>Pick up the next sock from the pile.</li>
+          <li>Look at its colour and put it on that colour's spot.</li>
+          <li>If a sock was already waiting there, that's a pair.</li>
+          <li>Repeat until the pile is empty.</li>
+        </ol>
+      </div>
+    </div>
+    <p id="socks-cap" class="demo-caption">
+      A pile of socks on the left, and the drawer on the right where finished pairs go. Each colour
+      also has a letter, so the colours can be told apart without seeing them.
+    </p>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="play">Play</button>
+      <button class="btn" type="button" data-part="finish">Finish</button>
+      <button class="btn" type="button" data-part="reset">Reset</button>
+      <label class="demo-field"
+        >Pairs
+        <input type="range" min="3" max="8" value="6" data-part="pairs" />
+        <output class="mono" data-part="pairs-out">6</output></label
+      >
+      <button class="btn" type="button" data-part="new">New pile</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      With 6 pairs, method 1 takes about 21 looks on an average pile and method 2 takes 12. Turn on
+      JavaScript to watch both methods work.
+    </p>
+    <p class="demo-stats mono" data-part="stats"></p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Method 1 is how many people start: pick up a sock and dig through the pile for its partner.
+      The first hunts are the longest, because the pile is at its biggest.
+    </p>
+    <p>
+      Method 2 does a little organising instead. Each sock goes straight to a spot for its colour,
+      so every sock is looked at exactly once.
+    </p>
+    <p>
+      With 6 pairs the gap is small. With 1,000 pairs, method 1 takes about 500,500 looks on an
+      average pile, while method 2 takes 2,000. The bigger the problem, the more the method matters.
+      That idea runs through every chapter that follows.
+    </p>
+    <p>
+      To run any of these steps, a computer turns each one into the
+      <a href="/architecture/#instructions">tiny instructions a processor follows</a>.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>What counts as a look:</strong> in method 1, comparing two socks; in method 2,
+      checking one sock's colour. Method 2 assumes you can find a colour's spot at a glance, and it
+      needs room for a spot for every colour. That extra room is the price of its speed.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>
+      Go deeper <span class="label">What an algorithm is, and counting its work</span>
+    </summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Definition.</strong> Knuth lists five properties of an algorithm:
+        <em>finiteness</em> (it stops after a finite number of steps), <em>definiteness</em> (each
+        step is precisely defined), <em>input</em>, <em>output</em>, and <em>effectiveness</em>
+        (each step is basic enough to be carried out exactly).
+      </p>
+      <p><strong>Method 1</strong> in pseudocode, for a pile of 2n socks:</p>
+      <pre tabindex="0" role="group" aria-label="Pseudocode"><code>while pile is not empty:
+    hand ← remove first sock from pile
+    for each sock s in pile, in order:
+        if colour(s) = colour(hand):
+            remove s from pile; output pair (hand, s)
+            break</code></pre>
+      <p><strong>Method 2</strong>, with one spot per colour, all empty at the start:</p>
+      <pre tabindex="0" role="group" aria-label="Pseudocode"><code>for each sock s in pile:
+    if spot[colour(s)] holds a sock t:
+        output pair (t, s); empty spot[colour(s)]
+    else:
+        spot[colour(s)] ← s</code></pre>
+      <p>
+        <strong>Correctness.</strong> Method 1 keeps the invariant "every sock removed from the pile
+        is in an output pair": a hunt always succeeds, because the partner of the sock in hand is
+        still in the pile. Method 2 keeps the invariant "each spot holds at most one sock, whose
+        partner has not been seen yet". Both stop after at most 2n picks.
+      </p>
+      <p>
+        <strong>Counting looks.</strong> With k pairs left in method 1, the partner is equally
+        likely to be any of the other 2k − 1 socks, so the hunt takes k looks on average and 2k − 1
+        at worst. Summing over k = 1…n gives n(n + 1)/2 looks on average and n² in the worst case.
+        Method 2 always takes 2n looks.
+      </p>
+      <p>
+        <strong>The trade-off.</strong> Method 2 trades memory for time. "Find the spot for this
+        colour in one step" is what a <dfn>hash table</dfn> provides in a computer: it turns a key
+        into a storage position, taking constant time on average (not in the worst case). Method 1
+        needs no extra space beyond the hand. Using extra memory to save time is one of the most
+        common trade-offs in computing.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          D. E. Knuth, <cite>The Art of Computer Programming, Vol. 1: Fundamental Algorithms</cite>,
+          3rd ed., Addison-Wesley, 1997: section 1.1, "Algorithms".
+        </li>
+        <li>
+          T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+          <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: the chapters "The Role
+          of Algorithms in Computing" and "Hash Tables".
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#searching">How do you find something among millions of items?</a>
+  </p>
+</section>
+          <section class="chapter" id="searching" aria-labelledby="search-h" data-chapter>
+  <p class="chapter-num label">Chapter 02</p>
+  <h2 id="search-h" class="chapter-q">How do you find something among millions of items?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Imagine looking up a word in a paper dictionary by reading from page one. You would find it in
+      the end, but it could take hours. Nobody does that.
+    </p>
+    <p>
+      The words are in alphabetical order, so you open the book near the middle. You check whether
+      your word comes before or after that page, and you ignore the other half of the book. Then you
+      do the same again with the half that is left.
+    </p>
+    <p>
+      Computers make this choice millions of times a second. Reading every item in turn is called
+      <dfn>linear search</dfn>. Halving again and again is called <dfn>binary search</dfn>, and it
+      only works because the list is in order.
+    </p>
+  </div>
+  <div class="demo" data-demo="search">
+    <p class="demo-question">How many looks does it take to find one number?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> in a sorted list of a million numbers, how many looks will
+      binary search need? A thousand? A hundred?
+    </p>
+    <div class="demo-controls" role="group" aria-label="List size" data-needs-js>
+      <span class="label">List size</span>
+      <button class="btn" type="button" data-size="16" aria-pressed="true">16</button>
+      <button class="btn" type="button" data-size="1000" aria-pressed="false">1,000</button>
+      <button class="btn" type="button" data-size="1000000" aria-pressed="false">1,000,000</button>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <label class="demo-field"
+        >Find
+        <input class="demo-number" type="number" inputmode="numeric" step="1" data-part="target"
+      /></label>
+      <button class="btn" type="button" data-part="pick">Pick a number in the list</button>
+      <button class="btn" type="button" data-part="shuffle" aria-pressed="false">
+        Shuffle the list
+      </button>
+    </div>
+    <p class="demo-stats mono" data-part="range"></p>
+    <p class="demo-warning" role="note" data-part="unsorted" hidden>
+      <strong>Rule broken: this list is not in order.</strong> Binary search only works on a sorted
+      list, so its answer here can't be trusted. It may say a number is missing when it is in the
+      list. Linear search still works, because it checks every item.
+    </p>
+    <div class="search-lanes">
+      <div class="search-lane">
+        <p class="search-head">
+          <span>Linear search</span><span class="mono" data-part="linear-count"></span>
+        </p>
+        <div class="search-track" aria-hidden="true" data-part="linear-track"></div>
+        <p class="search-note" data-part="linear-note">
+          Reads the items one by one, from the start.
+        </p>
+      </div>
+      <div class="search-lane">
+        <p class="search-head">
+          <span
+            >Binary search
+            <span class="search-flag" data-part="binary-flag" hidden>result unreliable</span></span
+          ><span class="mono" data-part="binary-count"></span>
+        </p>
+        <div class="search-track" aria-hidden="true" data-part="binary-track"></div>
+        <p class="search-note" data-part="binary-note">
+          Looks at the middle, then ignores the half that can't hold the number.
+        </p>
+      </div>
+    </div>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="play">Play</button>
+      <button class="btn" type="button" data-part="finish">Finish</button>
+      <button class="btn" type="button" data-part="reset">Reset</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      In a sorted list of a million numbers, binary search never needs more than 20 looks. Linear
+      search may need all 1,000,000. Turn on JavaScript to race them.
+    </p>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Both searches get the same sorted list and look for the same number, so the race is fair.
+      Linear search reads the items one at a time. If the number is near the end, or missing, it has
+      to read nearly everything.
+    </p>
+    <p>
+      Binary search halves what is left with every look. Sixteen items need at most 5 looks, a
+      thousand need at most 10, and a million at most 20. Doubling the list adds just one more look.
+    </p>
+    <p>
+      There is a catch. Ignoring half the list is only safe when the list is in order. Press
+      <strong>Shuffle the list</strong> and binary search can say a number is missing even when it
+      is right there. Linear search still works on any list.
+    </p>
+    <p>
+      Putting a list in order takes work too: that is the
+      <a href="#sorting">next chapter</a>. Sorting once is worth it when you will search the same
+      list many times.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>What the demo counts:</strong> one look is one comparison of an item with the number
+      being searched for. Positions are counted from 1 here, as people count; the pseudocode below
+      counts from 0, as most programs do.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>
+      Go deeper <span class="label">Binary search: precondition, invariant, cost</span>
+    </summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Precondition.</strong> The list a[0…n−1] is sorted in non-decreasing order. Binary
+        search does not check this: checking would mean reading every item, which is exactly the
+        work it avoids.
+      </p>
+      <pre tabindex="0" role="group" aria-label="Pseudocode"><code>low ← 0; high ← n − 1
+while low ≤ high:
+    mid ← low + ⌊(high − low) / 2⌋
+    if a[mid] = target: return mid
+    if a[mid] &lt; target: low ← mid + 1
+    else:               high ← mid − 1
+return "not found"</code></pre>
+      <p>
+        <strong>Correctness.</strong> Invariant: if the target is anywhere in the list, it is in
+        a[low…high]. It holds at the start. When a[mid] &lt; target, sortedness means every item at
+        or before mid is also smaller, so none of them can be the target; the other case is
+        symmetric. Each pass shrinks the range by at least one item, so the loop ends. If it ends
+        with an empty range, the invariant says the target is absent. On unsorted input this
+        argument breaks, which is what the shuffle button shows.
+      </p>
+      <p>
+        <strong>Cost.</strong> Binary search makes at most ⌊log₂ n⌋ + 1 comparisons, written O(log
+        n), and uses constant extra space. Linear search makes up to n comparisons, O(n); when the
+        target is present and equally likely to be at any position, it averages (n + 1)/2. With
+        duplicates, this version returns some matching position, not necessarily the first.
+      </p>
+      <p>
+        <strong>A famous bug.</strong> Writing mid ← ⌊(low + high)/2⌋ looks equivalent, but in
+        languages with fixed-width integers low + high can overflow for very large arrays. Such a
+        bug sat in the Java library's binary search for about nine years before it was reported in
+        2006. Computing low + (high − low)/2 avoids it.
+      </p>
+      <p>
+        <strong>Trade-offs.</strong> Sorting costs about n log₂ n comparisons with a good method (<a
+          href="#sorting"
+          >chapter 3</a
+        >), so for a single search of an unsorted list, linear search is cheaper. For many searches
+        of the same list, sort once and use binary search. Hash tables (<a href="#algorithms"
+          >chapter 1</a
+        >) can find items in constant time on average, but cannot answer "what is the next larger
+        item?", which a sorted list can.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          D. E. Knuth, <cite>The Art of Computer Programming, Vol. 3: Sorting and Searching</cite>,
+          2nd ed., Addison-Wesley, 1998: section 6.1, "Sequential Searching", and section 6.2.1,
+          "Searching an Ordered Table".
+        </li>
+        <li>
+          R. Sedgewick and K. Wayne, <cite>Algorithms</cite>, 4th ed., Addison-Wesley, 2011: section
+          1.1 (binary search) and section 3.1, "Symbol Tables". Online companion:
+          <a href="https://algs4.cs.princeton.edu/11model/">algs4.cs.princeton.edu/11model</a>.
+        </li>
+        <li>
+          J. Bloch,
+          <a
+            href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/"
+            >"Extra, Extra – Read All About It: Nearly All Binary Searches and Mergesorts are
+            Broken"</a
+          >, Google Research blog, 2 June 2006.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#sorting">How does a computer put things in order?</a></p>
+</section>
+          <section class="chapter" id="sorting" aria-labelledby="sort-h" data-chapter>
+  <p class="chapter-num label">Chapter 03</p>
+  <h2 id="sort-h" class="chapter-q">How does a computer put things in order?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Putting things in order sounds easy. You do it with playing cards, books on a shelf, or a
+      class lining up by height. But how would you sort a million numbers if you could only compare
+      two at a time?
+    </p>
+    <p>
+      There are many ways. One keeps swapping neighbours that are the wrong way round. One picks up
+      each item in turn and slides it into place, the way many people sort cards in their hand. One
+      splits the list in half, sorts each half, and then merges the two halves together.
+    </p>
+    <p>
+      All of them end with the same sorted list. They differ in how much work they do to get there.
+    </p>
+  </div>
+  <div class="demo" data-demo="sorting">
+    <p class="demo-question">Same numbers, three methods: which does the least work?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> which method will need the fewest comparisons on a list that is
+      already almost in order?
+    </p>
+    <div class="demo-controls" role="group" aria-label="Method" data-needs-js>
+      <span class="label">Method</span>
+      <button class="btn" type="button" data-sorter="bubble" aria-pressed="true">
+        Bubble sort
+      </button>
+      <button class="btn" type="button" data-sorter="insertion" aria-pressed="false">
+        Insertion sort
+      </button>
+      <button class="btn" type="button" data-sorter="merge" aria-pressed="false">Merge sort</button>
+    </div>
+    <div class="demo-controls" role="group" aria-label="Numbers to sort" data-needs-js>
+      <span class="label">Numbers</span>
+      <button class="btn" type="button" data-input="random" aria-pressed="true">Shuffled</button>
+      <button class="btn" type="button" data-input="nearly" aria-pressed="false">
+        Nearly sorted
+      </button>
+      <button class="btn" type="button" data-input="reversed" aria-pressed="false">Reversed</button>
+      <button class="btn" type="button" data-input="repeats" aria-pressed="false">
+        Many repeats
+      </button>
+    </div>
+    <form class="demo-controls" data-part="custom" data-needs-js>
+      <label class="demo-field"
+        >Your own numbers
+        <input
+          class="demo-text"
+          type="text"
+          inputmode="numeric"
+          placeholder="e.g. 5, 3, 8, 1"
+          data-part="custom-in"
+      /></label>
+      <button class="btn" type="submit">Sort these</button>
+    </form>
+    <div class="sort-stage">
+      <div class="sort-held" data-part="held" aria-hidden="true"></div>
+      <div class="sort-bars" data-part="bars" aria-hidden="true"></div>
+      <div class="sort-helper" data-part="helper" aria-hidden="true"></div>
+    </div>
+    <dl class="sort-counts" data-part="counts">
+      <div class="is-compare">
+        <dt>Comparisons</dt>
+        <dd data-part="c-comparisons">0</dd>
+      </div>
+      <div class="is-swap">
+        <dt>Swaps</dt>
+        <dd data-part="c-swaps">0</dd>
+      </div>
+      <div class="is-write">
+        <dt>Writes</dt>
+        <dd data-part="c-writes">0</dd>
+      </div>
+    </dl>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="play">Play</button>
+      <button class="btn" type="button" data-part="finish">Finish</button>
+      <button class="btn" type="button" data-part="reset">Reset</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      For 12 numbers in reverse order, bubble sort and insertion sort each make 66 comparisons;
+      merge sort makes 24. Turn on JavaScript to watch them work.
+    </p>
+    <div class="sort-compare" data-part="compare-wrap" data-needs-js>
+      <p class="label">The same numbers, all three methods</p>
+      <table data-part="compare">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Comparisons</th>
+            <th scope="col">Swaps</th>
+            <th scope="col">Writes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      <strong>Bubble sort</strong> walks along the list comparing neighbours and swaps any pair that
+      is the wrong way round. Big numbers drift to the end, like bubbles rising. It stops after a
+      walk with no swaps.
+    </p>
+    <p>
+      <strong>Insertion sort</strong> picks up one number and moves each bigger number one place
+      right to make a gap for it. On a list that is nearly in order, there is almost nothing to
+      move.
+    </p>
+    <p>
+      <strong>Merge sort</strong> keeps splitting the list into halves, then merges sorted halves by
+      repeatedly taking the smaller of the two front numbers. It does about the same amount of work
+      whatever the order, but it needs extra space to merge in.
+    </p>
+    <p>
+      Try <strong>Reversed</strong>, the worst case for both bubble and insertion sort: each makes
+      66 comparisons for 12 numbers, while merge sort needs 24. Now try
+      <strong>Nearly sorted</strong>: insertion sort needs just 13, fewer than merge sort's 22. No
+      single method is best for every list.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>Three kinds of work:</strong> a <dfn>comparison</dfn> asks which of two numbers is
+      bigger. A <dfn>swap</dfn> makes two numbers trade places. A <dfn>write</dfn> puts one number
+      into a place in the list. Merge sort also copies each part of the list into helper space
+      before merging it; those copies are not counted as writes here.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Pseudocode, invariants and cost</span></summary>
+    <div class="deeper-body">
+      <p><strong>Insertion sort</strong> on a[0…n−1]:</p>
+      <pre tabindex="0" role="group" aria-label="Pseudocode"><code>for i ← 1 to n − 1:
+    item ← a[i]; j ← i − 1
+    while j ≥ 0 and a[j] &gt; item:
+        a[j + 1] ← a[j]; j ← j − 1
+    a[j + 1] ← item</code></pre>
+      <p>
+        Invariant: before each pass, a[0…i−1] holds the first i original items in sorted order. The
+        pass inserts a[i] into that prefix, so the invariant holds for i + 1; at the end the whole
+        list is sorted. Bubble sort's invariant: after k passes, the k largest items are in their
+        final places at the end.
+      </p>
+      <p><strong>Merge sort</strong> (top-down):</p>
+      <pre
+        tabindex="0"
+        role="group"
+        aria-label="Pseudocode"
+      ><code>sort(lo, hi):                 // sorts a[lo…hi−1]
+    if hi − lo &lt; 2: return
+    mid ← lo + ⌊(hi − lo) / 2⌋
+    sort(lo, mid); sort(mid, hi)
+    copy a[lo…mid−1] to L and a[mid…hi−1] to R
+    repeatedly move the smaller front item of L or R to a[lo…]
+    (on a tie take L's, which keeps equal items in order)</code></pre>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Best</th>
+            <th scope="col">Average</th>
+            <th scope="col">Worst</th>
+            <th scope="col">Extra space</th>
+            <th scope="col">Stable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bubble (early exit)</td>
+            <td>n − 1 comparisons</td>
+            <td>O(n²)</td>
+            <td>n(n − 1)/2</td>
+            <td>O(1)</td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>Insertion</td>
+            <td>n − 1 comparisons</td>
+            <td>O(n²)</td>
+            <td>n(n − 1)/2</td>
+            <td>O(1)</td>
+            <td>yes</td>
+          </tr>
+          <tr>
+            <td>Merge</td>
+            <td>O(n log n)</td>
+            <td>O(n log n)</td>
+            <td>O(n log n)</td>
+            <td>O(n)</td>
+            <td>yes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Swaps and inversions.</strong> An <dfn>inversion</dfn> is a pair of items in the
+        wrong order. Each adjacent swap in bubble sort, and each shift in insertion sort, removes
+        exactly one inversion. A shuffled list has n(n − 1)/4 inversions on average, so both methods
+        do quadratic work on typical input but little on nearly sorted input.
+      </p>
+      <p>
+        <strong>A lower bound.</strong> Any method that learns about the order only by comparing
+        pairs needs at least log₂(n!) ≈ n log₂ n − 1.44n comparisons in the worst case, because each
+        comparison at most halves the number of orderings still possible. Merge sort's worst case,
+        n⌈log₂ n⌉ − 2<sup>⌈log₂ n⌉</sup> + 1 comparisons, is close to this bound. Methods that don't
+        compare, such as counting sort for small whole numbers, are not limited by it.
+      </p>
+      <p>
+        <strong>In practice.</strong> Library sorts are hybrids. Python's and Java's sort for
+        objects use Timsort, a merge sort that finds runs already in order and uses insertion sort
+        on short pieces, for exactly the reasons this demo shows. (Python has since changed the
+        order in which it merges runs to a strategy called powersort.)
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+          <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: the chapters "Getting
+          Started" (insertion sort, merge sort and loop invariants) and the section "Lower bounds
+          for sorting".
+        </li>
+        <li>
+          D. E. Knuth, <cite>The Art of Computer Programming, Vol. 3: Sorting and Searching</cite>,
+          2nd ed., Addison-Wesley, 1998: section 5.2.1 (insertion), 5.2.2 (exchanging, including
+          bubble sort) and 5.2.4 (merging).
+        </li>
+        <li>
+          R. Sedgewick and K. Wayne, <cite>Algorithms</cite>, 4th ed.:
+          <a href="https://algs4.cs.princeton.edu/21elementary/">2.1 Elementary Sorts</a> and
+          <a href="https://algs4.cs.princeton.edu/22mergesort/">2.2 Mergesort</a>.
+        </li>
+        <li>
+          T. Peters,
+          <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt"
+            >"listsort.txt"</a
+          >, the design notes for Timsort in the CPython source.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#structures">How does a computer organize information?</a>
+  </p>
+</section>
+          <section class="chapter" id="structures" aria-labelledby="ds-h" data-chapter>
+  <p class="chapter-num label">Chapter 04</p>
+  <h2 id="ds-h" class="chapter-q">How does a computer organize information?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      How you store things decides what is quick to do with them. Think of a pile of plates: you add
+      plates to the top and take them from the top. A line at a café: people join at the back and
+      are served from the front. A row of numbered lockers: you can walk straight to locker 4.
+    </p>
+    <p>
+      Computers organise information in the same ways. These ways of storing things are called
+      <dfn>data structures</dfn>. A stack, a queue and an array each make some jobs quick and others
+      slow. Picking the right one can be the difference between a program that is fast and one that
+      crawls.
+    </p>
+  </div>
+  <div class="demo" data-demo="structures">
+    <p class="demo-question">Where does the next item come from?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> put A, B and C into a stack and into a queue. Which comes out
+      first from each?
+    </p>
+    <div class="ds-panels">
+      <section class="ds-panel" aria-labelledby="ds-stack-h">
+        <h3 id="ds-stack-h" class="ds-title">Stack <span>like a pile of plates</span></h3>
+        <div class="ds-view ds-stack" data-part="stack" aria-hidden="true"></div>
+        <div class="demo-controls" data-needs-js>
+          <button class="btn" type="button" data-part="push">Add a plate</button>
+          <button class="btn" type="button" data-part="pop">Take a plate</button>
+        </div>
+        <p class="ds-note" data-part="stack-note" aria-live="polite">
+          Plates go on the top and come off the top.
+        </p>
+      </section>
+      <section class="ds-panel" aria-labelledby="ds-queue-h">
+        <h3 id="ds-queue-h" class="ds-title">Queue <span>like a line at a café</span></h3>
+        <div class="ds-view ds-queue" data-part="queue" aria-hidden="true"></div>
+        <div class="demo-controls" data-needs-js>
+          <button class="btn" type="button" data-part="enqueue">Join the line</button>
+          <button class="btn" type="button" data-part="dequeue">Serve the next person</button>
+        </div>
+        <p class="ds-note" data-part="queue-note" aria-live="polite">
+          People join at the back and are served from the front.
+        </p>
+      </section>
+      <section class="ds-panel" aria-labelledby="ds-array-h">
+        <h3 id="ds-array-h" class="ds-title">Array <span>like numbered lockers</span></h3>
+        <div class="ds-view ds-array" data-part="array" aria-hidden="true"></div>
+        <div class="demo-controls" data-needs-js>
+          <label class="demo-field"
+            >Locker
+            <select data-part="locker">
+              <option>1</option>
+              <option>2</option>
+              <option selected>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select></label
+          >
+          <button class="btn" type="button" data-part="open">Open it</button>
+          <button class="btn" type="button" data-part="insert">Add to locker 1</button>
+          <button class="btn" type="button" data-part="remove">Empty locker 1</button>
+        </div>
+        <p class="ds-note" data-part="array-note" aria-live="polite">
+          Every locker has a number, so you can go straight to any of them.
+        </p>
+      </section>
+    </div>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      In a <strong>stack</strong>, the last item in is the first one out. Undo in a text editor
+      works like this: the most recent change is undone first.
+    </p>
+    <p>
+      In a <strong>queue</strong>, the first item in is the first one out, which is fair for waiting
+      jobs such as pages sent to a printer. Watch the queue closely: nobody moves when someone is
+      served. The computer just remembers where the front of the line is, and the line wraps around
+      to the first place when it reaches the end.
+    </p>
+    <p>
+      An <strong>array</strong> keeps items in numbered places side by side, so the computer can
+      work out where any place is and go straight there. The price comes when you add or remove at
+      the front: everything after it has to shift along by one place.
+    </p>
+    <p>
+      So: a stack when only the newest item matters, a queue when items must wait their turn, and an
+      array when you need to reach any item by its number.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p>
+      <strong>What the demo counts:</strong> a <dfn>move</dfn> is putting one item into a place.
+      Reading an item is not a move. All three structures here have room for six items; real ones
+      can grow when they fill up.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Costs of each operation, and why</span></summary>
+    <div class="deeper-body">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Operation</th>
+            <th scope="col">Array</th>
+            <th scope="col">Stack</th>
+            <th scope="col">Queue (ring)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Read item i</td>
+            <td>O(1)</td>
+            <td>top only</td>
+            <td>front only</td>
+          </tr>
+          <tr>
+            <td>Add / remove at the end</td>
+            <td>O(1)</td>
+            <td>O(1) push / pop</td>
+            <td>O(1) enqueue / dequeue</td>
+          </tr>
+          <tr>
+            <td>Add / remove at position i</td>
+            <td>O(n − i)</td>
+            <td>—</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Why array access is constant time.</strong> An array's items sit next to each other
+        in memory, each taking the same number of bytes. The address of item i is base + i × size:
+        one multiplication and one addition, however large the array. Reading neighbouring items is
+        also fast in practice, because the <a href="/architecture/#caching">cache</a> fetches
+        them together.
+      </p>
+      <p>
+        <strong>The ring buffer.</strong> The queue keeps a front index h and a count c in an array
+        of capacity k. Enqueue writes to position (h + c) mod k; dequeue reads position h and sets h
+        ← (h + 1) mod k. Neither moves the other items. A queue built on a plain array that shifted
+        everything forward on each dequeue would cost O(n) per dequeue instead.
+      </p>
+      <p>
+        <strong>Growing.</strong> A <dfn>dynamic array</dfn> that doubles its capacity when full
+        copies all n items on that occasion, yet appending still costs O(1) on average over any
+        sequence of appends (amortised), because the copies total less than 2n.
+      </p>
+      <p>
+        <strong>Where they appear.</strong> Every running program uses a stack for function calls:
+        each call pushes a frame and each return pops one. Depth-first search uses a stack and
+        breadth-first search uses a queue (<a href="#graphs">chapter 5</a>). A
+        <dfn>linked list</dfn>, where each item points to the next, can insert at a known position
+        in O(1) but needs O(n) to reach item i, and scattered items make poor use of the cache.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+          <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: the chapters
+          "Elementary Data Structures" and "Amortized Analysis".
+        </li>
+        <li>
+          R. Sedgewick and K. Wayne, <cite>Algorithms</cite>, 4th ed.:
+          <a href="https://algs4.cs.princeton.edu/13stacks/">1.3 Bags, Queues, and Stacks</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">Next: <a href="#graphs">How does a map find the best route?</a></p>
+</section>
+          <section class="chapter" id="graphs" aria-labelledby="graph-h" data-chapter>
+  <p class="chapter-num label">Chapter 05</p>
+  <h2 id="graph-h" class="chapter-q">How does a map find the best route?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      A map app sees roads as a <dfn>graph</dfn>: dots for places, called <dfn>nodes</dfn>, and
+      lines between them, called <dfn>edges</dfn>. An edge can carry a <dfn>weight</dfn>, such as
+      the minutes a road takes to drive.
+    </p>
+    <p>
+      Finding a route means searching the graph. Breadth-first search (BFS) spreads out evenly from
+      the start, like a ripple in a pond. Depth-first search (DFS) follows one road as far as it
+      goes before it turns back. Dijkstra's algorithm always carries on from the place that is
+      cheapest to reach so far.
+    </p>
+    <p>All three can find a way to the goal. Only some promise that it is the best way.</p>
+  </div>
+  <div class="demo" data-demo="pathfinding">
+    <p class="demo-question">Which search finds the best route?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> on the muddy map, will the route with the fewest steps also be
+      the cheapest?
+    </p>
+    <div class="demo-controls" role="group" aria-label="Search method" data-needs-js>
+      <span class="label">Search</span>
+      <button class="btn" type="button" data-search="bfs" aria-pressed="true">BFS</button>
+      <button class="btn" type="button" data-search="dfs" aria-pressed="false">DFS</button>
+      <button class="btn" type="button" data-search="dijkstra" aria-pressed="false">
+        Dijkstra
+      </button>
+    </div>
+    <div class="demo-controls" role="group" aria-label="Map" data-needs-js>
+      <span class="label">Map</span>
+      <button class="btn" type="button" data-map="open" aria-pressed="true">Open field</button>
+      <button class="btn" type="button" data-map="maze" aria-pressed="false">Maze</button>
+      <button class="btn" type="button" data-map="mud" aria-pressed="false">Muddy shortcut</button>
+      <button class="btn" type="button" data-map="walled" aria-pressed="false">Walled off</button>
+    </div>
+    <div class="demo-controls pf-zoom" data-needs-js>
+      <button class="btn" type="button" data-part="zoom" aria-pressed="false">
+        Bigger squares
+      </button>
+      <span class="demo-caption">Easier to tap. Swipe sideways to see the whole map.</span>
+    </div>
+    <div class="pf-scroll" data-part="scroll">
+      <svg class="pf-grid" viewBox="0 0 450 270" data-part="grid"></svg>
+    </div>
+    <ul class="pf-legend" aria-label="Key">
+      <li class="pf-start">Start</li>
+      <li class="pf-goal">Goal</li>
+      <li class="pf-mud">Mud, costs 5</li>
+      <li class="pf-wall">Wall</li>
+      <li class="pf-frontier">Waiting to explore</li>
+      <li class="pf-visited">Explored</li>
+      <li class="pf-path">Route found</li>
+    </ul>
+    <p id="pf-help" class="demo-caption" data-needs-js>
+      Click or tap a square to turn it into a wall, then mud, then open ground again. With a mouse,
+      drag to paint several squares. With the keyboard, move with the arrow keys and press Space.
+      <span class="mono" data-part="cursor" aria-live="polite"></span>
+    </p>
+    <div class="demo-controls" data-needs-js>
+      <button class="btn" type="button" data-part="step">Step</button>
+      <button class="btn" type="button" data-part="play">Play</button>
+      <button class="btn" type="button" data-part="finish">Finish</button>
+      <button class="btn" type="button" data-part="reset">Reset</button>
+    </div>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      On a map with a band of mud, BFS takes the route with the fewest steps, straight through the
+      mud: 12 steps that cost 24. Dijkstra's algorithm goes round: 18 steps that cost 18. Turn on
+      JavaScript to watch them search.
+    </p>
+    <div class="sort-compare" data-needs-js>
+      <p class="label">The same map, all three searches</p>
+      <table data-part="compare">
+        <thead>
+          <tr>
+            <th scope="col">Search</th>
+            <th scope="col">Steps</th>
+            <th scope="col">Cost</th>
+            <th scope="col">Squares explored</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Here each square is a node. Edges join it to the squares above, below and beside it. Stepping
+      onto open ground costs 1, and stepping into mud costs 5.
+    </p>
+    <p>
+      On <strong>Open field</strong>, BFS explores in rings: every square one step away, then two,
+      then three. So the first time it reaches the goal, no shorter route can exist. DFS dashes off
+      in one direction and finds a route that wanders. Reaching the goal is not the same as finding
+      the best way there.
+    </p>
+    <p>
+      Now try <strong>Muddy shortcut</strong>. BFS counts steps and ignores mud, so it walks
+      straight through: 12 steps that cost 24. Dijkstra's algorithm adds up the cost of every step
+      and goes round instead: 18 steps that cost only 18.
+    </p>
+    <p>
+      On <strong>Walled off</strong>, there is no route at all. Each search has to explore every
+      square it can reach before it can be sure.
+    </p>
+  </div>
+  <p class="lab-link">
+    <a href="/lab/pathfinding/">Take it further in the Pathfinding Playground →</a>
+    <span
+      >Race BFS, DFS, Dijkstra's algorithm, A* and two faster but riskier searches on bigger maps
+      you draw or generate, and see what each one promises.</span
+    >
+  </p>
+  <aside class="analogy-note">
+    <p>
+      <strong>What the guarantees mean:</strong> BFS finds the fewest steps when every step counts
+      the same. Dijkstra's algorithm finds the cheapest route when no step has a negative cost. DFS
+      guarantees only that it will find some route if one exists.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Guarantees, proofs and cost</span></summary>
+    <div class="deeper-body">
+      <p><strong>Dijkstra's algorithm</strong> from a start node s:</p>
+      <pre
+        tabindex="0"
+        role="group"
+        aria-label="Pseudocode"
+      ><code>dist[s] ← 0; dist[v] ← ∞ for every other v
+put s in a priority queue with priority 0
+while the queue is not empty:
+    take out u with the smallest dist[u]   // u is now final
+    if u is the goal: stop
+    for each edge (u, v) with weight w ≥ 0:
+        if dist[u] + w &lt; dist[v]:
+            dist[v] ← dist[u] + w; parent[v] ← u
+            put v in the queue with priority dist[v]</code></pre>
+      <p>
+        <strong>Why it is correct.</strong> When u is taken out, any other route to u must leave the
+        set of finished nodes through some waiting node x with dist[x] ≥ dist[u]; with non-negative
+        weights, the rest of that route cannot make it cheaper. So dist[u] is final. With a negative
+        weight this argument fails: a later, longer-looking route could still come out cheaper, and
+        the algorithm can return a wrong answer.
+      </p>
+      <p>
+        <strong>BFS</strong> is Dijkstra's algorithm with every weight equal to 1, where a first-in,
+        first-out queue already hands out nodes in order of distance. <strong>DFS</strong> replaces
+        the queue with a last-in, first-out stack (<a href="#structures">chapter 4</a>). It is
+        useful for exploring everything reachable, detecting cycles and solving puzzles, but the
+        first route it finds can be arbitrarily longer than the shortest.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Search</th>
+            <th scope="col">Waiting list</th>
+            <th scope="col">Time</th>
+            <th scope="col">Guarantee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BFS</td>
+            <td>queue</td>
+            <td>O(V + E)</td>
+            <td>fewest edges</td>
+          </tr>
+          <tr>
+            <td>DFS</td>
+            <td>stack</td>
+            <td>O(V + E)</td>
+            <td>a route, if one exists</td>
+          </tr>
+          <tr>
+            <td>Dijkstra</td>
+            <td>binary heap</td>
+            <td>O((V + E) log V)</td>
+            <td>lowest total weight, if all weights ≥ 0</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        V is the number of nodes and E the number of edges; all three use O(V) extra memory. With
+        negative weights (but no negative cycles), the Bellman–Ford algorithm finds shortest paths
+        in O(V·E).
+      </p>
+      <p>
+        <strong>Real route planners</strong> build on these ideas. A* search adds an estimate of the
+        distance left (for example, the straight-line distance) to aim the search at the goal, and
+        keeps the guarantee as long as the estimate never overstates the true remaining cost. Road
+        networks with millions of nodes are also preprocessed ahead of time so that each query is
+        fast; the survey by Bast and colleagues below describes many such techniques.
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          E. W. Dijkstra, "A note on two problems in connexion with graphs",
+          <cite>Numerische Mathematik</cite> 1, 269–271 (1959).
+          <a href="https://doi.org/10.1007/BF01386390">doi:10.1007/BF01386390</a>.
+        </li>
+        <li>
+          T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+          <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: the chapters
+          "Elementary Graph Algorithms" (BFS and DFS), and "Single-Source Shortest Paths".
+        </li>
+        <li>
+          P. E. Hart, N. J. Nilsson and B. Raphael, "A Formal Basis for the Heuristic Determination
+          of Minimum Cost Paths", <cite>IEEE Transactions on Systems Science and Cybernetics</cite>
+          4(2), 100–107 (1968).
+          <a href="https://doi.org/10.1109/TSSC.1968.300136">doi:10.1109/TSSC.1968.300136</a>.
+        </li>
+        <li>
+          H. Bast, D. Delling, A. Goldberg et al., "Route Planning in Transportation Networks",
+          2015. <a href="https://arxiv.org/abs/1504.05140">arXiv:1504.05140</a>.
+        </li>
+        <li>
+          R. Sedgewick and K. Wayne, <cite>Algorithms</cite>, 4th ed.:
+          <a href="https://algs4.cs.princeton.edu/41graph/">4.1 Undirected Graphs</a> and
+          <a href="https://algs4.cs.princeton.edu/44sp/">4.4 Shortest Paths</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+  <p class="next-chapter">
+    Next: <a href="#complexity">Why are some programs much faster than others?</a>
+  </p>
+</section>
+          <section class="chapter" id="complexity" aria-labelledby="cx-h" data-chapter>
+  <p class="chapter-num label">Chapter 06</p>
+  <h2 id="cx-h" class="chapter-q">Why are some programs much faster than others?</h2>
+  <div class="layer" data-layer="discover">
+    <p>
+      Two programs can give the same answer, yet one finishes at once and the other runs for days.
+      Often the reason is not the computer. It is how the work grows as the problem gets bigger.
+    </p>
+    <p>
+      Some methods take the same few steps however much data there is. Some take just one more step
+      each time the data doubles. Some take steps in proportion to the data. And for some, like
+      bubble sort at its worst, the work grows with the square of the size: twice the data means
+      about four times the work.
+    </p>
+    <p>Slide the size up and watch these four kinds of growth pull apart.</p>
+  </div>
+  <div class="demo" data-demo="growth">
+    <p class="demo-question">How much more work when the data grows?</p>
+    <p class="demo-predict">
+      <strong>Guess first:</strong> make the list a thousand times longer. How much more work is
+      bubble sort at its worst?
+    </p>
+    <div class="demo-controls" data-needs-js>
+      <label class="demo-field growth-size"
+        >Items
+        <input type="range" min="0" max="60" step="1" value="30" data-part="size" />
+        <output class="mono" data-part="size-out">1,000</output></label
+      >
+      <button class="btn" type="button" data-n="10">10</button>
+      <button class="btn" type="button" data-n="1000">1,000</button>
+      <button class="btn" type="button" data-n="1000000">1,000,000</button>
+    </div>
+    <ol class="growth-rows" data-part="rows">
+      <li data-class="constant">
+        <span class="growth-name">Read one item by its position</span>
+        <span class="growth-bar" aria-hidden="true"><span></span></span>
+        <span class="growth-work mono" data-part="work-constant">1 step</span>
+      </li>
+      <li data-class="logarithmic">
+        <span class="growth-name">Binary search, at most</span>
+        <span class="growth-bar" aria-hidden="true"><span></span></span>
+        <span class="growth-work mono" data-part="work-logarithmic">10 steps</span>
+      </li>
+      <li data-class="linear">
+        <span class="growth-name">Linear search, at most</span>
+        <span class="growth-bar" aria-hidden="true"><span></span></span>
+        <span class="growth-work mono" data-part="work-linear">1,000 steps</span>
+      </li>
+      <li data-class="quadratic">
+        <span class="growth-name">Bubble sort, at most (neighbour comparisons)</span>
+        <span class="growth-bar" aria-hidden="true"><span></span></span>
+        <span class="growth-work mono" data-part="work-quadratic">499,500 steps</span>
+      </li>
+    </ol>
+    <p class="growth-scale mono" aria-hidden="true">
+      <span>1</span><span>1,000</span><span>1 million</span><span>1 billion</span
+      ><span>1 trillion</span>
+    </p>
+    <p class="demo-caption">
+      Each mark on the scale is a thousand times the one before, so a bar one mark longer means a
+      thousand times more work.
+    </p>
+    <p class="demo-readout" data-part="readout" aria-live="polite">
+      At 1,000 items: 1 step to read by position, at most 10 for binary search, at most 1,000 for
+      linear search, and at most 499,500 neighbour comparisons for bubble sort.
+    </p>
+    <div class="growth-time" data-needs-js>
+      <div class="demo-controls">
+        <button class="btn" type="button" data-part="measure">Time it on this device</button>
+      </div>
+      <table data-part="times">
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Steps, counted</th>
+            <th scope="col">At 1 step per nanosecond</th>
+            <th scope="col">Measured here: median</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="demo-caption" data-part="times-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="layer" data-layer="explore">
+    <p>
+      Slide from 1,000 items to 1,000,000, a thousand times more. Reading by position still takes 1
+      step. Binary search goes from 10 looks to 20. Linear search does a thousand times more work.
+      Bubble sort at its worst does a <em>million</em> times more.
+    </p>
+    <p>
+      That is why the method can matter more than the machine. A computer a thousand times faster
+      cannot rescue a method whose work grows a million times.
+    </p>
+    <p>
+      But steps are not seconds. How long a step takes depends on the processor, on whether the data
+      is already in its <a href="/architecture/#caching">cache</a>, on the programming
+      language, and on extra work that step counts leave out. On small inputs a simple method can
+      beat a clever one. Press <strong>Time it on this device</strong> to see real timings, and
+      press it again: they change from run to run.
+    </p>
+  </div>
+  <aside class="analogy-note">
+    <p><strong>Three different kinds of number:</strong></p>
+    <ul>
+      <li>
+        <strong>Steps, counted</strong> are counted by the real code on this page. They are exact
+        and the same every time.
+      </li>
+      <li>
+        <strong>At 1 step per nanosecond</strong> is a calculation, not a measurement: the step
+        count turned into a time at an idealised rate, the same for every method.
+      </li>
+      <li>
+        <strong>Measured here</strong> is real time on your device. Each method is run several times
+        and the middle result, the median, is shown with the fastest and slowest runs. Very quick
+        work is run in batches, because the browser's clock is too coarse to time it once. The times
+        include the extra work of recording each step for the demos, and they change from run to
+        run.
+      </li>
+    </ul>
+    <p>
+      How the work grows with the size, shown under each method's name, is the theory. Go deeper
+      gives it in notation.
+    </p>
+  </aside>
+  <details class="deeper">
+    <summary>Go deeper <span class="label">Big O notation and its limits</span></summary>
+    <div class="deeper-body">
+      <p>
+        <strong>Big O.</strong> For functions f and g of the input size n, f(n) = O(g(n)) means f
+        grows no faster than g, up to a constant factor: there are constants c &gt; 0 and n₀ such
+        that 0 ≤ f(n) ≤ c·g(n) for all n ≥ n₀. Ω (omega) is the matching lower bound, and Θ (theta)
+        means both: f grows exactly as fast as g, up to constant factors. People often write O when
+        they mean Θ.
+      </p>
+      <p>
+        So n(n − 1)/2 = Θ(n²): constant factors and slower-growing terms are dropped, because for
+        large n the leading term dominates. ⌊log₂ n⌋ + 1 = Θ(log n), and the base of the logarithm
+        doesn't matter, since changing it only multiplies by a constant.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">On this page</th>
+            <th scope="col">Worst-case time</th>
+            <th scope="col">Extra space</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Array read by position</td>
+            <td>Θ(1)</td>
+            <td>Θ(1)</td>
+          </tr>
+          <tr>
+            <td>Binary search (sorted input)</td>
+            <td>Θ(log n)</td>
+            <td>Θ(1)</td>
+          </tr>
+          <tr>
+            <td>Linear search</td>
+            <td>Θ(n)</td>
+            <td>Θ(1)</td>
+          </tr>
+          <tr>
+            <td>Merge sort</td>
+            <td>Θ(n log n)</td>
+            <td>Θ(n)</td>
+          </tr>
+          <tr>
+            <td>Bubble and insertion sort</td>
+            <td>Θ(n²)</td>
+            <td>Θ(1)</td>
+          </tr>
+          <tr>
+            <td>BFS, DFS</td>
+            <td>Θ(V + E)</td>
+            <td>O(V)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <strong>Which case?</strong> A bound must say which inputs it describes. Insertion sort is
+        Θ(n) in the best case (sorted input) and Θ(n²) in the worst and average cases. Average-case
+        claims need an assumption about the inputs, such as "every order equally likely".
+      </p>
+      <p>
+        <strong>What Big O leaves out.</strong> Constant factors and lower-order terms can decide
+        which method is faster at the sizes you actually have; that is why libraries switch to
+        insertion sort for short pieces. Memory access patterns matter as well: two Θ(n) loops can
+        differ several times over in speed depending on how well they use the cache. Big O describes
+        growth, not seconds.
+      </p>
+      <p>
+        <strong>Beyond quadratic.</strong> Trying every subset of n items takes 2ⁿ steps. At n = 60
+        that is about 10¹⁸, beyond any computer if each step is done one after another. Problems in
+        the class called nondeterministic polynomial time (NP) have answers that can be checked
+        quickly. For the hardest of them, the NP-complete problems, no method with polynomial growth
+        is known, and nobody has proved that none exists: the open question "P versus NP".
+      </p>
+      <h3 class="label">Sources</h3>
+      <ol class="sources">
+        <li>
+          T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein,
+          <cite>Introduction to Algorithms</cite>, 4th ed., MIT Press, 2022: the chapters
+          "Characterizing Running Times" and "NP-Completeness".
+        </li>
+        <li>
+          D. E. Knuth, "Big Omicron and big Omega and big Theta", <cite>ACM SIGACT News</cite>
+          8(2), 18–24 (1976).
+          <a href="https://doi.org/10.1145/1008328.1008329">doi:10.1145/1008328.1008329</a>.
+        </li>
+        <li>
+          R. Sedgewick and K. Wayne, <cite>Algorithms</cite>, 4th ed.:
+          <a href="https://algs4.cs.princeton.edu/14analysis/">1.4 Analysis of Algorithms</a>.
+        </li>
+      </ol>
+    </div>
+  </details>
+</section>
+          <nav class="topic-end" aria-labelledby="next-h"><h2 id="next-h" class="label">What next?</h2><ul class="topic-end-steps" role="list"><li><span class="label">Try it yourself</span><a href="/lab/pathfinding/">Pathfinding Playground →</a><span class="topic-end-desc">Six ways to find a route: which is fastest, and which is right?</span></li><li><span class="label">Next topic</span><a href="/ai/">AI →</a><span class="topic-end-desc">How does a machine learn from examples?</span></li></ul><p class="topic-end-more"><a href="#main">Back to the top of Computer Science</a></p></nav>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer frame">
+  <span class="wordmark">fastensilicon</span>
+  <span>From Silicon to Computation.</span>
+</footer>
+  </body>
+</html>
